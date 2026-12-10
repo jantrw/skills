@@ -1,6 +1,6 @@
 # Agent Skills
 
-Reusable skills for coding agents.
+Reusable skills for AI agents.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
@@ -22,17 +22,17 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 Requires Node.js 22.20 or later.
 
-### Install missing skills for Codex
+### Install missing skills for your harness
 
-Run this from a checkout on Linux, Windows 11, or macOS with Git installed:
+From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness. This example uses Claude Code.
 
 ```sh
-npm run install:skills
+npm run install:skills -- --agent claude-code
 ```
 
-This installs the repository's skills and the seven `project-planning` dependencies globally for Codex. It skips skills that are already installed.
+The installer adds the repository's skills and the seven `project-planning` dependencies to the selected harness's user skill directories. It skips skills that the harness can already read.
 
-When you start `project-planning` on its own, it offers to install any missing planning dependencies before the first phase.
+The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
 
 ### Install all skills globally
 

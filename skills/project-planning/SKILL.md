@@ -7,15 +7,17 @@ description: Guide a software project or feature from an initial idea to an impl
 
 ## Check dependencies
 
-Before starting the phases, resolve all seven skills in the table through the active skill catalog or the project and user skill directories, including `~/.agents/skills` and `skills` under `CODEX_HOME` (default `~/.codex`). If an existing `SKILL.md` cannot be loaded as its named skill, report the path and pause for repair. If any skills are missing, list them and ask whether to install all of them globally for Codex. Wait for explicit approval before running the installer.
+Before starting the phases, resolve all seven skills in the table through the active harness's skill catalog and the project or user skill directories it reads. If an existing `SKILL.md` cannot be loaded as its named skill, report the path and pause for repair. If any skills are missing, list them and ask whether to install all of them for the active harness. Confirm the target with the user if it is unclear, and wait for explicit approval before installing.
 
-After approval, use the directory containing this `SKILL.md` as `<skill-directory>` and pass exactly the missing skill names you listed:
+After approval, use the directory containing this `SKILL.md` as `<skill-directory>` and pass exactly the missing names and the approved target.
 
 ```sh
-npm --prefix "<skill-directory>" run install:skills -- <missing-skill-names>
+npm --prefix "<skill-directory>" run install:skills -- --agent <harness-id> <missing-skill-names>
 ```
 
-The command runs the [bundled installer](scripts/install-skills.mjs) and skips skills that are already installed. Check the user skill directories again after installation so newly installed skills can be loaded in this conversation. If the user declines or any dependency is still unavailable, report the missing names and pause.
+The [bundled installer](scripts/install-skills.mjs) supports `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, and the shared `universal` target. Use `universal` when the harness reads `~/.agents/skills`. For another harness, use its installer or the `skills` CLI with the approved target and names. The bundled installer lists the dependency sources.
+
+After installation, refresh the harness's skill catalog if it supports reloads or read the newly installed `SKILL.md` files from its skill directories. If the harness needs a new session, state which phase to resume. If the user declines or a dependency is still unavailable, report the missing names and pause.
 
 ## Run the phases
 
