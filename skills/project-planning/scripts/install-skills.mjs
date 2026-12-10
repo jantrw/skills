@@ -10,6 +10,7 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 const skillDirectory = fileURLToPath(new URL("../", import.meta.url));
 const dependencies = [
@@ -36,16 +37,42 @@ function hasSkill(directory, name) {
 
 export function installMissingSkills({
   home = homedir(),
-  codexHome = process.env.CODEX_HOME || join(home, ".codex"),
+  codexHome = process.env.CODEX_HOME?.trim() || join(home, ".codex"),
+  claudeHome = process.env.CLAUDE_CONFIG_DIR?.trim() || join(home, ".claude"),
+  configHome = process.env.XDG_CONFIG_HOME || join(home, ".config"),
   npm = process.env.npm_execpath,
+  agent = "universal",
   repository,
   selected = [],
 } = {}) {
   if (!repository && selected.length === 0) {
     throw new Error("Specify the missing planning skills to install.");
   }
-  const globalSkills = join(home, ".agents", "skills");
-  const legacySkills = join(codexHome, "skills");
+  const sharedSkills = join(home, ".agents", "skills");
+  const claudeSkills = join(claudeHome, "skills");
+  const destinations = new Map([
+    ["universal", [sharedSkills]],
+    ["codex", [sharedSkills, join(codexHome, "skills")]],
+    ["claude-code", [claudeSkills]],
+    ["cursor", [join(home, ".cursor", "skills")]],
+    ["gemini-cli", [join(home, ".gemini", "skills"), sharedSkills]],
+    ["github-copilot", [join(home, ".copilot", "skills"), sharedSkills]],
+    [
+      "opencode",
+      [
+        join(configHome, "opencode", "skills"),
+        sharedSkills,
+        join(home, ".claude", "skills"),
+      ],
+    ],
+  ]);
+  const directories = destinations.get(agent);
+  if (!directories) {
+    throw new Error(
+      `Unknown installer target ${agent}. Choose ${[...destinations.keys()].join(", ")}.`,
+    );
+  }
+  const [globalSkills, ...compatibleSkills] = directories;
   const packages = [...dependencies];
   if (repository) {
     const repositorySkills = join(repository, "skills");
@@ -62,7 +89,7 @@ export function installMissingSkills({
   if (unknown.length) throw new Error(`Unknown skills: ${unknown.join(", ")}.`);
   const wanted = selected.length ? selected : known;
   const isMissing = (name) =>
-    !hasSkill(globalSkills, name) && !hasSkill(legacySkills, name);
+    !directories.some((directory) => hasSkill(directory, name));
   const agentsDirectory = join(home, ".agents");
   const lock = join(agentsDirectory, ".project-planning-install.lock");
   if (!wanted.some(isMissing) && !lstatSync(lock, { throwIfNoEntry: false })) {
@@ -93,9 +120,11 @@ export function installMissingSkills({
             `Repair or move ${target} before retrying. It already exists without a nonempty SKILL.md.`,
           );
         }
-        const legacyFile = join(legacySkills, name, "SKILL.md");
-        if (lstatSync(legacyFile, { throwIfNoEntry: false })) {
-          throw new Error(`Repair or move ${legacyFile} before retrying.`);
+        const conflictingFile = compatibleSkills
+          .map((directory) => join(directory, name, "SKILL.md"))
+          .find((file) => lstatSync(file, { throwIfNoEntry: false }));
+        if (conflictingFile) {
+          throw new Error(`Repair or move ${conflictingFile} before retrying.`);
         }
       }
 
@@ -111,7 +140,9 @@ export function installMissingSkills({
           source,
           "-g",
           "-a",
-          "codex",
+          agent,
+          // Copy directly into this agent's directory to preserve the shared copy.
+          "--copy",
           "-y",
           "--skill",
           ...missing,
@@ -147,17 +178,21 @@ if (isEntryPoint) {
   try {
     if (!process.env.npm_execpath)
       throw new Error("Run npm run install:skills.");
-    const selected = process.argv.slice(2);
-    const installRepository = selected.length === 1 && selected[0] === "--repo";
-    const installed = installMissingSkills(
-      installRepository
-        ? { repository: fileURLToPath(new URL("../../../", import.meta.url)) }
-        : { selected },
-    );
+    const { values, positionals: selected } = parseArgs({
+      allowPositionals: true,
+      options: { repo: { type: "boolean" }, agent: { type: "string" } },
+    });
+    const installed = installMissingSkills({
+      repository: values.repo
+        ? fileURLToPath(new URL("../../../", import.meta.url))
+        : undefined,
+      agent: values.agent,
+      selected,
+    });
     console.log(
       installed
-        ? `Installed ${installed} Codex skills.`
-        : "All Codex skills are already installed.",
+        ? `Installed ${installed} skills.`
+        : "All requested skills are already installed.",
     );
   } catch (error) {
     console.error(error.message);

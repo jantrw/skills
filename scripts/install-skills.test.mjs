@@ -19,6 +19,7 @@ test("the bundled and repository installers only add missing requested skills", 
   const home = mkdtempSync(join(tmpdir(), "codex skill test-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const codexHome = join(home, "custom Codex home");
+  const claudeHome = join(home, "custom Claude home");
   const npm = join(home, "fake-npm.mjs");
   const globalSkills = join(home, ".agents", "skills");
   const existing = [
@@ -48,9 +49,11 @@ test("the bundled and repository installers only add missing requested skills", 
     import { dirname, join } from "node:path";
     const home = dirname(import.meta.filename);
     const args = process.argv.slice(2);
+    const agent = args[args.indexOf("-a") + 1];
+    const directory = agent === "claude-code" ? "custom Claude home" : ".agents";
     appendFileSync(join(home, "calls.jsonl"), JSON.stringify(args) + "\\n");
     for (const name of args.slice(args.indexOf("--skill") + 1)) {
-      const target = join(home, ".agents", "skills", name);
+      const target = join(home, directory, "skills", name);
       mkdirSync(target, { recursive: true });
       writeFileSync(join(target, "SKILL.md"), "New skill", { flag: "wx" });
     }
@@ -61,7 +64,7 @@ test("the bundled and repository installers only add missing requested skills", 
   const notes = join(occupied, "notes.txt");
   mkdirSync(occupied);
   writeFileSync(notes, "Keep my notes");
-  const options = { home, codexHome, npm };
+  const options = { home, codexHome, claudeHome, npm, agent: "codex" };
   assert.throws(
     () => installBundled({ ...options, selected: ["documentation-and-adrs"] }),
     /already exists without a nonempty SKILL\.md/,
@@ -105,6 +108,33 @@ test("the bundled and repository installers only add missing requested skills", 
   };
   assert.ok(installMissingSkills(repository) >= 6);
   assert.equal(installMissingSkills(repository), 0);
+
+  const claude = {
+    ...options,
+    agent: "claude-code",
+    selected: ["idea-refine"],
+  };
+  assert.equal(installBundled(claude), 1);
+  assert.equal(installBundled(claude), 0);
+  assert.equal(
+    readFileSync(join(claudeHome, "skills", "idea-refine", "SKILL.md"), "utf8"),
+    "New skill",
+  );
+  for (const agent of [
+    "universal",
+    "gemini-cli",
+    "github-copilot",
+    "opencode",
+  ]) {
+    assert.equal(
+      installBundled({ home, npm, agent, selected: ["idea-refine"] }),
+      0,
+    );
+  }
+  assert.throws(
+    () => installBundled({ ...claude, agent: "unknown" }),
+    /Unknown installer target/,
+  );
   for (const file of existing)
     assert.equal(readFileSync(file, "utf8"), "Keep my version");
 
@@ -112,25 +142,27 @@ test("the bundled and repository installers only add missing requested skills", 
     .trim()
     .split("\n")
     .map(JSON.parse);
-  assert.equal(calls.length, 5);
+  assert.equal(calls.length, 6);
   assert.equal(calls[0][5], "addyosmani/agent-skills");
-  assert.deepEqual(calls[0].slice(11), ["documentation-and-adrs"]);
+  assert.deepEqual(calls[0].slice(12), ["documentation-and-adrs"]);
   assert.equal(calls[1][5], "addyosmani/agent-skills");
-  assert.deepEqual(calls[1].slice(11).sort(), [
+  assert.deepEqual(calls[1].slice(12).sort(), [
     "planning-and-task-breakdown",
     "spec-driven-development",
   ]);
   assert.match(calls[2][5], /^mattpocock\/skills#[a-f0-9]{40}$/);
-  assert.deepEqual(calls[2].slice(11), ["grill-me"]);
+  assert.deepEqual(calls[2].slice(12), ["grill-me"]);
   assert.equal(calls[3][5], "mattpocock/skills");
-  assert.deepEqual(calls[3].slice(11), ["codebase-design"]);
+  assert.deepEqual(calls[3].slice(12), ["codebase-design"]);
   assert.equal(calls[4][5], ".");
-  const localNames = calls[4].slice(11);
+  const localNames = calls[4].slice(12);
   assert.ok(
     localNames.includes("project-planning") &&
       localNames.includes("retro-loop"),
   );
-  for (const args of calls) {
+  assert.equal(calls[5][5], "addyosmani/agent-skills");
+  assert.deepEqual(calls[5].slice(12), ["idea-refine"]);
+  for (const [index, args] of calls.entries()) {
     assert.deepEqual(args.slice(0, 5), [
       "exec",
       "--yes",
@@ -138,6 +170,13 @@ test("the bundled and repository installers only add missing requested skills", 
       "skills@latest",
       "add",
     ]);
-    assert.deepEqual(args.slice(6, 11), ["-g", "-a", "codex", "-y", "--skill"]);
+    assert.deepEqual(args.slice(6, 12), [
+      "-g",
+      "-a",
+      index === 5 ? "claude-code" : "codex",
+      "--copy",
+      "-y",
+      "--skill",
+    ]);
   }
 });
