@@ -1,5 +1,11 @@
 # jantrw-skills
 
+## 0.3.0
+
+### Minor Changes
+
+- b94679e: Support multiple agent harnesses in the missing-skill installer and document the project-planning workflow.
+
 ## 0.2.0
 
 ### Minor Changes

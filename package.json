@@ -1,6 +1,6 @@
 {
   "name": "jantrw-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "install:skills": "node skills/project-planning/scripts/install-skills.mjs --repo",
