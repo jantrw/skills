@@ -5,7 +5,21 @@ description: Guide a software project or feature from an initial idea to an impl
 
 # Project Planning
 
-Run the phases in order in the current conversation. At the start of each phase, resolve the named installed skill, read its `SKILL.md`, and follow its instructions for that phase. Use the skill catalog or look in the project and user skill directories, including `~/.agents/skills`. If the skill is missing, report its name and pause at that phase.
+## Check dependencies
+
+Before starting the phases, resolve all seven skills in the table through the active skill catalog or the project and user skill directories, including `~/.agents/skills` and `skills` under `CODEX_HOME` (default `~/.codex`). If an existing `SKILL.md` cannot be loaded as its named skill, report the path and pause for repair. If any skills are missing, list them and ask whether to install all of them globally for Codex. Wait for explicit approval before running the installer.
+
+After approval, use the directory containing this `SKILL.md` as `<skill-directory>` and pass exactly the missing skill names you listed:
+
+```sh
+npm --prefix "<skill-directory>" run install:skills -- <missing-skill-names>
+```
+
+The command runs the [bundled installer](scripts/install-skills.mjs) and skips skills that are already installed. Check the user skill directories again after installation so newly installed skills can be loaded in this conversation. If the user declines or any dependency is still unavailable, report the missing names and pause.
+
+## Run the phases
+
+Run the phases in order in the current conversation. At the start of each phase, read the named skill's `SKILL.md` and follow its instructions for that phase. If a skill becomes unavailable during planning, use the dependency check above before continuing that phase.
 
 Use the decisions and artifact paths from completed phases as input. A phase is complete when it meets the condition below and any approval required by its skill. If a phase needs a user decision, ask the question, state the current phase and what is pending, and resume that phase when the user replies. When a later finding changes an earlier decision, update the affected artifacts and renew any required approval before using the change downstream.
 

@@ -32,6 +32,8 @@ npm run install:skills
 
 This installs the repository's skills and the seven `project-planning` dependencies globally for Codex. It skips skills that are already installed.
 
+When you start `project-planning` on its own, it offers to install any missing planning dependencies before the first phase.
+
 ### Install all skills globally
 
 ```sh

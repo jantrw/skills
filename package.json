@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "scripts": {
-    "install:skills": "node scripts/install-skills.mjs",
+    "install:skills": "node skills/project-planning/scripts/install-skills.mjs --repo",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "check-frontmatter": "node scripts/check-frontmatter.mjs",

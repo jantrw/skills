@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": {
+    "install:skills": "node scripts/install-skills.mjs"
+  }
+}
