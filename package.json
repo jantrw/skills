@@ -3,10 +3,11 @@
   "version": "0.1.1",
   "private": true,
   "scripts": {
+    "install:skills": "node scripts/install-skills.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
-    "test": "node scripts/check-frontmatter.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit",
     "release:tag": "changeset tag"

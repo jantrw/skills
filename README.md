@@ -22,6 +22,16 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 Requires Node.js 22.20 or later.
 
+### Install missing skills for Codex
+
+Run this from a checkout on Linux, Windows 11, or macOS with Git installed:
+
+```sh
+npm run install:skills
+```
+
+This installs the repository's skills and the seven `project-planning` dependencies globally for Codex. It skips skills that are already installed.
+
 ### Install all skills globally
 
 ```sh
