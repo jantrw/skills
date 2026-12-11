@@ -2,11 +2,13 @@ import {
   constants,
   copyFileSync,
   cpSync,
+  lstatSync,
   mkdirSync,
   readdirSync,
   readFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import {
   getSkillLockPath,
   readSkillLock,
@@ -33,9 +35,17 @@ const provenanceFields = [
   "installMode",
 ];
 
-function verifySource(lock, name) {
-  if (!Object.hasOwn(lock.skills, name)) return false;
-  const current = lock.skills[name];
+function skillEntries(lock) {
+  const skills = lock?.skills;
+  if (!skills || typeof skills !== "object" || Array.isArray(skills)) {
+    throw new Error(`${getSkillLockPath()} must contain a skills object.`);
+  }
+  return skills;
+}
+
+function verifySource(skills, name) {
+  if (!Object.hasOwn(skills, name)) return false;
+  const current = skills[name];
   const entry = staged[name];
   if (!current || provenanceFields.some((key) => current[key] !== entry[key])) {
     throw new Error(
@@ -45,7 +55,7 @@ function verifySource(lock, name) {
   return true;
 }
 
-function copyMissingSkill(from, target) {
+function copyMissingFiles(from, target) {
   try {
     mkdirSync(target);
   } catch (error) {
@@ -56,56 +66,81 @@ function copyMissingSkill(from, target) {
     );
   }
 
-  try {
-    for (const entry of readdirSync(from)) {
-      if (entry === "SKILL.md") continue;
-      cpSync(join(from, entry), join(target, entry), {
-        recursive: true,
-        force: false,
-        errorOnExist: true,
-      });
-    }
-    // Publish the manifest last so an interrupted copy cannot load as a skill.
-    copyFileSync(
-      join(from, "SKILL.md"),
-      join(target, "SKILL.md"),
-      constants.COPYFILE_EXCL,
-    );
-  } catch (error) {
-    throw new Error(
-      `Could not finish ${target}. Repair or move this entry before retrying (${error.message}).`,
-      { cause: error },
-    );
+  const directory = lstatSync(target, { bigint: true });
+  if (!directory.isDirectory()) {
+    throw new Error(`${target} changed during installation.`);
   }
+  for (const entry of readdirSync(from)) {
+    if (entry === "SKILL.md") continue;
+    cpSync(join(from, entry), join(target, entry), {
+      recursive: true,
+      force: false,
+      errorOnExist: true,
+    });
+  }
+  return directory;
 }
 
 if (operation === "check") {
-  const lock = await readSkillLock();
-  for (const name of args) verifySource(lock, name);
+  const skills = skillEntries(await readSkillLock());
+  for (const name of args) verifySource(skills, name);
 } else {
   const [name, from, target] = args;
-  await updateSkillLock((lock) => async (save) => {
-    const tracked = verifySource(lock, name);
-    if (!tracked) {
-      lock.skills[name] = staged[name];
-      await save();
-    }
-
-    try {
-      copyMissingSkill(from, target);
-    } catch (error) {
-      if (!tracked) {
-        delete lock.skills[name];
-        try {
-          await save();
-        } catch (rollbackError) {
-          throw new Error(
-            `${error.message} Could not remove the new ${name} record from ${getSkillLockPath()} (${rollbackError.message}).`,
-            { cause: rollbackError },
-          );
-        }
-      }
-      throw error;
-    }
+  const entry = staged[name];
+  const created = await updateSkillLock((lock) => async (save) => {
+    const skills = skillEntries(lock);
+    if (verifySource(skills, name)) return false;
+    skills[name] = entry;
+    await save();
+    return true;
   });
+
+  try {
+    // The CLI can reclaim a five-second-old mutex. Copy support files outside it.
+    const directory = copyMissingFiles(from, target);
+    await updateSkillLock((lock) => () => {
+      if (!verifySource(skillEntries(lock), name)) {
+        throw new Error(`${getSkillLockPath()} no longer tracks ${name}.`);
+      }
+      const current = lstatSync(target, { bigint: true });
+      if (
+        !current.isDirectory() ||
+        current.dev !== directory.dev ||
+        current.ino !== directory.ino
+      ) {
+        throw new Error(`${target} changed during installation.`);
+      }
+      // Publish the manifest last so an interrupted copy cannot load as a skill.
+      copyFileSync(
+        join(from, "SKILL.md"),
+        join(target, "SKILL.md"),
+        constants.COPYFILE_EXCL,
+      );
+    });
+  } catch (error) {
+    const failure = new Error(
+      `Could not finish ${target}. Repair or move this entry before retrying (${error.message}).`,
+      { cause: error },
+    );
+    if (created) {
+      try {
+        await updateSkillLock((lock) => async (save) => {
+          const skills = skillEntries(lock);
+          if (
+            !Object.hasOwn(skills, name) ||
+            !isDeepStrictEqual(skills[name], entry)
+          )
+            return;
+          delete skills[name];
+          await save();
+        });
+      } catch (rollbackError) {
+        throw new Error(
+          `${failure.message} Could not remove the new ${name} record from ${getSkillLockPath()} (${rollbackError.message}).`,
+          { cause: rollbackError },
+        );
+      }
+    }
+    throw failure;
+  }
 }

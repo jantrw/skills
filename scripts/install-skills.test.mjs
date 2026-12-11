@@ -56,13 +56,28 @@ function fixture(t) {
   const gitConfigCheck = join(home, "git-config-check.json");
   const provenance = join(home, "provenance.json");
   const publishConflict = join(home, "publish-conflict.json");
+  const copyRace = join(home, "copy-race");
   writeFileSync(
     lockModule,
     `
-    import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+    import fs, { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
     import { realpath } from "node:fs/promises";
+    import { syncBuiltinESMExports } from "node:module";
     import { homedir } from "node:os";
     import { dirname, join } from "node:path";
+    let updating = false;
+    if (process.env.XDG_STATE_HOME === ${JSON.stringify(stateHome)} && existsSync(${JSON.stringify(copyRace)})) {
+      fs.cpSync = () => {
+        // Model another CLI acquiring even a stale mutex during a long copy.
+        const lock = readSkillLock();
+        const registrations = JSON.parse(readFileSync(${JSON.stringify(copyRace)}, "utf8"));
+        Object.assign(lock.skills, registrations);
+        writeFileSync(getSkillLockPath(), JSON.stringify(lock));
+        writeFileSync(${JSON.stringify(copyRace)}, String(updating));
+        throw new Error("Fixture support-file copy failed");
+      };
+      syncBuiltinESMExports();
+    }
     export function getSkillLockPath() {
       const state = process.env.XDG_STATE_HOME;
       return join(state ? join(state, "skills") : join(homedir(), ".agents"), ".skill-lock.json");
@@ -88,11 +103,16 @@ function fixture(t) {
       }
     }
     async function updateSkillLock(change) {
-      const lockPath = getSkillLockPath();
-      const lock = readSkillLock();
+      updating = true;
+      try {
+        const lockPath = getSkillLockPath();
+        const lock = readSkillLock();
 		const result = change(lock);
 		await writeLockFile(await realpath(lockPath).catch(() => lockPath), lock);
 		return result;
+      } finally {
+        updating = false;
+      }
     }
   `,
   );
@@ -205,6 +225,7 @@ function fixture(t) {
     gitConfigCheck,
     provenance,
     publishConflict,
+    copyRace,
     readCalls: () =>
       existsSync(calls)
         ? readFileSync(calls, "utf8").trim().split("\n").map(JSON.parse)
@@ -563,15 +584,17 @@ test("global provenance and successful upstream warnings are preserved", (t) => 
     },
   };
   mkdirSync(dirname(globalLock), { recursive: true });
-  writeFileSync(globalLock, "{ broken");
-  assert.throws(
-    () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
-    /Could not read the global skills lock/,
-  );
-  assert.ok(
-    !existsSync(join(options.home, ".agents", "skills", "idea-refine")),
-  );
-  assert.equal(readFileSync(globalLock, "utf8"), "{ broken");
+  for (const invalid of ["{ broken", '{"version":3,"skills":[]}']) {
+    writeFileSync(globalLock, invalid);
+    assert.throws(
+      () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
+      /Could not read the global skills lock/,
+    );
+    assert.ok(
+      !existsSync(join(options.home, ".agents", "skills", "idea-refine")),
+    );
+    assert.equal(readFileSync(globalLock, "utf8"), invalid);
+  }
 
   writeFileSync(globalLock, JSON.stringify(old));
   writeFileSync(audit, "");
@@ -756,4 +779,48 @@ test("a target created during lock registration keeps its files and existing pro
     JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
     originalSkills,
   );
+});
+
+test("a failed bulk copy preserves registrations made during the copy", (t) => {
+  const unrelated = { unrelated: { source: "other/unrelated" } };
+  const refreshed = {
+    "idea-refine": {
+      source: "https://github.com/addyosmani/agent-skills",
+      sourceType: "github",
+      installMode: "copy",
+      installedAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-02-01T00:00:00.000Z",
+    },
+  };
+  for (const registrations of [unrelated, { ...unrelated, ...refreshed }]) {
+    const options = fixture(t);
+    const target = join(options.home, ".agents", "skills", "idea-refine");
+    writeFileSync(options.copyRace, JSON.stringify(registrations));
+    assert.throws(
+      () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
+      /Fixture support-file copy failed/,
+    );
+    assert.deepEqual(
+      JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+      registrations,
+    );
+    assert.equal(readFileSync(options.copyRace, "utf8"), "false");
+    assert.ok(!existsSync(join(target, "SKILL.md")));
+  }
+});
+
+test("a lock changed to an array before publication is preserved", (t) => {
+  const options = fixture(t);
+  const target = join(options.home, ".agents", "skills", "idea-refine");
+  const invalid = '{"version":3,"skills":[]}';
+  writeFileSync(
+    options.publishConflict,
+    JSON.stringify([options.globalLock, invalid]),
+  );
+  assert.throws(
+    () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
+    /must contain a skills object/,
+  );
+  assert.equal(readFileSync(options.globalLock, "utf8"), invalid);
+  assert.ok(!existsSync(join(target, "SKILL.md")));
 });
