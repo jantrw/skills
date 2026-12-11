@@ -16,6 +16,7 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { isSkillName } from "./skill-name.mjs";
 import { CORE_SCHEMA, load } from "./vendor/js-yaml.mjs";
 
 const skillsVersion = "1.10.1";
@@ -229,7 +230,7 @@ export function installMissingSkills({
       .filter(
         (entry) =>
           entry.isDirectory() &&
-          /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.name) &&
+          isSkillName(entry.name) &&
           lstatSync(join(repositorySkills, entry.name, "SKILL.md"), {
             throwIfNoEntry: false,
           }),
