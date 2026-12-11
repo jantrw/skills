@@ -76,10 +76,10 @@ if (operation === "check") {
   const skills = skillEntries(await readSkillLock());
   for (const name of args) verifySource(skills, name);
 } else {
-  const [name, from, target, installer, checkGrillingConsent, ...directories] =
+  const [name, from, target, reader, checkGrillingConsent, ...directories] =
     args;
   const { needsGrilling, readInstalledSkill, requireGrilling } = await import(
-    installer
+    reader
   );
   const isInstalled = () => {
     const current = readInstalledSkill(directories, name);

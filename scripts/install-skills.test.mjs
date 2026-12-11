@@ -16,6 +16,9 @@ import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installMissingSkills } from "../skills/project-planning/scripts/install-skills.mjs";
 
+// mattpocock/skills, skills/productivity/grill-me/SKILL.md
+const grillMeRedirect = 'Call the Skill tool with "grilling".';
+
 function skillText(name, body = "Original instructions.") {
   return `---\nname: '${name}' # Installed version\ndescription: >-\n  Installed skill for testing.\n---\n\n${body}\n`;
 }
@@ -131,13 +134,16 @@ function fixture(t) {
     npm,
     `
     import assert from "node:assert/strict";
-    import { appendFileSync, copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+    import { appendFileSync, copyFileSync, cpSync, mkdirSync, writeFileSync } from "node:fs";
     import { join } from "node:path";
     const [command, flag, prefix, ...args] = process.argv.slice(2);
     assert.deepEqual([command, flag, prefix], ["install", "--prefix", process.cwd()]);
     assert.ok(args.includes("skills@1.10.1") && args.includes("--ignore-scripts"));
     appendFileSync(${JSON.stringify(npmCalls)}, "install\\n");
     const skills = join(prefix, "node_modules", "skills");
+    if (args.includes("yaml@2.9.1")) {
+      cpSync(${JSON.stringify(dirname(fileURLToPath(import.meta.resolve("yaml/package.json"))))}, join(prefix, "node_modules", "yaml"), { recursive: true });
+    }
     mkdirSync(join(skills, "bin"), { recursive: true });
     mkdirSync(join(skills, "dist", "_chunks"), { recursive: true });
     writeFileSync(join(skills, "package.json"), JSON.stringify({ version: "1.10.1" }));
@@ -284,7 +290,9 @@ test("the bundled and repository installers only add missing requested skills", 
   assert.equal(installBundled(approved), 1);
   assert.equal(countNpmCalls(), 1);
   assert.equal(installBundled(approved), 0);
-  assert.equal(countNpmCalls(), 1);
+  assert.equal(readCalls().length, 1);
+  assert.ok(!existsSync(join(installedSkill, "node_modules")));
+  const beforeRepoInstall = countNpmCalls();
   assert.equal(
     readFileSync(
       join(sharedSkills, "documentation-and-adrs", "scripts", "example.mjs"),
@@ -298,9 +306,9 @@ test("the bundled and repository installers only add missing requested skills", 
     repository: fileURLToPath(new URL("../", import.meta.url)),
   };
   assert.ok(installMissingSkills(repository) >= 7);
-  assert.equal(countNpmCalls(), 2);
+  assert.equal(countNpmCalls(), beforeRepoInstall + 1);
   assert.equal(installMissingSkills(repository), 0);
-  assert.equal(countNpmCalls(), 2);
+  assert.equal(countNpmCalls(), beforeRepoInstall + 1);
   for (const file of existing)
     assert.equal(
       readFileSync(file, "utf8"),
@@ -328,6 +336,11 @@ test("the bundled and repository installers only add missing requested skills", 
   assert.equal(calls[4][0], resolve(repository.repository));
   assert.ok(calls[4][1].includes("project-planning"));
   assert.ok(calls[4][1].includes("retro-loop"));
+
+  writeSkill(sharedSkills, "grill-me", grillMeRedirect);
+  assert.equal(installMissingSkills(repository), 1);
+  assert.deepEqual(readCalls().at(-1).slice(9), ["grilling"]);
+  assert.equal(installMissingSkills(repository), 0);
 });
 
 test("global copies use the actual target without replacing compatible copies", (t) => {
@@ -489,9 +502,7 @@ test("an installed grill-me shim needs explicit approval to add grilling", (t) =
   const install = fixture(t);
   const { home, readCalls } = install;
   const skills = join(home, ".agents", "skills");
-  // mattpocock/skills, skills/productivity/grill-me/SKILL.md
-  const directive = 'Call the Skill tool with "grilling".';
-  const path = writeSkill(skills, "grill-me", directive);
+  const path = writeSkill(skills, "grill-me", grillMeRedirect);
   const options = { ...install, selected: ["grill-me"] };
   assert.throws(() => installMissingSkills(options), /include grilling/);
   assert.deepEqual(readCalls(), []);
@@ -500,7 +511,10 @@ test("an installed grill-me shim needs explicit approval to add grilling", (t) =
     1,
   );
   assert.equal(installMissingSkills(options), 0);
-  assert.equal(readFileSync(path, "utf8"), skillText("grill-me", directive));
+  assert.equal(
+    readFileSync(path, "utf8"),
+    skillText("grill-me", grillMeRedirect),
+  );
   assert.deepEqual(
     readCalls().map((args) => [args[1], args.slice(9)]),
     [["https://github.com/mattpocock/skills", ["grilling"]]],
@@ -533,7 +547,9 @@ test("forwarding instructions are distinguished from incidental mentions", (t) =
   writeSkill(
     skills,
     "grill-me",
-    "Interview me about the redesign. Use grilling techniques when useful.\n\n````md\n```\nUse the grilling skill instead.\n````\n\n~~~md\nDelegate the interview to `$grilling`.\n~~~",
+    "Interview me about the redesign. Use grilling techniques when useful.\n\n````md\n```\nUse the grilling skill instead.\n````\n\n~~~md\nDelegate the interview to `$grilling`.\n" +
+      grillMeRedirect +
+      "\n~~~",
   );
   assert.equal(installMissingSkills({ ...options, selected }), 0);
   for (const directive of [

@@ -9,15 +9,14 @@ import {
   realpathSync,
   rmSync,
   rmdirSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { isSkillName } from "./skill-name.mjs";
-import { CORE_SCHEMA, load } from "./vendor/js-yaml.mjs";
 
 const skillsVersion = "1.10.1";
 const dependencies = [
@@ -41,102 +40,6 @@ const dependencies = [
     ["domain-modeling", "codebase-design", "grilling"],
   ],
 ];
-
-function readSkill(directory, name) {
-  const target = join(directory, name);
-  const invalid = (reason) =>
-    new Error(
-      `Cannot load ${name} at ${target}. Repair or move this entry before retrying (${reason}).`,
-    );
-  let markdown;
-  try {
-    if (!lstatSync(target, { throwIfNoEntry: false })) return;
-    const file = join(target, "SKILL.md");
-    if (!statSync(file, { throwIfNoEntry: false })?.isFile()) {
-      throw new Error("expected a readable SKILL.md file");
-    }
-    markdown = readFileSync(file, "utf8");
-  } catch (error) {
-    throw invalid(error.message);
-  }
-
-  const frontmatter =
-    /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(
-      markdown,
-    );
-  if (!frontmatter) throw invalid("missing YAML frontmatter");
-
-  let metadata;
-  try {
-    metadata = load(frontmatter[1], { schema: CORE_SCHEMA });
-  } catch (error) {
-    throw invalid(error.message);
-  }
-  if (metadata?.name !== name) throw invalid(`expected name "${name}"`);
-  if (
-    typeof metadata.description !== "string" ||
-    !metadata.description.trim()
-  ) {
-    throw invalid("expected a non-empty description");
-  }
-  return frontmatter[2];
-}
-
-export function readInstalledSkill(directories, name) {
-  return directories
-    .map((directory) => readSkill(directory, name))
-    .find((body) => body !== undefined);
-}
-
-function forwardsToGrilling(body = "") {
-  // Matt Pocock's current grill-me is a one-line redirect.
-  if (body.trim() === 'Call the Skill tool with "grilling".') return true;
-
-  // ponytail: match forwarding instructions in known shims, not incidental mentions of grilling.
-  const directive =
-    /(?:^|[.!?][ \t]+)[ \t]*(?:[-*][ \t]+)?\**(?:use|load|read(?: and follow)?|invoke|follow|run|call|delegate\b[^.!?]*?\bto|this skill (?:has )?(?:moved|redirects) to)[ \t]+(?:the[ \t]+)?/gi;
-  const target =
-    /^\**(?:\x60[/$]?grilling\x60|[/$]grilling(?![\w-])|\[\x60?[/$]?grilling\x60?(?:[ \t]+skill)?\]\(|grilling\**(?=[ \t]+(?:skill|instead)\b|[.!?]|$))/i;
-  let fence;
-  for (const line of body.split(/\r?\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (
-        marker?.[1][0] === fence[0] &&
-        marker[1].length >= fence.length &&
-        !marker[2].trim()
-      ) {
-        fence = undefined;
-      }
-      continue;
-    }
-    if (marker) {
-      fence = marker[1];
-      continue;
-    }
-    if (
-      [...line.matchAll(directive)].some(({ 0: text, index }) =>
-        target.test(line.slice(index + text.length)),
-      )
-    ) {
-      return true;
-    }
-  }
-  return false;
-}
-
-export function needsGrilling(directories, body) {
-  return (
-    forwardsToGrilling(body) &&
-    readInstalledSkill(directories, "grilling") === undefined
-  );
-}
-
-export function requireGrilling() {
-  throw new Error(
-    "The installed grill-me forwards to grilling. Explicitly include grilling in the skills to install.",
-  );
-}
 
 function spawnNode(args, cwd, message, env) {
   const { error, status, stdout, stderr } = spawnSync(process.execPath, args, {
@@ -241,7 +144,6 @@ export function installMissingSkills({
     );
   }
 
-  const installedSkill = (name) => readInstalledSkill(directories, name);
   const packages = [...dependencies];
   if (repository) {
     const repositorySkills = join(repository, "skills");
@@ -270,45 +172,24 @@ export function installMissingSkills({
       ? selected
       : [...known.keys()].filter((name) => name !== "grilling"),
   );
-  const needsGrillingConsent = (body) =>
-    !wanted.has("grilling") && needsGrilling(directories, body);
-  const findMissing = () => {
-    const missing = new Set();
-    for (const name of wanted) {
-      const installed = installedSkill(name);
-      if (installed === undefined) missing.add(name);
-      if (name === "grill-me" && needsGrillingConsent(installed)) {
-        if (selected.length) requireGrilling();
-        missing.add("grilling");
-      }
-    }
-    return missing;
-  };
-  // These are the global copy destinations of the pinned skills CLI.
-  const claude = agent === "claude-code";
-  const destination = claude ? claudeSkills : sharedSkills;
   const agentsDirectory = join(home, ".agents");
   const lock = join(agentsDirectory, ".project-planning-install.lock");
   const locked = () =>
     new Error(
       `Installation is locked at ${lock}. Wait for the other installer, or remove the empty lock directory after verifying the previous process has stopped.`,
     );
-  if (findMissing().size === 0) {
-    if (lstatSync(lock, { throwIfNoEntry: false })) throw locked();
-    return 0;
-  }
-  mkdirSync(agentsDirectory, { recursive: true });
-  try {
-    mkdirSync(lock);
-  } catch (error) {
-    if (error.code !== "EEXIST") throw error;
-    throw locked();
-  }
+  if (lstatSync(lock, { throwIfNoEntry: false })) throw locked();
 
+  const useRepoYaml =
+    (repository || !isEntryPoint) &&
+    lstatSync(
+      new URL("../../../node_modules/yaml/package.json", import.meta.url),
+      { throwIfNoEntry: false },
+    );
   let temporary;
-  try {
-    const missing = findMissing();
-    if (missing.size === 0) return 0;
+  let lockedByUs = false;
+  function prepareTools() {
+    if (temporary) return;
     // macOS resolves /var to /private/var in the child process's cwd.
     temporary = mkdtempSync(
       join(realpathSync(tmpdir()), "project-planning-install-"),
@@ -326,11 +207,59 @@ export function installMissingSkills({
         "--no-audit",
         "--no-fund",
         `skills@${skillsVersion}`,
+        ...(useRepoYaml ? [] : ["yaml@2.9.1"]),
       ],
       temporary,
       "Could not prepare the skills installer.",
     );
     if (npmOutput) process.stdout.write(npmOutput);
+  }
+
+  try {
+    let reader = fileURLToPath(new URL("./read-skill.mjs", import.meta.url));
+    // A standalone skill has no node_modules. Load its reader beside the temporary npm tools.
+    if (!useRepoYaml) {
+      prepareTools();
+      const copy = join(temporary, "read-skill.mjs");
+      copyFileSync(reader, copy);
+      reader = copy;
+    }
+    const { readSkill, readInstalledSkill, needsGrilling, requireGrilling } =
+      createRequire(import.meta.url)(reader);
+    const installedSkill = (name) => readInstalledSkill(directories, name);
+    const needsGrillingConsent = (body) =>
+      !wanted.has("grilling") && needsGrilling(directories, body);
+    const findMissing = () => {
+      const missing = new Set();
+      for (const name of wanted) {
+        const installed = installedSkill(name);
+        if (installed === undefined) missing.add(name);
+        if (name === "grill-me" && needsGrillingConsent(installed)) {
+          if (selected.length) requireGrilling();
+          missing.add("grilling");
+        }
+      }
+      return missing;
+    };
+    // These are the global copy destinations of the pinned skills CLI.
+    const claude = agent === "claude-code";
+    const destination = claude ? claudeSkills : sharedSkills;
+    if (findMissing().size === 0) {
+      if (lstatSync(lock, { throwIfNoEntry: false })) throw locked();
+      return 0;
+    }
+    mkdirSync(agentsDirectory, { recursive: true });
+    try {
+      mkdirSync(lock);
+      lockedByUs = true;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      throw locked();
+    }
+
+    const missing = findMissing();
+    if (missing.size === 0) return 0;
+    prepareTools();
     const skillsPackage = join(temporary, "node_modules", "skills");
     const record = prepareLockUpdater(
       skillsPackage,
@@ -459,7 +388,7 @@ syncBuiltinESMExports();
           name,
           join(stagedSkills, name),
           resolve(destination, name),
-          import.meta.url,
+          pathToFileURL(reader).href,
           String(checkGrillingConsent),
           ...approvedDirectories,
         ],
@@ -472,7 +401,7 @@ syncBuiltinESMExports();
     try {
       if (temporary) rmSync(temporary, { recursive: true, force: true });
     } finally {
-      rmdirSync(lock);
+      if (lockedByUs) rmdirSync(lock);
     }
   }
 }
