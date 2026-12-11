@@ -45,9 +45,9 @@ export function readInstalledSkill(directories, name) {
 function forwardsToGrilling(body = "") {
   // ponytail: match forwarding instructions in known shims, not incidental mentions of grilling.
   const directive =
-    /(?:^|[.!?][ \t]+)[ \t]*(?:[-*][ \t]+)?\**(?:use|load|read(?: and follow)?|invoke|follow|run|call|delegate\b[^.!?]*?\bto|this skill (?:has )?(?:moved|redirects) to)[ \t]+(?:the[ \t]+)?/gi;
+    /(?:^|[.!?][ \t]+)[ \t]*(?:[-*][ \t]+)?\**(?:use|load|read(?: and follow)?|invoke|follow|run|call|delegate (?:this|the) interview to|this skill (?:has )?(?:moved|redirects) to)[ \t]+(?:the[ \t]+)?/gi;
   const target =
-    /^\**(?:\x60[/$]?grilling\x60|[/$]grilling(?![\w-])|\[\x60?[/$]?grilling\x60?(?:[ \t]+skill)?\]\(|grilling\**(?=[ \t]+(?:skill|instead)\b|[.!?]|$))/i;
+    /^\**(?:\x60[/$]?grilling\x60|[/$]?grilling|\[\x60?[/$]?grilling\x60?(?:[ \t]+skill)?\]\([^()]+\))\**(?:[ \t]+skill)?(?:[ \t]+instead)?\**(?=[.!?](?:[ \t]|$)|[ \t]*$)/i;
   let fence;
   for (const line of body.split(/\r?\n/)) {
     const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);

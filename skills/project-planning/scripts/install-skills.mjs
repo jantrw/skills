@@ -69,7 +69,7 @@ function prepareLockUpdater(skillsPackage, cwd, home, stateHome) {
   ].join("\n\t\t");
   const guardedWrite = [
     "const result = change(lock);",
-    "const save = async () => writeLockFile(await realpath(lockPath).catch(() => lockPath), lock);",
+    "const save = async (target) => writeLockFile(target ?? await realpath(lockPath).catch(() => lockPath), lock);",
     'if (typeof result === "function") return result(save);',
     "await save();",
     "return result;",

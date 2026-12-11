@@ -3,6 +3,7 @@ import {
   lstatSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   renameSync,
   rmSync,
 } from "node:fs";
@@ -43,6 +44,26 @@ function skillEntries(lock) {
   return skills;
 }
 
+function resolveSkillLockPath() {
+  const path = getSkillLockPath();
+  try {
+    return realpathSync(path);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    if (lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      throw new Error(
+        `WARNING: The global skills lock at ${path} is a dangling symlink. Restore its target or repair the link before retrying.`,
+      );
+    }
+    return path;
+  }
+}
+
+function readGlobalLock() {
+  resolveSkillLockPath();
+  return readSkillLock();
+}
+
 function verifySource(skills, name) {
   const key = sanitizeName(name);
   const alias = Object.keys(skills).find(
@@ -73,7 +94,7 @@ function verifyMissingTarget(target) {
 }
 
 if (operation === "check") {
-  const skills = skillEntries(await readSkillLock());
+  const skills = skillEntries(await readGlobalLock());
   for (const name of args) verifySource(skills, name);
 } else {
   const [name, from, target, reader, checkGrillingConsent, ...directories] =
@@ -111,9 +132,9 @@ if (operation === "check") {
         if (!registered) {
           verifyMissingTarget(target);
           skills[name] = entry;
-          await save();
+          await save(resolveSkillLockPath());
           created = true;
-          if (!verifySource(skillEntries(await readSkillLock()), name)) {
+          if (!verifySource(skillEntries(await readGlobalLock()), name)) {
             throw new Error(`${getSkillLockPath()} no longer tracks ${name}.`);
           }
           if (isInstalled()) return;
@@ -140,7 +161,7 @@ if (operation === "check") {
         )
           return;
         delete skills[name];
-        await save();
+        await save(resolveSkillLockPath());
       });
     }
   } catch (rollbackError) {

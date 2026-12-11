@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import {
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
+  readlinkSync,
+  renameSync,
   rmdirSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -57,6 +61,7 @@ function fixture(t) {
   const fail = join(home, "fail");
   const audit = join(home, "audit");
   const lockFail = join(home, "lock-fail");
+  const lockReplacement = join(home, "lock-replacement");
   const gitConfigCheck = join(home, "git-config-check.json");
   const provenance = join(home, "provenance.json");
   const publishConflict = join(home, "publish-conflict.json");
@@ -64,7 +69,7 @@ function fixture(t) {
   writeFileSync(
     lockModule,
     `
-    import fs, { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+    import fs, { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
     import { realpath } from "node:fs/promises";
     import { syncBuiltinESMExports } from "node:module";
     import { homedir } from "node:os";
@@ -101,6 +106,9 @@ function fixture(t) {
         return JSON.parse(readFileSync(getSkillLockPath(), "utf8"));
       } catch (error) {
         if (error.code !== "ENOENT") throw error;
+        if (updating && process.env.XDG_STATE_HOME === ${JSON.stringify(stateHome)} && lstatSync(${JSON.stringify(lockReplacement)}, { throwIfNoEntry: false })) {
+          renameSync(${JSON.stringify(lockReplacement)}, getSkillLockPath());
+        }
         return { version: 3, skills: {}, dismissed: {} };
       }
     }
@@ -236,6 +244,7 @@ function fixture(t) {
     stateHome,
     globalLock,
     lockFail,
+    lockReplacement,
     audit,
     conflict,
     fail,
@@ -547,12 +556,14 @@ test("forwarding instructions are distinguished from incidental mentions", (t) =
   writeSkill(
     skills,
     "grill-me",
-    "Interview me about the redesign. Use grilling techniques when useful.\n\n````md\n```\nUse the grilling skill instead.\n````\n\n~~~md\nDelegate the interview to `$grilling`.\n" +
+    "Interview me about the redesign. Use grilling techniques when useful.\nUse the grilling skill if the user explicitly asks for it.\n\n````md\n```\nUse the grilling skill instead.\n````\n\n~~~md\nDelegate the interview to `$grilling`.\n" +
       grillMeRedirect +
       "\n~~~",
   );
   assert.equal(installMissingSkills({ ...options, selected }), 0);
   for (const directive of [
+    "Use the grilling skill.",
+    "Invoke /grilling.",
     "Delegate this interview to `$grilling`.",
     "```md\nexample\n```\nRead and follow the [grilling skill](../grilling/SKILL.md) instead.",
   ]) {
@@ -975,4 +986,33 @@ test("a lock changed to an array before publication is preserved", (t) => {
   );
   assert.equal(readFileSync(options.globalLock, "utf8"), invalid);
   assert.ok(!existsSync(join(target, "SKILL.md")));
+});
+
+test("a dangling global lock link is preserved before reading and before saving", (t) => {
+  const options = fixture(t);
+  const { globalLock, lockReplacement } = options;
+  const missing = join(options.home, "missing-lock-target");
+  mkdirSync(dirname(globalLock), { recursive: true });
+  symlinkSync(
+    missing,
+    globalLock,
+    process.platform === "win32" ? "junction" : "file",
+  );
+  const linkTarget = readlinkSync(globalLock);
+  const install = () =>
+    installMissingSkills({ ...options, selected: ["idea-refine"] });
+  const danglingWarning = (error) =>
+    error.message.includes(globalLock) &&
+    error.message.includes("is a dangling symlink");
+
+  assert.throws(install, danglingWarning);
+  assert.equal(readlinkSync(globalLock), linkTarget);
+  assert.deepEqual(options.readCalls(), []);
+
+  renameSync(globalLock, lockReplacement);
+  assert.throws(install, danglingWarning);
+  assert.equal(readlinkSync(globalLock), linkTarget);
+  assert.ok(lstatSync(globalLock).isSymbolicLink());
+  assert.ok(!existsSync(missing));
+  assert.deepEqual(readdirSync(join(options.home, ".agents", "skills")), []);
 });
