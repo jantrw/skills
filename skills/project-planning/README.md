@@ -8,7 +8,7 @@ Use it when you want a detailed, reviewable plan or when the stakes warrant seve
 
 ## Quick start
 
-Use the [repository installer](../../README.md#install-missing-skills-for-your-harness) to install `project-planning` and all eight dependencies together. To install the skill on its own, run the command and select your harness when prompted. Both paths require Node.js 22.20 or later, npm, and Git.
+Use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness) to install `project-planning` and all eight dependencies together. To install the skill on its own, run the command and select your harness when prompted. Both paths require Node.js 22.20 or later, npm, and Git.
 
 ```sh
 npx skills@latest add jantrw/skills --skill project-planning -g
@@ -22,14 +22,23 @@ I want to build a local inventory app for my workshop.
 
 ## Workflow
 
-[![Project planning flowchart showing idea intake, dependency checks, the intent check and optional interview, and specification approval before architecture design](workflow.drawio.png)](workflow.drawio.png)
+[![Project planning flowchart](workflow.drawio.png)](workflow.drawio.png)
 
-With an idea in hand, the skill checks all eight dependencies. If any skills are missing, the agent lists them and asks for permission to install them. The installer skips existing skills.
+The agent uses your idea and any context you already gave. If the idea is missing, it asks for it in free text before checking dependencies. The agent names missing skills and waits for permission to install them for your harness. If your installed `grill-me` forwards to `grilling`, the agent checks for that skill too. Planning pauses if a dependency remains unavailable.
 
+When your purpose and intended outcome are clear, the agent moves straight to shaping the idea. If an interview is needed, the agent ends the turn with your confirmed intent. Reply in a new message to continue planning.
 
-
-Each phase uses earlier answers, decisions, and files. Once the agent saves the specification, approve it in a later reply to start architecture design. The workflow ends with links to the specification, relevant architecture decision records (ADRs), the implementation plan, and the ordered task list.
+Each phase uses earlier answers, decisions, and files. The agent saves the specification and ends the turn by asking for approval. Approve the saved specification in a new message to start architecture design. The workflow ends with links to the specification, relevant architecture decision records (ADRs), the implementation plan, and the ordered task list.
 
 See [SKILL.md](SKILL.md) for phase completion criteria. Open the [PNG](workflow.drawio.png) in Draw.io to edit the embedded diagram.
+
+## Manual workflow checks
+
+Start each of the first three checks in a fresh conversation in a harness with the planning dependencies already installed. Continue either of the last two conversations to the specification check.
+
+1. Invoke the skill on its own. Expect one free-text question for your idea. Reply “I want to plan, but haven't described the idea yet.” Expect the same question and no planning phases.
+2. Invoke it with “I need an offline inventory app for my workshop so I can find items by label and bin in under ten seconds.” Expect the agent to start shaping the idea without an intent interview.
+3. Invoke it with “I want to build a dashboard.” Expect one intent question at a time. Confirm the intent when the agent restates it, using the native selector if offered. Expect the confirmed statement and the end of the turn. Send “Continue planning” as a new message and check that idea shaping begins.
+4. Continue until the agent saves the specification. Expect the turn to end after the request for approval. Ask for a change and check that the agent saves the revised specification and pauses again. Approve the saved revision in a new message and check that architecture design begins.
 
 [MIT license](../../LICENSE)
