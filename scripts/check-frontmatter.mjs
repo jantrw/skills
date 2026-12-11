@@ -2,7 +2,10 @@ import { globSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
-import { isSkillName } from "../skills/project-planning/scripts/skill-name.mjs";
+import {
+  isSkillName,
+  maxSkillNameLength,
+} from "../skills/project-planning/scripts/skill-name.mjs";
 
 export function frontmatterError(markdown, directoryName) {
   const block = /^---\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(markdown);
@@ -19,7 +22,7 @@ export function frontmatterError(markdown, directoryName) {
   }
   const name = document.get("name");
   if (!isSkillName(name)) {
-    return `invalid skill name ${JSON.stringify(name)}. Use lowercase letters and digits, with single hyphens between segments (for example, release-notes).`;
+    return `invalid skill name ${JSON.stringify(name)}. Use lowercase letters and digits, with single hyphens between segments (for example, release-notes). Use at most ${maxSkillNameLength} characters.`;
   }
   if (directoryName !== undefined && name !== directoryName) {
     return `expected name "${directoryName}" to match the containing directory`;
