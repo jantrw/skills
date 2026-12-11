@@ -82,6 +82,12 @@ function readSkill(directory, name) {
   return frontmatter[2];
 }
 
+export function readInstalledSkill(directories, name) {
+  return directories
+    .map((directory) => readSkill(directory, name))
+    .find((body) => body !== undefined);
+}
+
 function forwardsToGrilling(body = "") {
   // ponytail: match forwarding instructions in known shims, not incidental mentions of grilling.
   const directive =
@@ -114,6 +120,19 @@ function forwardsToGrilling(body = "") {
     }
   }
   return false;
+}
+
+export function needsGrilling(directories, body) {
+  return (
+    forwardsToGrilling(body) &&
+    readInstalledSkill(directories, "grilling") === undefined
+  );
+}
+
+export function requireGrilling() {
+  throw new Error(
+    "The installed grill-me forwards to grilling. Explicitly include grilling in the skills to install.",
+  );
 }
 
 function spawnNode(args, cwd, message, env) {
@@ -219,10 +238,7 @@ export function installMissingSkills({
     );
   }
 
-  const installedSkill = (name) =>
-    directories
-      .map((directory) => readSkill(directory, name))
-      .find((body) => body !== undefined);
+  const installedSkill = (name) => readInstalledSkill(directories, name);
   const packages = [...dependencies];
   if (repository) {
     const repositorySkills = join(repository, "skills");
@@ -251,21 +267,14 @@ export function installMissingSkills({
       ? selected
       : [...known.keys()].filter((name) => name !== "grilling"),
   );
-  const needsGrilling = (body) =>
-    forwardsToGrilling(body) &&
-    !wanted.has("grilling") &&
-    installedSkill("grilling") === undefined;
-  const requireGrilling = () => {
-    throw new Error(
-      "The installed grill-me forwards to grilling. Explicitly include grilling in the skills to install.",
-    );
-  };
+  const needsGrillingConsent = (body) =>
+    !wanted.has("grilling") && needsGrilling(directories, body);
   const findMissing = () => {
     const missing = new Set();
     for (const name of wanted) {
       const installed = installedSkill(name);
       if (installed === undefined) missing.add(name);
-      if (name === "grill-me" && needsGrilling(installed)) {
+      if (name === "grill-me" && needsGrillingConsent(installed)) {
         if (selected.length) requireGrilling();
         missing.add("grilling");
       }
@@ -419,28 +428,38 @@ syncBuiltinESMExports();
     );
 
     mkdirSync(destination, { recursive: true });
+    const checkGrillingConsent =
+      wanted.has("grill-me") &&
+      !wanted.has("grilling") &&
+      !missing.has("grilling");
+    const approvedDirectories = directories.map((directory) =>
+      resolve(directory),
+    );
     let installed = 0;
     for (const name of stillMissing) {
       const current = installedSkill(name);
       if (
         name === "grill-me" &&
-        needsGrilling(current) &&
-        !missing.has("grilling")
+        checkGrillingConsent &&
+        needsGrillingConsent(current)
       ) {
         requireGrilling();
       }
       if (current !== undefined) continue;
-      record(
+      const result = record(
         [
           "publish",
           stageLock,
           name,
           join(stagedSkills, name),
-          join(destination, name),
+          resolve(destination, name),
+          import.meta.url,
+          String(checkGrillingConsent),
+          ...approvedDirectories,
         ],
         `Could not publish ${name} with its global provenance.`,
       );
-      installed++;
+      if (result.trim() === "published") installed++;
     }
     return installed;
   } finally {

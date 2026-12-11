@@ -61,7 +61,7 @@ function fixture(t) {
   writeFileSync(
     lockModule,
     `
-    import fs, { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+    import fs, { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
     import { realpath } from "node:fs/promises";
     import { syncBuiltinESMExports } from "node:module";
     import { homedir } from "node:os";
@@ -71,12 +71,9 @@ function fixture(t) {
       const copy = fs.cpSync;
       fs.cpSync = (...args) => {
         // A second installer can change files and register skills during the copy.
-        const { registrations = {}, manifest, failure } = JSON.parse(readFileSync(${JSON.stringify(copyRace)}, "utf8"));
-        if (manifest) {
-          const [path, contents] = manifest;
-          const target = dirname(path);
-          rmSync(target, { recursive: true, force: true });
-          mkdirSync(target, { recursive: true });
+        const { registrations = {}, files = [], failure } = JSON.parse(readFileSync(${JSON.stringify(copyRace)}, "utf8"));
+        for (const [path, contents] of files) {
+          mkdirSync(dirname(path), { recursive: true });
           writeFileSync(path, contents);
         }
         const lock = readSkillLock();
@@ -785,7 +782,7 @@ test("a target created during lock registration keeps its files and existing pro
   );
   assert.throws(
     () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
-    /appeared during installation/,
+    /expected a readable SKILL\.md file/,
   );
   assert.equal(readFileSync(notes, "utf8"), "External notes");
   assert.ok(!existsSync(join(target, "SKILL.md")));
@@ -821,6 +818,56 @@ test("a failed private copy preserves other registrations and permits a retry", 
   assert.ok(existsSync(join(skills, "idea-refine", "scripts", "example.mjs")));
 });
 
+test("a Codex-native skill that appears during copying skips shared publication", (t) => {
+  const options = fixture(t);
+  const name = "idea-refine";
+  const native = join(options.codexHome, "skills", name);
+  const files = [
+    [join(native, "SKILL.md"), skillText(name, "Native instructions.")],
+    [join(native, "scripts", "example.mjs"), "// Native support file"],
+  ];
+  const registrations = { unrelated: { source: "other/unrelated" } };
+  writeFileSync(options.copyRace, JSON.stringify({ files, registrations }));
+
+  assert.equal(
+    installMissingSkills({ ...options, agent: "codex", selected: [name] }),
+    0,
+  );
+  for (const [path, contents] of files) {
+    assert.equal(readFileSync(path, "utf8"), contents);
+  }
+  assert.deepEqual(readdirSync(join(options.home, ".agents", "skills")), []);
+  assert.deepEqual(
+    JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+    registrations,
+  );
+  assert.equal(readFileSync(options.copyRace, "utf8"), "false");
+});
+
+test("a grill-me shim that appears during copying still needs explicit grilling approval", (t) => {
+  const options = fixture(t);
+  const name = "grill-me";
+  const skills = join(options.home, ".agents", "skills");
+  const manifest = join(options.codexHome, "skills", name, "SKILL.md");
+  const shim = skillText(name, "Use the `grilling` skill instead.");
+  writeFileSync(
+    options.copyRace,
+    JSON.stringify({ files: [[manifest, shim]] }),
+  );
+
+  assert.throws(
+    () =>
+      installMissingSkills({ ...options, agent: "codex", selected: [name] }),
+    /Explicitly include grilling/,
+  );
+  assert.equal(readFileSync(manifest, "utf8"), shim);
+  assert.deepEqual(readdirSync(skills), []);
+  assert.deepEqual(
+    JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+    {},
+  );
+});
+
 test("a second installer creating the target during copying keeps only its own files", (t) => {
   const options = fixture(t);
   const skills = join(options.home, ".agents", "skills");
@@ -842,12 +889,12 @@ test("a second installer creating the target during copying keeps only its own f
   };
   writeFileSync(
     options.copyRace,
-    JSON.stringify({ registrations, manifest: [manifest, contents] }),
+    JSON.stringify({ registrations, files: [[manifest, contents]] }),
   );
 
-  assert.throws(
-    () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
-    /appeared during installation/,
+  assert.equal(
+    installMissingSkills({ ...options, selected: ["idea-refine"] }),
+    0,
   );
   assert.deepEqual(readdirSync(skills), ["idea-refine"]);
   assert.deepEqual(readdirSync(target), ["SKILL.md"]);

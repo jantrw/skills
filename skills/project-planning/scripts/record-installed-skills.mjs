@@ -76,58 +76,82 @@ if (operation === "check") {
   const skills = skillEntries(await readSkillLock());
   for (const name of args) verifySource(skills, name);
 } else {
-  const [name, from, target] = args;
+  const [name, from, target, installer, checkGrillingConsent, ...directories] =
+    args;
+  const { needsGrilling, readInstalledSkill, requireGrilling } = await import(
+    installer
+  );
+  const isInstalled = () => {
+    const current = readInstalledSkill(directories, name);
+    if (checkGrillingConsent === "true") {
+      const grillMe =
+        name === "grill-me"
+          ? current
+          : readInstalledSkill(directories, "grill-me");
+      if (needsGrilling(directories, grillMe)) requireGrilling();
+    }
+    return current !== undefined;
+  };
   const entry = staged[name];
   // Stage on the destination filesystem, with no SKILL.md at a discovery root.
   const staging = mkdtempSync(join(dirname(target), ".project-planning-"));
   const packageDir = join(staging, "package");
   let created = false;
+  let published = false;
+  let failure;
 
   try {
     // The CLI can reclaim a five-second-old mutex. Keep bulk copies outside it.
     cpSync(from, packageDir, { recursive: true });
-    await updateSkillLock((lock) => async (save) => {
-      const skills = skillEntries(lock);
-      const registered = verifySource(skills, name);
-      verifyMissingTarget(target);
-      if (!registered) {
-        skills[name] = entry;
-        await save();
-        created = true;
-        if (!verifySource(skillEntries(await readSkillLock()), name)) {
-          throw new Error(`${getSkillLockPath()} no longer tracks ${name}.`);
+    if (!isInstalled()) {
+      await updateSkillLock((lock) => async (save) => {
+        if (isInstalled()) return;
+        const skills = skillEntries(lock);
+        const registered = verifySource(skills, name);
+        if (!registered) {
+          verifyMissingTarget(target);
+          skills[name] = entry;
+          await save();
+          created = true;
+          if (!verifySource(skillEntries(await readSkillLock()), name)) {
+            throw new Error(`${getSkillLockPath()} no longer tracks ${name}.`);
+          }
+          if (isInstalled()) return;
         }
         verifyMissingTarget(target);
-      }
-      // ponytail: POSIX rename can replace an empty directory created after the check.
-      renameSync(packageDir, target);
-    });
-  } catch (error) {
-    const failure = new Error(
-      `Could not publish ${target} (${error.message}).`,
-      { cause: error },
-    );
-    if (created) {
-      try {
-        await updateSkillLock((lock) => async (save) => {
-          const skills = skillEntries(lock);
-          if (
-            !Object.hasOwn(skills, name) ||
-            !isDeepStrictEqual(skills[name], entry)
-          )
-            return;
-          delete skills[name];
-          await save();
-        });
-      } catch (rollbackError) {
-        throw new Error(
-          `${failure.message} Could not remove the new ${name} record from ${getSkillLockPath()} (${rollbackError.message}).`,
-          { cause: rollbackError },
-        );
-      }
+        // ponytail: POSIX rename can replace an empty directory created after the check.
+        renameSync(packageDir, target);
+        published = true;
+      });
     }
-    throw failure;
+  } catch (error) {
+    failure = new Error(`Could not publish ${target} (${error.message}).`, {
+      cause: error,
+    });
+  }
+
+  try {
+    if (created && !published) {
+      await updateSkillLock((lock) => async (save) => {
+        const skills = skillEntries(lock);
+        if (
+          !Object.hasOwn(skills, name) ||
+          !isDeepStrictEqual(skills[name], entry)
+        )
+          return;
+        delete skills[name];
+        await save();
+      });
+    }
+  } catch (rollbackError) {
+    const reason = failure ? `${failure.message} ` : "";
+    throw new Error(
+      `${reason}Could not remove the new ${name} record from ${getSkillLockPath()} (${rollbackError.message}).`,
+      { cause: rollbackError },
+    );
   } finally {
     rmSync(staging, { recursive: true, force: true });
   }
+  if (failure) throw failure;
+  if (published) console.log("published");
 }
