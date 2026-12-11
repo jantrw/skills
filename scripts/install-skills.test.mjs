@@ -489,11 +489,9 @@ test("an installed grill-me shim needs explicit approval to add grilling", (t) =
   const install = fixture(t);
   const { home, readCalls } = install;
   const skills = join(home, ".agents", "skills");
-  const path = writeSkill(
-    skills,
-    "grill-me",
-    "Use the `grilling` skill instead.",
-  );
+  // mattpocock/skills, skills/productivity/grill-me/SKILL.md
+  const directive = 'Call the Skill tool with "grilling".';
+  const path = writeSkill(skills, "grill-me", directive);
   const options = { ...install, selected: ["grill-me"] };
   assert.throws(() => installMissingSkills(options), /include grilling/);
   assert.deepEqual(readCalls(), []);
@@ -502,10 +500,7 @@ test("an installed grill-me shim needs explicit approval to add grilling", (t) =
     1,
   );
   assert.equal(installMissingSkills(options), 0);
-  assert.equal(
-    readFileSync(path, "utf8"),
-    skillText("grill-me", "Use the `grilling` skill instead."),
-  );
+  assert.equal(readFileSync(path, "utf8"), skillText("grill-me", directive));
   assert.deepEqual(
     readCalls().map((args) => [args[1], args.slice(9)]),
     [["https://github.com/mattpocock/skills", ["grilling"]]],

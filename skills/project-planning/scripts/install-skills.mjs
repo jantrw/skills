@@ -89,6 +89,9 @@ export function readInstalledSkill(directories, name) {
 }
 
 function forwardsToGrilling(body = "") {
+  // Matt Pocock's current grill-me is a one-line redirect.
+  if (body.trim() === 'Call the Skill tool with "grilling".') return true;
+
   // ponytail: match forwarding instructions in known shims, not incidental mentions of grilling.
   const directive =
     /(?:^|[.!?][ \t]+)[ \t]*(?:[-*][ \t]+)?\**(?:use|load|read(?: and follow)?|invoke|follow|run|call|delegate\b[^.!?]*?\bto|this skill (?:has )?(?:moved|redirects) to)[ \t]+(?:the[ \t]+)?/gi;
@@ -306,7 +309,10 @@ export function installMissingSkills({
   try {
     const missing = findMissing();
     if (missing.size === 0) return 0;
-    temporary = mkdtempSync(join(tmpdir(), "project-planning-install-"));
+    // macOS resolves /var to /private/var in the child process's cwd.
+    temporary = mkdtempSync(
+      join(realpathSync(tmpdir()), "project-planning-install-"),
+    );
     const npmOutput = spawnNode(
       [
         npm,
