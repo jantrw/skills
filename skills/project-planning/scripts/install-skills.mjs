@@ -17,6 +17,7 @@ const dependencies = [
   [
     "addyosmani/agent-skills",
     [
+      "interview-me",
       "idea-refine",
       "spec-driven-development",
       "documentation-and-adrs",

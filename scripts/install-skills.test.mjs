@@ -106,7 +106,7 @@ test("the bundled and repository installers only add missing requested skills", 
     ...options,
     repository: fileURLToPath(new URL("../", import.meta.url)),
   };
-  assert.ok(installMissingSkills(repository) >= 6);
+  assert.ok(installMissingSkills(repository) >= 7);
   assert.equal(installMissingSkills(repository), 0);
 
   const claude = {
@@ -147,6 +147,7 @@ test("the bundled and repository installers only add missing requested skills", 
   assert.deepEqual(calls[0].slice(12), ["documentation-and-adrs"]);
   assert.equal(calls[1][5], "addyosmani/agent-skills");
   assert.deepEqual(calls[1].slice(12).sort(), [
+    "interview-me",
     "planning-and-task-breakdown",
     "spec-driven-development",
   ]);

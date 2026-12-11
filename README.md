@@ -30,7 +30,7 @@ From a checkout on Linux, Windows 11, or macOS with Git installed, choose your h
 npm run install:skills -- --agent claude-code
 ```
 
-The installer adds the repository's skills and the seven `project-planning` dependencies to the selected harness's user skill directories. It skips skills that the harness can already read.
+The installer adds the repository's skills and all `project-planning` dependencies to the selected harness's user skill directories. It skips skills that the harness can already read.
 
 The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
 
