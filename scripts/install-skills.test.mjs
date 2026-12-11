@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmdirSync,
   rmSync,
@@ -60,23 +61,36 @@ function fixture(t) {
   writeFileSync(
     lockModule,
     `
-    import fs, { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+    import fs, { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
     import { realpath } from "node:fs/promises";
     import { syncBuiltinESMExports } from "node:module";
     import { homedir } from "node:os";
     import { dirname, join } from "node:path";
     let updating = false;
     if (process.env.XDG_STATE_HOME === ${JSON.stringify(stateHome)} && existsSync(${JSON.stringify(copyRace)})) {
-      fs.cpSync = () => {
-        // Model another CLI acquiring even a stale mutex during a long copy.
+      const copy = fs.cpSync;
+      fs.cpSync = (...args) => {
+        // A second installer can change files and register skills during the copy.
+        const { registrations = {}, manifest, failure } = JSON.parse(readFileSync(${JSON.stringify(copyRace)}, "utf8"));
+        if (manifest) {
+          const [path, contents] = manifest;
+          const target = dirname(path);
+          rmSync(target, { recursive: true, force: true });
+          mkdirSync(target, { recursive: true });
+          writeFileSync(path, contents);
+        }
         const lock = readSkillLock();
-        const registrations = JSON.parse(readFileSync(${JSON.stringify(copyRace)}, "utf8"));
         Object.assign(lock.skills, registrations);
+        mkdirSync(dirname(getSkillLockPath()), { recursive: true });
         writeFileSync(getSkillLockPath(), JSON.stringify(lock));
         writeFileSync(${JSON.stringify(copyRace)}, String(updating));
-        throw new Error("Fixture support-file copy failed");
+        if (failure) throw new Error("Fixture support-file copy failed");
+        return copy(...args);
       };
       syncBuiltinESMExports();
+    }
+    export function sanitizeName(name) {
+      return name.toLowerCase().replace(/[^a-z0-9._]+/g, "-").replace(/^[.\\-]+|[.\\-]+$/g, "").substring(0, 255) || "unnamed-skill";
     }
     export function getSkillLockPath() {
       const state = process.env.XDG_STATE_HOME;
@@ -781,9 +795,42 @@ test("a target created during lock registration keeps its files and existing pro
   );
 });
 
-test("a failed bulk copy preserves registrations made during the copy", (t) => {
-  const unrelated = { unrelated: { source: "other/unrelated" } };
-  const refreshed = {
+test("a failed private copy preserves other registrations and permits a retry", (t) => {
+  const options = fixture(t);
+  const skills = join(options.home, ".agents", "skills");
+  const registrations = { unrelated: { source: "other/unrelated" } };
+  const install = { ...options, selected: ["idea-refine"] };
+  writeFileSync(
+    options.copyRace,
+    JSON.stringify({ registrations, failure: true }),
+  );
+
+  assert.throws(
+    () => installMissingSkills(install),
+    /Fixture support-file copy failed/,
+  );
+  assert.deepEqual(
+    JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+    registrations,
+  );
+  assert.equal(readFileSync(options.copyRace, "utf8"), "false");
+  assert.deepEqual(readdirSync(skills), []);
+
+  rmSync(options.copyRace);
+  assert.equal(installMissingSkills(install), 1);
+  assert.ok(existsSync(join(skills, "idea-refine", "scripts", "example.mjs")));
+});
+
+test("a second installer creating the target during copying keeps only its own files", (t) => {
+  const options = fixture(t);
+  const skills = join(options.home, ".agents", "skills");
+  const target = join(skills, "idea-refine");
+  const manifest = join(target, "SKILL.md");
+  const contents = skillText(
+    "idea-refine",
+    "The second installer's instructions.",
+  );
+  const registrations = {
     "idea-refine": {
       source: "https://github.com/addyosmani/agent-skills",
       sourceType: "github",
@@ -791,21 +838,68 @@ test("a failed bulk copy preserves registrations made during the copy", (t) => {
       installedAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-02-01T00:00:00.000Z",
     },
+    unrelated: { source: "other/unrelated" },
   };
-  for (const registrations of [unrelated, { ...unrelated, ...refreshed }]) {
+  writeFileSync(
+    options.copyRace,
+    JSON.stringify({ registrations, manifest: [manifest, contents] }),
+  );
+
+  assert.throws(
+    () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
+    /appeared during installation/,
+  );
+  assert.deepEqual(readdirSync(skills), ["idea-refine"]);
+  assert.deepEqual(readdirSync(target), ["SKILL.md"]);
+  assert.equal(readFileSync(manifest, "utf8"), contents);
+  assert.deepEqual(
+    JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+    registrations,
+  );
+  assert.equal(readFileSync(options.copyRace, "utf8"), "false");
+});
+
+test("global lock aliases block publication to a second harness", (t) => {
+  for (const [alias, duringCopy] of [
+    ["Idea Refine", false],
+    ["IDEA-REFINE", true],
+  ]) {
     const options = fixture(t);
-    const target = join(options.home, ".agents", "skills", "idea-refine");
-    writeFileSync(options.copyRace, JSON.stringify(registrations));
+    const name = "idea-refine";
+    const shared = join(options.home, ".agents", "skills");
+    const manifest = join(shared, name, "SKILL.md");
+    const original = skillText(alias);
+    mkdirSync(dirname(manifest), { recursive: true });
+    writeFileSync(manifest, original);
+    const registrations = { [alias]: { source: "other/skills" } };
+
+    if (duringCopy) {
+      writeFileSync(options.copyRace, JSON.stringify({ registrations }));
+    } else {
+      mkdirSync(dirname(options.globalLock), { recursive: true });
+      writeFileSync(
+        options.globalLock,
+        JSON.stringify({ version: 3, skills: registrations }),
+      );
+    }
+
     assert.throws(
-      () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
-      /Fixture support-file copy failed/,
+      () =>
+        installMissingSkills({
+          ...options,
+          agent: "claude-code",
+          selected: [name],
+        }),
+      new RegExp(
+        `already tracks "${alias}", which uses the same install directory name`,
+      ),
     );
+    assert.equal(readFileSync(manifest, "utf8"), original);
+    assert.ok(!existsSync(join(options.claudeHome, "skills", name)));
     assert.deepEqual(
       JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
       registrations,
     );
-    assert.equal(readFileSync(options.copyRace, "utf8"), "false");
-    assert.ok(!existsSync(join(target, "SKILL.md")));
   }
 });
 
