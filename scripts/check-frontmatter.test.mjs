@@ -26,3 +26,34 @@ test("rejects malformed YAML, missing fields, and frontmatter below the title", 
     /missing YAML frontmatter/,
   );
 });
+
+test("requires the skill name to match its containing directory", () => {
+  const block = "---\nname: example\ndescription: Example skill\n---";
+  assert.equal(frontmatterError(block, "example"), undefined);
+  assert.match(
+    frontmatterError(block, "different"),
+    /expected name "different"/,
+  );
+});
+
+test("rejects a matching skill name and directory the installer would skip", () => {
+  const block = "---\nname: Release_Notes\ndescription: Example skill\n---";
+  assert.match(
+    frontmatterError(block, "Release_Notes"),
+    /Release_Notes.*lowercase/,
+  );
+});
+
+test("allows skill names up to 64 characters", () => {
+  const block = "---\nname: example\ndescription: Example skill\n---";
+  const maximumName = "a".repeat(64);
+  const longerName = maximumName + "a";
+  assert.equal(
+    frontmatterError(block.replace("example", maximumName), maximumName),
+    undefined,
+  );
+  assert.match(
+    frontmatterError(block.replace("example", longerName), longerName),
+    /at most 64 characters/,
+  );
+});
