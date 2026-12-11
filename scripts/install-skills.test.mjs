@@ -9,79 +9,110 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installMissingSkills } from "../skills/project-planning/scripts/install-skills.mjs";
 
-test("the bundled and repository installers only add missing requested skills", async (t) => {
-  const home = mkdtempSync(join(tmpdir(), "codex skill test-"));
+function skillText(name, body = "Original instructions.") {
+  return `---\nname: '${name}' # Installed version\ndescription: >-\n  Installed skill for testing.\n---\n\n${body}\n`;
+}
+
+function writeSkill(directory, name, body) {
+  const skill = join(directory, name, "SKILL.md");
+  mkdirSync(dirname(skill), { recursive: true });
+  writeFileSync(skill, skillText(name, body));
+  return skill;
+}
+
+// Reproduce the pinned CLI's replace-on-copy behavior in the temporary project.
+function fixture(t) {
+  const home = mkdtempSync(join(tmpdir(), "project-planning installer test-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
-  const codexHome = join(home, "custom Codex home");
-  const claudeHome = join(home, "custom Claude home");
+  const cli = join(home, "fake-skills.mjs");
   const npm = join(home, "fake-npm.mjs");
-  const globalSkills = join(home, ".agents", "skills");
+  const yaml = createRequire(import.meta.url).resolve("yaml");
+  const calls = join(home, "calls.jsonl");
+  const conflict = join(home, "conflict.txt");
+  const fail = join(home, "fail");
+  writeFileSync(
+    npm,
+    `
+    import assert from "node:assert/strict";
+    import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+    import { join } from "node:path";
+    const [command, flag, prefix, ...args] = process.argv.slice(2);
+    assert.deepEqual([command, flag, prefix], ["install", "--prefix", process.cwd()]);
+    assert.ok(args.includes("skills@1.10.1") && args.includes("--ignore-scripts"));
+    const modules = join(prefix, "node_modules");
+    mkdirSync(join(modules, "skills", "bin"), { recursive: true });
+    mkdirSync(join(modules, "yaml"));
+    copyFileSync(${JSON.stringify(cli)}, join(modules, "skills", "bin", "cli.mjs"));
+    writeFileSync(join(modules, "yaml", "index.js"), ${JSON.stringify(
+      `module.exports = require(${JSON.stringify(yaml)});`,
+    )});
+  `,
+  );
+  writeFileSync(
+    cli,
+    `
+    import assert from "node:assert/strict";
+    import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+    import { dirname, join } from "node:path";
+    const cwd = process.cwd();
+    const args = process.argv.slice(2);
+    assert.deepEqual(args.slice(2, 8), ["-a", "universal", "--copy", "-y", "--json", "--skill"]);
+    appendFileSync(${JSON.stringify(calls)}, JSON.stringify(args) + "\\n");
+    if (existsSync(${JSON.stringify(conflict)})) {
+      const file = readFileSync(${JSON.stringify(conflict)}, "utf8");
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, "Keep files created during the download");
+    }
+    for (const name of args.slice(8)) {
+      const target = join(cwd, ".agents", "skills", name);
+      rmSync(target, { recursive: true, force: true });
+      mkdirSync(join(target, "scripts"), { recursive: true });
+      writeFileSync(join(target, "scripts", "example.mjs"), "// An installed support file");
+      writeFileSync(join(target, "SKILL.md"), "---\\nname: " + name + "\\ndescription: New skill\\n---\\n\\nNew instructions.\\n");
+    }
+    if (existsSync(${JSON.stringify(fail)}) && args[1].startsWith("mattpocock/")) {
+      console.error("Stage failure");
+      process.exitCode = 1;
+    }
+  `,
+  );
+  return {
+    home,
+    npm,
+    conflict,
+    fail,
+    readCalls: () =>
+      existsSync(calls)
+        ? readFileSync(calls, "utf8").trim().split("\n").map(JSON.parse)
+        : [],
+  };
+}
+
+test("the bundled and repository installers only add missing requested skills", async (t) => {
+  const { home, npm, readCalls } = fixture(t);
+  const codexHome = join(home, "custom Codex home");
+  const sharedSkills = join(home, ".agents", "skills");
   const existing = [
-    join(globalSkills, "idea-refine", "SKILL.md"),
-    join(codexHome, "skills", "domain-modeling", "SKILL.md"),
+    writeSkill(sharedSkills, "idea-refine"),
+    writeSkill(join(codexHome, "skills"), "domain-modeling"),
   ];
-  for (const file of existing) {
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, "Keep my version");
-  }
   const installedSkill = join(home, "installed project-planning");
   cpSync(
     new URL("../skills/project-planning/", import.meta.url),
     installedSkill,
-    {
-      recursive: true,
-    },
+    { recursive: true },
   );
   const { installMissingSkills: installBundled } = await import(
     pathToFileURL(join(installedSkill, "scripts", "install-skills.mjs"))
   );
-
-  writeFileSync(
-    npm,
-    `
-    import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
-    import { dirname, join } from "node:path";
-    const home = dirname(import.meta.filename);
-    const args = process.argv.slice(2);
-    const agent = args[args.indexOf("-a") + 1];
-    const directory = agent === "claude-code" ? "custom Claude home" : ".agents";
-    appendFileSync(join(home, "calls.jsonl"), JSON.stringify(args) + "\\n");
-    for (const name of args.slice(args.indexOf("--skill") + 1)) {
-      const target = join(home, directory, "skills", name);
-      mkdirSync(target, { recursive: true });
-      writeFileSync(join(target, "SKILL.md"), "New skill", { flag: "wx" });
-    }
-  `,
-  );
-
-  const occupied = join(globalSkills, "documentation-and-adrs");
-  const notes = join(occupied, "notes.txt");
-  mkdirSync(occupied);
-  writeFileSync(notes, "Keep my notes");
-  const options = { home, codexHome, claudeHome, npm, agent: "codex" };
-  assert.throws(
-    () => installBundled({ ...options, selected: ["documentation-and-adrs"] }),
-    /already exists without a nonempty SKILL\.md/,
-  );
-  assert.equal(readFileSync(notes, "utf8"), "Keep my notes");
-  const lock = join(home, ".agents", ".project-planning-install.lock");
-  assert.ok(!existsSync(lock));
-  const emptySkill = join(occupied, "SKILL.md");
-  writeFileSync(emptySkill, "");
-  assert.throws(
-    () => installBundled({ ...options, selected: ["documentation-and-adrs"] }),
-    /already exists without a nonempty SKILL\.md/,
-  );
-  assert.equal(readFileSync(emptySkill, "utf8"), "");
-  rmSync(emptySkill);
-  rmSync(notes);
-  rmdirSync(occupied);
+  const options = { home, codexHome, npm, agent: "codex" };
 
   assert.throws(
     () => installBundled({ ...options, selected: ["retro-loop"] }),
@@ -92,15 +123,20 @@ test("the bundled and repository installers only add missing requested skills", 
     ...options,
     selected: ["documentation-and-adrs", "idea-refine"],
   };
+  const lock = join(home, ".agents", ".project-planning-install.lock");
   mkdirSync(lock);
   assert.throws(() => installBundled(approved), /Installation is locked/);
   assert.ok(existsSync(lock));
   rmdirSync(lock);
   assert.equal(installBundled(approved), 1);
-  mkdirSync(lock);
-  assert.throws(() => installBundled(approved), /Installation is locked/);
-  rmdirSync(lock);
   assert.equal(installBundled(approved), 0);
+  assert.equal(
+    readFileSync(
+      join(sharedSkills, "documentation-and-adrs", "scripts", "example.mjs"),
+      "utf8",
+    ),
+    "// An installed support file",
+  );
 
   const repository = {
     ...options,
@@ -108,76 +144,176 @@ test("the bundled and repository installers only add missing requested skills", 
   };
   assert.ok(installMissingSkills(repository) >= 7);
   assert.equal(installMissingSkills(repository), 0);
-
-  const claude = {
-    ...options,
-    agent: "claude-code",
-    selected: ["idea-refine"],
-  };
-  assert.equal(installBundled(claude), 1);
-  assert.equal(installBundled(claude), 0);
-  assert.equal(
-    readFileSync(join(claudeHome, "skills", "idea-refine", "SKILL.md"), "utf8"),
-    "New skill",
-  );
-  for (const agent of [
-    "universal",
-    "gemini-cli",
-    "github-copilot",
-    "opencode",
-  ]) {
+  for (const file of existing)
     assert.equal(
-      installBundled({ home, npm, agent, selected: ["idea-refine"] }),
+      readFileSync(file, "utf8"),
+      skillText(basename(dirname(file))),
+    );
+
+  const calls = readCalls().map((args) => [args[1], args.slice(8)]);
+  assert.deepEqual(calls.slice(0, 4), [
+    ["addyosmani/agent-skills", ["documentation-and-adrs"]],
+    [
+      "addyosmani/agent-skills",
+      [
+        "interview-me",
+        "spec-driven-development",
+        "planning-and-task-breakdown",
+      ],
+    ],
+    [
+      "mattpocock/skills#62f43a18177be6ec82da242e59ffbc490a4c22ea",
+      ["grill-me"],
+    ],
+    ["mattpocock/skills", ["codebase-design"]],
+  ]);
+  assert.equal(calls.length, 5);
+  assert.equal(calls[4][0], resolve(repository.repository));
+  assert.ok(calls[4][1].includes("project-planning"));
+  assert.ok(calls[4][1].includes("retro-loop"));
+});
+
+test("global copies use the actual target without replacing compatible copies", (t) => {
+  const { home, npm, readCalls } = fixture(t);
+  const targets = [
+    ["universal", ".agents"],
+    ["codex", ".codex"],
+    ["claude-code", "Custom Claude"],
+    ["cursor", ".cursor"],
+    ["gemini-cli", ".gemini"],
+    ["github-copilot", ".copilot"],
+    ["opencode", "custom-config/opencode"],
+  ];
+  for (const [agent, native] of targets) {
+    const agentHome = join(home, agent);
+    const options = {
+      agent,
+      home: agentHome,
+      claudeHome: join(agentHome, "Custom Claude"),
+      configHome: join(agentHome, "custom-config"),
+      npm,
+    };
+    const shared = join(agentHome, ".agents", "skills");
+    const compatible = join(agentHome, native, "skills");
+    const destination = agent === "claude-code" ? compatible : shared;
+    const existing = writeSkill(compatible, "idea-refine");
+    assert.equal(
+      installMissingSkills({ ...options, selected: ["idea-refine"] }),
       0,
     );
+    assert.equal(readFileSync(existing, "utf8"), skillText("idea-refine"));
+    if (agent !== "claude-code") {
+      const existing = writeSkill(shared, "domain-modeling");
+      assert.equal(
+        installMissingSkills({ ...options, selected: ["domain-modeling"] }),
+        0,
+      );
+      assert.equal(
+        readFileSync(existing, "utf8"),
+        skillText("domain-modeling"),
+      );
+    }
+    assert.equal(
+      installMissingSkills({ ...options, selected: ["interview-me"] }),
+      1,
+    );
+    assert.match(
+      readFileSync(join(destination, "interview-me", "SKILL.md"), "utf8"),
+      /^---\nname: interview-me\n/,
+    );
+    if (compatible !== destination) {
+      assert.ok(!existsSync(join(compatible, "interview-me")));
+    }
   }
+  assert.equal(readCalls().length, targets.length);
   assert.throws(
-    () => installBundled({ ...claude, agent: "unknown" }),
+    () =>
+      installMissingSkills({
+        home,
+        npm,
+        agent: "unknown",
+        selected: ["idea-refine"],
+      }),
     /Unknown installer target/,
   );
-  for (const file of existing)
-    assert.equal(readFileSync(file, "utf8"), "Keep my version");
+});
 
-  const calls = readFileSync(join(home, "calls.jsonl"), "utf8")
-    .trim()
-    .split("\n")
-    .map(JSON.parse);
-  assert.equal(calls.length, 6);
-  assert.equal(calls[0][5], "addyosmani/agent-skills");
-  assert.deepEqual(calls[0].slice(12), ["documentation-and-adrs"]);
-  assert.equal(calls[1][5], "addyosmani/agent-skills");
-  assert.deepEqual(calls[1].slice(12).sort(), [
-    "interview-me",
-    "planning-and-task-breakdown",
-    "spec-driven-development",
-  ]);
-  assert.match(calls[2][5], /^mattpocock\/skills#[a-f0-9]{40}$/);
-  assert.deepEqual(calls[2].slice(12), ["grill-me"]);
-  assert.equal(calls[3][5], "mattpocock/skills");
-  assert.deepEqual(calls[3].slice(12), ["codebase-design"]);
-  assert.equal(calls[4][5], ".");
-  const localNames = calls[4].slice(12);
-  assert.ok(
-    localNames.includes("project-planning") &&
-      localNames.includes("retro-loop"),
-  );
-  assert.equal(calls[5][5], "addyosmani/agent-skills");
-  assert.deepEqual(calls[5].slice(12), ["idea-refine"]);
-  for (const [index, args] of calls.entries()) {
-    assert.deepEqual(args.slice(0, 5), [
-      "exec",
-      "--yes",
-      "--",
-      "skills@latest",
-      "add",
-    ]);
-    assert.deepEqual(args.slice(6, 12), [
-      "-g",
-      "-a",
-      index === 5 ? "claude-code" : "codex",
-      "--copy",
-      "-y",
-      "--skill",
-    ]);
+test("invalid or concurrently occupied targets are preserved", (t) => {
+  const { home, npm, conflict, fail, readCalls } = fixture(t);
+  const shared = join(home, ".agents", "skills");
+  const name = "documentation-and-adrs";
+  const occupied = join(shared, name);
+  const notes = join(occupied, "notes.txt");
+  const manifest = join(occupied, "SKILL.md");
+  const options = { home, npm, agent: "cursor", selected: [name] };
+  mkdirSync(occupied, { recursive: true });
+  writeFileSync(notes, "Keep my notes");
+  assert.throws(() => installMissingSkills(options), /readable SKILL\.md/);
+  for (const [contents, error] of [
+    ["", /missing YAML frontmatter/],
+    [skillText("wrong-name"), /expected name "documentation-and-adrs"/],
+    [
+      "---\nname: documentation-and-adrs\ndescription: [unfinished\n---",
+      /unfinished/,
+    ],
+    [
+      "---\nname: documentation-and-adrs\ndescription: true\n---",
+      /expected a non-empty description/,
+    ],
+  ]) {
+    writeFileSync(manifest, contents);
+    assert.throws(() => installMissingSkills(options), error);
+    assert.equal(readFileSync(manifest, "utf8"), contents);
   }
+  assert.equal(readFileSync(notes, "utf8"), "Keep my notes");
+  assert.deepEqual(readCalls(), []);
+  rmSync(manifest);
+  rmSync(notes);
+  rmdirSync(occupied);
+
+  writeFileSync(fail, "");
+  assert.throws(
+    () => installMissingSkills({ ...options, selected: [name, "grill-me"] }),
+    /Stage failure/,
+  );
+  assert.ok(!existsSync(occupied));
+  assert.ok(!existsSync(join(shared, "grill-me")));
+  rmSync(fail);
+
+  writeFileSync(conflict, notes);
+  assert.throws(() => installMissingSkills(options), /readable SKILL\.md/);
+  assert.equal(
+    readFileSync(notes, "utf8"),
+    "Keep files created during the download",
+  );
+  assert.ok(!existsSync(manifest));
+  assert.ok(
+    !existsSync(join(home, ".agents", ".project-planning-install.lock")),
+  );
+});
+
+test("an installed grill-me shim needs explicit approval to add grilling", (t) => {
+  const { home, npm, readCalls } = fixture(t);
+  const skills = join(home, ".agents", "skills");
+  const path = writeSkill(
+    skills,
+    "grill-me",
+    "Use the `grilling` skill instead.",
+  );
+  const options = { home, npm, selected: ["grill-me"] };
+  assert.throws(() => installMissingSkills(options), /include grilling/);
+  assert.deepEqual(readCalls(), []);
+  assert.equal(
+    installMissingSkills({ ...options, selected: ["grill-me", "grilling"] }),
+    1,
+  );
+  assert.equal(installMissingSkills(options), 0);
+  assert.equal(
+    readFileSync(path, "utf8"),
+    skillText("grill-me", "Use the `grilling` skill instead."),
+  );
+  assert.deepEqual(
+    readCalls().map((args) => [args[1], args.slice(8)]),
+    [["mattpocock/skills", ["grilling"]]],
+  );
 });
