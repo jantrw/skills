@@ -14,7 +14,7 @@ Use the [repository installer](https://github.com/jantrw/skills#install-missing-
 npx skills@latest add jantrw/skills --skill project-planning -g
 ```
 
-Open your project in the selected harness and choose `project-planning` from its skill picker. For example, use `/project-planning` in Claude Code or `$project-planning` in Codex. Include your idea and any useful context. If you invoke the skill on its own, it asks for your idea first.
+Open your project in the selected harness and choose `project-planning` from its skill picker. For example, use `/project-planning` in Claude Code or `$project-planning` in Codex. Include your idea and any useful context. The skill asks for your idea first if you haven't already described it in the conversation.
 
 ```text
 I want to build a local inventory app for my workshop.
