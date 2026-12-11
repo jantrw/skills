@@ -1,0 +1,1 @@
+`js-yaml.mjs` is the unmodified `dist/js-yaml.mjs` from `js-yaml@4.3.2`. Its MIT license accompanies it in `js-yaml-LICENSE.txt`. The bundled installer uses this standalone parser to validate installed skills before it needs npm or network access.
