@@ -5,7 +5,6 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
-  renameSync,
   rmdirSync,
   rmSync,
   writeFileSync,
@@ -27,6 +26,18 @@ function writeSkill(directory, name, body) {
   return skill;
 }
 
+function setFixtureEnv(t, values) {
+  for (const [name, value] of Object.entries(values)) {
+    const original = process.env[name];
+    t.after(() => {
+      if (original === undefined) delete process.env[name];
+      else process.env[name] = original;
+    });
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
+}
+
 // Reproduce staging and lock records without downloading or installing anything globally.
 function fixture(t) {
   const home = mkdtempSync(join(tmpdir(), "project-planning installer test-"));
@@ -42,10 +53,14 @@ function fixture(t) {
   const fail = join(home, "fail");
   const audit = join(home, "audit");
   const lockFail = join(home, "lock-fail");
+  const gitConfigCheck = join(home, "git-config-check.json");
+  const provenance = join(home, "provenance.json");
+  const publishConflict = join(home, "publish-conflict.json");
   writeFileSync(
     lockModule,
     `
     import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+    import { realpath } from "node:fs/promises";
     import { homedir } from "node:os";
     import { dirname, join } from "node:path";
     export function getSkillLockPath() {
@@ -60,15 +75,24 @@ function fixture(t) {
         return { version: 3, skills: {}, dismissed: {} };
       }
     }
-    async function updateSkillLock(change) {
-      const lock = readSkillLock();
-      change(lock);
+    async function writeLockFile(path, lock) {
       if (process.env.XDG_STATE_HOME === ${JSON.stringify(stateHome)} && existsSync(${JSON.stringify(lockFail)})) {
         throw new Error("Fixture lock write failure");
       }
-      const path = getSkillLockPath();
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, JSON.stringify(lock));
+      if (process.env.XDG_STATE_HOME === ${JSON.stringify(stateHome)} && existsSync(${JSON.stringify(publishConflict)})) {
+        const [file, contents] = JSON.parse(readFileSync(${JSON.stringify(publishConflict)}, "utf8"));
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, contents);
+      }
+    }
+    async function updateSkillLock(change) {
+      const lockPath = getSkillLockPath();
+      const lock = readSkillLock();
+		const result = change(lock);
+		await writeLockFile(await realpath(lockPath).catch(() => lockPath), lock);
+		return result;
     }
   `,
   );
@@ -94,6 +118,7 @@ function fixture(t) {
     cli,
     `
     import assert from "node:assert/strict";
+    import { spawnSync } from "node:child_process";
     import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
     import { homedir } from "node:os";
     import { dirname, join } from "node:path";
@@ -104,12 +129,25 @@ function fixture(t) {
     assert.deepEqual(args.slice(2, 9), ["--global", "-a", agent, "--copy", "-y", "--json", "--skill"]);
     const home = join(process.cwd(), "home");
     assert.equal(homedir(), home);
-    assert.equal(process.env.HOME, home);
-    assert.equal(process.env.USERPROFILE, home);
+    assert.notEqual(process.env.HOME, home);
+    assert.notEqual(process.env.USERPROFILE, home);
     assert.equal(process.env.CLAUDE_CONFIG_DIR, join(home, ".claude"));
     assert.equal(process.env.CODEX_HOME, join(home, ".codex"));
     assert.equal(process.env.XDG_STATE_HOME, join(home, ".local", "state"));
     const audit = existsSync(${JSON.stringify(audit)});
+    const failing = existsSync(${JSON.stringify(fail)}) && args[1].startsWith("https://github.com/mattpocock/");
+    if (existsSync(${JSON.stringify(gitConfigCheck)})) {
+      const expected = JSON.parse(readFileSync(${JSON.stringify(gitConfigCheck)}, "utf8"));
+      assert.equal(process.env.GH_HOST, "github.com");
+      assert.equal(process.env.GH_TOKEN, "fixture-gh-token");
+      assert.equal(process.env.GITHUB_TOKEN, "fixture-github-token");
+      for (const [key, value] of Object.entries(expected)) {
+        const git = spawnSync("git", ["config", "--get", key], { encoding: "utf8" });
+        if (git.error) throw git.error;
+        assert.equal(git.status, value === null ? 1 : 0, git.stderr);
+        assert.equal(git.stdout.trim(), value ?? "");
+      }
+    }
     if (audit) {
       assert.equal(process.env.DISABLE_TELEMETRY, "0");
       assert.equal(process.env.DO_NOT_TRACK, undefined);
@@ -136,16 +174,18 @@ function fixture(t) {
         installMode: "copy",
         installedAt: "2026-01-01T00:00:00.000Z",
         updatedAt: "2026-01-01T00:00:00.000Z",
+        ...(existsSync(${JSON.stringify(provenance)}) ? JSON.parse(readFileSync(${JSON.stringify(provenance)}, "utf8")) : {}),
       };
     });
     const output = names.map(name => ({
       name,
-      status: "installed",
+      status: failing ? "failed" : "installed",
+      reason: failing ? "Fixture per-skill failure" : undefined,
       security: audit ? { flagged: true, findings: [{ summary: "Fixture audit finding" }] } : null,
     }));
     console.log(JSON.stringify(output));
-    if (existsSync(${JSON.stringify(fail)}) && args[1].startsWith("https://github.com/mattpocock/")) {
-      console.error("Stage failure");
+    if (failing) {
+      console.error("Fixture stage warning");
       process.exitCode = 1;
     }
   `,
@@ -162,6 +202,9 @@ function fixture(t) {
     audit,
     conflict,
     fail,
+    gitConfigCheck,
+    provenance,
+    publishConflict,
     readCalls: () =>
       existsSync(calls)
         ? readFileSync(calls, "utf8").trim().split("\n").map(JSON.parse)
@@ -322,6 +365,31 @@ test("global copies use the actual target without replacing compatible copies", 
   );
 });
 
+test("repository skill names shared with dependencies keep the first source", (t) => {
+  const options = fixture(t);
+  const repository = join(options.home, "repository");
+  writeSkill(join(repository, "skills"), "idea-refine");
+  writeSkill(join(repository, "skills"), "local-planner");
+  assert.equal(
+    installMissingSkills({
+      ...options,
+      repository,
+      selected: ["idea-refine", "local-planner"],
+    }),
+    2,
+  );
+  assert.deepEqual(
+    options.readCalls().map((args) => [args[1], args.slice(9)]),
+    [
+      ["https://github.com/addyosmani/agent-skills", ["idea-refine"]],
+      [repository, ["local-planner"]],
+    ],
+  );
+  const { skills } = JSON.parse(readFileSync(options.globalLock, "utf8"));
+  assert.equal(skills["idea-refine"].sourceType, "github");
+  assert.equal(skills["local-planner"].sourceType, "local");
+});
+
 test("invalid or concurrently occupied targets are preserved", (t) => {
   const install = fixture(t);
   const { home, conflict, fail, globalLock, readCalls, countNpmCalls } =
@@ -361,7 +429,9 @@ test("invalid or concurrently occupied targets are preserved", (t) => {
   writeFileSync(fail, "");
   assert.throws(
     () => installMissingSkills({ ...options, selected: [name, "grill-me"] }),
-    /Stage failure/,
+    ({ message }) =>
+      message.includes("Fixture per-skill failure") &&
+      message.includes("Fixture stage warning"),
   );
   assert.ok(!existsSync(occupied));
   assert.ok(!existsSync(join(shared, "grill-me")));
@@ -418,16 +488,15 @@ test("valid no-ops do not create an installer lock or prepare npm", (t) => {
     file,
     "\uFEFF---\r\n{name: idea-refine, description: 'Valid: inline YAML', extra: [true, null]}\r\n--- \r\n",
   );
-  assert.equal(
-    installMissingSkills({
-      ...options,
-      agent: "codex",
-      selected: ["idea-refine"],
-    }),
-    0,
-  );
+  const approved = { ...options, agent: "codex", selected: ["idea-refine"] };
+  assert.equal(installMissingSkills(approved), 0);
   assert.equal(options.countNpmCalls(), 0);
   assert.ok(!existsSync(join(options.home, ".agents")));
+  const lock = join(options.home, ".agents", ".project-planning-install.lock");
+  mkdirSync(lock, { recursive: true });
+  assert.throws(() => installMissingSkills(approved), /Installation is locked/);
+  assert.ok(existsSync(lock));
+  assert.equal(options.countNpmCalls(), 0);
 });
 
 test("forwarding instructions are distinguished from incidental mentions", (t) => {
@@ -437,14 +506,19 @@ test("forwarding instructions are distinguished from incidental mentions", (t) =
   writeSkill(
     skills,
     "grill-me",
-    "Interview me about the redesign. The grilling phase was renamed last year. Use grilling techniques when useful.",
+    "Interview me about the redesign. Use grilling techniques when useful.\n\n````md\n```\nUse the grilling skill instead.\n````\n\n~~~md\nDelegate the interview to `$grilling`.\n~~~",
   );
   assert.equal(installMissingSkills({ ...options, selected }), 0);
-  writeSkill(skills, "grill-me", "Delegate this interview to `$grilling`.");
-  assert.throws(
-    () => installMissingSkills({ ...options, selected }),
-    /include grilling/,
-  );
+  for (const directive of [
+    "Delegate this interview to `$grilling`.",
+    "```md\nexample\n```\nRead and follow the [grilling skill](../grilling/SKILL.md) instead.",
+  ]) {
+    writeSkill(skills, "grill-me", directive);
+    assert.throws(
+      () => installMissingSkills({ ...options, selected }),
+      /include grilling/,
+    );
+  }
   assert.equal(options.countNpmCalls(), 0);
 });
 
@@ -501,14 +575,9 @@ test("global provenance and successful upstream warnings are preserved", (t) => 
 
   writeFileSync(globalLock, JSON.stringify(old));
   writeFileSync(audit, "");
-  const oldTelemetry = process.env.DISABLE_TELEMETRY;
-  const oldTracking = process.env.DO_NOT_TRACK;
-  process.env.DISABLE_TELEMETRY = "0";
-  delete process.env.DO_NOT_TRACK;
-  t.after(() => {
-    if (oldTelemetry === undefined) delete process.env.DISABLE_TELEMETRY;
-    else process.env.DISABLE_TELEMETRY = oldTelemetry;
-    if (oldTracking !== undefined) process.env.DO_NOT_TRACK = oldTracking;
+  setFixtureEnv(t, {
+    DISABLE_TELEMETRY: "0",
+    DO_NOT_TRACK: undefined,
   });
   const errors = t.mock.method(process.stderr, "write", () => true);
   assert.throws(
@@ -542,7 +611,56 @@ test("global provenance and successful upstream warnings are preserved", (t) => 
   assert.deepEqual(lock, old);
 });
 
-test("a failed lock write identifies the new copy and leaves other provenance intact", (t) => {
+test("public staging scopes the GitHub host and preserves Git configuration", (t) => {
+  const options = fixture(t);
+  const xdgGit = join(options.configHome, "git");
+  const explicitConfig = join(options.home, "explicit-git-config");
+  mkdirSync(xdgGit, { recursive: true });
+  writeFileSync(
+    join(xdgGit, "config"),
+    '[url "https://mirror.invalid/"]\n  insteadOf = https://github.com/\n',
+  );
+  writeFileSync(
+    join(options.home, ".gitconfig"),
+    "[http]\n  proxy = http://proxy.invalid:8080\n",
+  );
+  writeFileSync(
+    explicitConfig,
+    "[http]\n  proxy = http://explicit.invalid:8080\n",
+  );
+  setFixtureEnv(t, {
+    HOME: options.home,
+    USERPROFILE: options.home,
+    XDG_CONFIG_HOME: options.configHome,
+    GIT_CONFIG: undefined,
+    GIT_CONFIG_COUNT: undefined,
+    GIT_CONFIG_GLOBAL: undefined,
+    GIT_CONFIG_NOSYSTEM: "1",
+    GIT_CONFIG_PARAMETERS: undefined,
+    GH_HOST: "enterprise.invalid",
+    GH_TOKEN: "fixture-gh-token",
+    GITHUB_TOKEN: "fixture-github-token",
+  });
+  const readConfig = (proxy, mirror) =>
+    writeFileSync(
+      options.gitConfigCheck,
+      JSON.stringify({
+        "http.proxy": proxy,
+        "url.https://mirror.invalid/.insteadOf": mirror,
+      }),
+    );
+  readConfig("http://proxy.invalid:8080", "https://github.com/");
+  assert.equal(installMissingSkills({ ...options, selected: ["grill-me"] }), 1);
+  process.env.GIT_CONFIG_GLOBAL = explicitConfig;
+  readConfig("http://explicit.invalid:8080", null);
+  assert.equal(
+    installMissingSkills({ ...options, selected: ["idea-refine"] }),
+    1,
+  );
+  assert.equal(process.env.GH_HOST, "enterprise.invalid");
+});
+
+test("a failed lock write leaves the skill absent and permits a direct retry", (t) => {
   const options = fixture(t);
   const target = join(options.home, ".agents", "skills", "idea-refine");
   const original = JSON.stringify({
@@ -555,16 +673,87 @@ test("a failed lock write identifies the new copy and leaves other provenance in
   const selected = ["idea-refine"];
   assert.throws(
     () => installMissingSkills({ ...options, selected }),
-    /Published .*idea-refine.* but could not register.*move the new copy aside.*Fixture lock write failure/,
+    /Fixture lock write failure/,
   );
-  assert.ok(existsSync(join(target, "SKILL.md")));
+  assert.ok(!existsSync(target));
   assert.equal(readFileSync(options.globalLock, "utf8"), original);
-  renameSync(target, join(options.home, "saved-copy"));
   rmSync(options.lockFail);
   assert.equal(installMissingSkills({ ...options, selected }), 1);
+  assert.ok(existsSync(join(target, "SKILL.md")));
   assert.equal(
     JSON.parse(readFileSync(options.globalLock, "utf8")).skills["idea-refine"]
       .source,
     "https://github.com/addyosmani/agent-skills",
+  );
+});
+
+test("publishing to a second harness preserves existing provenance or refuses a conflict", (t) => {
+  const options = fixture(t);
+  const selected = ["idea-refine"];
+  const install = { ...options, selected };
+  const entry = {
+    commit: "a".repeat(40),
+    skillFolderHash: "b".repeat(40),
+    installMode: "copy",
+  };
+  writeFileSync(options.provenance, JSON.stringify(entry));
+  assert.equal(installMissingSkills(install), 1);
+  const first = join(
+    options.home,
+    ".agents",
+    "skills",
+    "idea-refine",
+    "SKILL.md",
+  );
+  const firstText = readFileSync(first, "utf8");
+  const claude = { ...install, agent: "claude-code" };
+  const second = join(options.claudeHome, "skills", "idea-refine");
+  const lock = readFileSync(options.globalLock, "utf8");
+  for (const difference of [
+    { commit: "c".repeat(40) },
+    { skillFolderHash: "d".repeat(40) },
+    { installMode: "symlink" },
+  ]) {
+    writeFileSync(
+      options.provenance,
+      JSON.stringify({ ...entry, ...difference }),
+    );
+    assert.throws(
+      () => installMissingSkills(claude),
+      /already tracks idea-refine/,
+    );
+    assert.ok(!existsSync(second));
+    assert.equal(readFileSync(options.globalLock, "utf8"), lock);
+  }
+  writeFileSync(options.provenance, JSON.stringify(entry));
+  assert.equal(installMissingSkills(claude), 1);
+  assert.equal(readFileSync(first, "utf8"), firstText);
+  assert.equal(readFileSync(join(second, "SKILL.md"), "utf8"), firstText);
+  assert.equal(readFileSync(options.globalLock, "utf8"), lock);
+});
+
+test("a target created during lock registration keeps its files and existing provenance", (t) => {
+  const options = fixture(t);
+  const target = join(options.home, ".agents", "skills", "idea-refine");
+  const notes = join(target, "notes.txt");
+  const originalSkills = { other: { source: "other/skills" } };
+  mkdirSync(dirname(options.globalLock), { recursive: true });
+  writeFileSync(
+    options.globalLock,
+    JSON.stringify({ version: 3, skills: originalSkills }),
+  );
+  writeFileSync(
+    options.publishConflict,
+    JSON.stringify([notes, "External notes"]),
+  );
+  assert.throws(
+    () => installMissingSkills({ ...options, selected: ["idea-refine"] }),
+    /appeared during installation/,
+  );
+  assert.equal(readFileSync(notes, "utf8"), "External notes");
+  assert.ok(!existsSync(join(target, "SKILL.md")));
+  assert.deepEqual(
+    JSON.parse(readFileSync(options.globalLock, "utf8")).skills,
+    originalSkills,
   );
 });

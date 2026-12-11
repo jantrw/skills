@@ -26,3 +26,12 @@ test("rejects malformed YAML, missing fields, and frontmatter below the title", 
     /missing YAML frontmatter/,
   );
 });
+
+test("requires the skill name to match its containing directory", () => {
+  const block = "---\nname: example\ndescription: Example skill\n---";
+  assert.equal(frontmatterError(block, "example"), undefined);
+  assert.match(
+    frontmatterError(block, "different"),
+    /expected name "different"/,
+  );
+});

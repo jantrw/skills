@@ -1,4 +1,12 @@
-import { constants, copyFileSync, readFileSync } from "node:fs";
+import {
+  constants,
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+} from "node:fs";
+import { join } from "node:path";
 import {
   getSkillLockPath,
   readSkillLock,
@@ -10,20 +18,65 @@ const staged = stagedLock
   ? JSON.parse(readFileSync(stagedLock, "utf8")).skills
   : {};
 
+const provenanceFields = [
+  "source",
+  "sourceType",
+  "sourceUrl",
+  "sourceBaseUrl",
+  "ref",
+  "commit",
+  "skillPath",
+  "skillName",
+  "skillFolderHash",
+  "wellKnownDigest",
+  "pluginName",
+  "installMode",
+];
+
 function verifySource(lock, name) {
-  const current = Object.hasOwn(lock.skills, name) ? lock.skills[name] : null;
+  if (!Object.hasOwn(lock.skills, name)) return false;
+  const current = lock.skills[name];
   const entry = staged[name];
-  if (
-    current &&
-    ["source", "sourceType", "ref", "skillPath", "skillName"].some(
-      (key) => current[key] !== entry[key],
-    )
-  ) {
+  if (!current || provenanceFields.some((key) => current[key] !== entry[key])) {
     throw new Error(
-      `${getSkillLockPath()} already tracks ${name} from another source or revision.`,
+      `${getSkillLockPath()} already tracks ${name} from another source, revision, or install mode.`,
     );
   }
-  return current;
+  return true;
+}
+
+function copyMissingSkill(from, target) {
+  try {
+    mkdirSync(target);
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    throw new Error(
+      `${target} appeared during installation. Review it and retry.`,
+      { cause: error },
+    );
+  }
+
+  try {
+    for (const entry of readdirSync(from)) {
+      if (entry === "SKILL.md") continue;
+      cpSync(join(from, entry), join(target, entry), {
+        recursive: true,
+        force: false,
+        errorOnExist: true,
+      });
+    }
+    // Publish the manifest last so an interrupted copy cannot load as a skill.
+    copyFileSync(
+      join(from, "SKILL.md"),
+      join(target, "SKILL.md"),
+      constants.COPYFILE_EXCL,
+    );
+  } catch (error) {
+    throw new Error(
+      `Could not finish ${target}. Repair or move this entry before retrying (${error.message}).`,
+      { cause: error },
+    );
+  }
 }
 
 if (operation === "check") {
@@ -31,26 +84,28 @@ if (operation === "check") {
   for (const name of args) verifySource(lock, name);
 } else {
   const [name, from, target] = args;
-  const entry = staged[name];
-  let published = false;
-  try {
-    await updateSkillLock((lock) => {
-      const current = verifySource(lock, name);
-      copyFileSync(from, target, constants.COPYFILE_EXCL);
-      published = true;
-      lock.skills[name] = {
-        ...current,
-        ...entry,
-        installedAt: current?.installedAt ?? entry.installedAt,
-      };
-    });
-  } catch (error) {
-    if (published) {
-      throw new Error(
-        `Published ${target}, but could not register it in ${getSkillLockPath()}. Fix the lock write error and move the new copy aside before retrying. ${error.message}`,
-        { cause: error },
-      );
+  await updateSkillLock((lock) => async (save) => {
+    const tracked = verifySource(lock, name);
+    if (!tracked) {
+      lock.skills[name] = staged[name];
+      await save();
     }
-    throw error;
-  }
+
+    try {
+      copyMissingSkill(from, target);
+    } catch (error) {
+      if (!tracked) {
+        delete lock.skills[name];
+        try {
+          await save();
+        } catch (rollbackError) {
+          throw new Error(
+            `${error.message} Could not remove the new ${name} record from ${getSkillLockPath()} (${rollbackError.message}).`,
+            { cause: rollbackError },
+          );
+        }
+      }
+      throw error;
+    }
+  });
 }
