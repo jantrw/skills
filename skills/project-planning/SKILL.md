@@ -15,9 +15,19 @@ For questions with meaningful options, use the harness's native interactive ques
 
 An interactive answer can arrive in the current turn. When a phase below calls for a later reply, put the request in your final response and wait for a new user message.
 
-## Check dependencies
+## Prepare the planning skills
 
-Once the user has supplied an idea, resolve the eight skills in the table through the active harness's skill catalog and the project or user skill directories it reads. If the resolved `grill-me` forwards to `grilling`, resolve `grilling` too and include it in the missing list if needed. If an existing `SKILL.md` cannot be loaded as its named skill, report the path and pause for repair. If any skills are missing, list them and ask whether to install all of them for the active harness. Confirm the target with the user if it is unclear, and wait for explicit approval before installing.
+### 1. Check what is available
+
+Once you have an idea, look up all eight skills below in the active harness's catalog and the project or user directories it reads. Inspect the resolved `grill-me`. If it delegates to `grilling`, check for that skill too.
+
+If a skill file cannot load under the expected name, report its path and pause for repair. If everything is available, start phase 1 or resume the interrupted phase.
+
+### 2. Ask before installing
+
+List the missing skills and the target harness. Clarify the target if needed. Ask whether to install all missing skills and wait for explicit approval. If the user declines, pause here.
+
+### 3. Install and verify
 
 After approval, use the directory containing this `SKILL.md` as `<skill-directory>` and pass exactly the missing names and the approved target.
 
@@ -27,7 +37,7 @@ npm --prefix "<skill-directory>" run install:skills -- --agent <harness-id> <mis
 
 The [bundled installer](scripts/install-skills.mjs) supports `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode`, and the shared `universal` target. Use `universal` when the harness reads `~/.agents/skills`. For another harness, use its installer or the `skills` CLI with the approved target and names. The bundled installer lists the dependency sources.
 
-After installation, refresh the harness's skill catalog if it supports reloads or read the newly installed `SKILL.md` files from its skill directories. If the harness needs a new session, state which phase to resume. If the user declines or a dependency is still unavailable, report the missing names and pause.
+Refresh the harness's catalog or read the newly installed `SKILL.md` files. If any are still unavailable, list them and pause. If a new session is required, tell the user which phase to resume.
 
 ## Run the phases
 

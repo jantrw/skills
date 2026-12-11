@@ -8,11 +8,13 @@ Use it when you want a detailed, reviewable plan or when the stakes warrant seve
 
 ## Quick start
 
-Use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness) to install `project-planning` and all eight dependencies together. To install the skill on its own, run the command and select your harness when prompted. Both paths require Node.js 22.20 or later, npm, and Git.
+Install `project-planning` and select your harness when prompted. You need Node.js 22.20 or later, npm, and Git.
 
 ```sh
 npx skills@latest add jantrw/skills --skill project-planning -g
 ```
+
+To install all eight dependencies up front, use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness). Otherwise, the agent asks before installing missing skills. The standalone installer prepares `skills` and `yaml` in a temporary directory. It needs registry access if npm has no cached copy.
 
 Open your project in the selected harness and choose `project-planning` from its skill picker. For example, use `/project-planning` in Claude Code or `$project-planning` in Codex. Include your idea and any useful context. The skill asks for your idea first if you haven't already described it in the conversation.
 
@@ -24,7 +26,7 @@ I want to build a local inventory app for my workshop.
 
 [![Project planning flowchart](workflow.drawio.png)](workflow.drawio.png)
 
-The agent uses your idea and any context you already gave. If the idea is missing, it asks for it in free text before checking dependencies. The agent names missing skills and waits for permission to install them for your harness. If your installed `grill-me` forwards to `grilling`, the agent checks for that skill too. Planning pauses if a dependency remains unavailable.
+The agent uses your idea and any context you already gave. If the idea is missing, it asks for it in free text before checking dependencies. An existing `grill-me` that calls `grilling` needs both skills. A standalone `grill-me` works on its own. Planning pauses if a dependency remains unavailable.
 
 When your purpose and intended outcome are clear, the agent moves straight to shaping the idea. If an interview is needed, the agent ends the turn with your confirmed intent. Reply in a new message to continue planning.
 
