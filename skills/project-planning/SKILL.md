@@ -59,7 +59,7 @@ Check for a chosen direction, problem, intended users, success criteria and init
 
 ### 3. Challenge the idea
 
-Use `grill-me`. If it forwards to `grilling`, read and follow that skill. Inspect the repository for answers first. Use the skill's question format, recommend an answer for each remaining question and capture decisions and trade-offs that affect scope.
+Use `grill-me`. If it forwards to `grilling`, read and follow that skill. Check the repository for answers first. If the skill calls for a subagent and delegation is unavailable or disallowed, research the facts yourself using authorized sources. Flag any facts you cannot verify. Use the skill's question format, recommend an answer for each remaining question and capture decisions and trade-offs that affect scope.
 
 ### 4. Model the domain
 
@@ -71,6 +71,8 @@ Use the scope check and **Specify** from `spec-driven-development`. Leave planni
 
 - For one capability, prepare one spec. Technical layers alone do not justify separate specs.
 - For several independently testable capabilities, propose a capability map with stable module IDs, responsibilities, dependencies and build order. Get user approval before writing any module spec. Save the approved map and prepare one spec at a time in dependency order, using the skill's paths and module IDs. Include contracts shared with dependent modules.
+
+Write each spec so it reads correctly before and after approval. Identify the version and describe requirements directly. Keep approval requests and the current approval status in the conversation.
 
 For **each** saved spec or revision, summarize it, list open questions and end the turn asking for approval or changes. Wait for explicit approval of that version in a new message before starting the next spec. If changes are requested, revise and repeat this stop. Revisit dependent specs when a contract changes. Start phase 6 only when all current specs are approved.
 

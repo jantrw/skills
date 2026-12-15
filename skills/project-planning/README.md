@@ -37,7 +37,9 @@ The first two phases adapt to your brief. Only the skills you use need to be ava
 
 ### From requirements to tasks
 
-The agent challenges assumptions, updates domain vocabulary and carries rules and edge cases into the specification. It saves each spec and waits for approval in a new message, including after revisions.
+The agent challenges assumptions, updates domain vocabulary and carries rules and edge cases into the specification. If it cannot delegate fact-finding, it checks available sources itself and flags any gaps.
+
+Each spec identifies its version and describes the requirements. Approval requests and status stay in the conversation so the same text remains accurate after approval. The agent waits for approval in a new message after saving each spec or revision.
 
 For independently testable capabilities such as inventory search and stock alerts, first approve a map of module IDs, dependencies and build order. Review one spec at a time. Once all are approved, the agent designs the architecture, records significant decisions in phase 7 and prepares a single plan and ordered task list with integration checks. Earlier architecture decision records (ADRs) are preserved.
 
@@ -51,6 +53,8 @@ For example, assume offline operation is an approved requirement and the rest of
 | ---------------------------------------------------------------- | -------------- | --------------------------- |
 | The design mentions offline operation, but no task covers it.    | Coverage −5    | **9.4/10 · Blocked**        |
 | A task requires offline operation but gives no way to verify it. | Testability −2 | **9.8/10 · Needs revision** |
+
+The reviewer also checks whether the proposed tests would catch failures. For example, if the only syntax check passes several files to a tool that checks just the first, the plan needs revision (Testability −2). The review explains how critical checks would catch failures and identifies tests still to run after implementation.
 
 After corrections the agent reviews the updated plan again. You retain the final approval decision.
 
@@ -74,5 +78,7 @@ Start each independent scenario in a fresh conversation. Use a disposable projec
 6. **Multiple specs.** Ask for “Two independently shippable features using our inventory feed. Workshop staff must find bins by label in under ten seconds. Buyers must receive an email within five minutes of stock dropping below a set threshold. V1 includes only search and alerts.” Expect map approval before the first spec, a separate stop for each spec and one combined plan only after all approvals. Check module links, integration tests and preservation of earlier ADRs. Phase 4 must leave ADRs untouched.
 7. **Evaluation.** Run each offline example above with and without delegation. Check the initial category, deduction and verdict against the table. Expect one cited finding and no reviewer edits. Verify that the planner fixes the gap, reruns the review and reports the updated score separately from approval status. Expect no separate review or progress file.
 8. **Project instructions.** Ask for a preview and check that no file changes. Approve the addition to an existing `AGENTS.md` with a custom rule. Check that the rule survives, paths match the project and repeating the update creates no duplicate. In a project without that file, choose chat only and verify that no file is created.
+9. **Planning without delegation.** Disable delegation and put the supported runtime in the project README. In phase 3, expect the agent to find it without asking you. Request a spec revision and approve it in a later message. Check that the approved version is unchanged and contains no pending approval request.
+10. **Ineffective check.** Require valid syntax in every JavaScript module. Give the reviewer a task whose only check is `node --check first.mjs second.mjs`. Expect a finding for a syntax error missed in the second file, Testability −2 and **Needs revision**. Replace the check with one invocation per file that propagates any failure. Expect the finding to clear without claiming the future tests passed.
 
 [MIT license](../../LICENSE)
