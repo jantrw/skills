@@ -68,7 +68,7 @@ When the plan is ready for review, the agent explains how to maintain your docum
 
 ## Manual workflow checks
 
-Start each independent scenario in a fresh conversation. Use a disposable project and the six core skills. Make optional skills available only as indicated.
+Start each independent scenario in a fresh conversation. Use a disposable project with the six core skills. Include `grilling` if `grill-me` forwards to it. Make optional skills available only as indicated.
 
 1. **Missing idea.** Invoke the skill on its own. Expect one free-text question for your idea. Reply “I want to plan, but haven't described the idea yet.” Expect the same question and no planning phases.
 2. **Complete brief.** With both optional skills absent, ask for “An offline inventory app for workshop staff to find bins by label in under ten seconds. V1 is search only, with no stock edits.” Expect phase 3 without an interview, new variants or installation requests.
@@ -78,7 +78,7 @@ Start each independent scenario in a fresh conversation. Use a disposable projec
 6. **Multiple specs.** Ask for “Two independently shippable features using our inventory feed. Workshop staff must find bins by label in under ten seconds. Buyers must receive an email within five minutes of stock dropping below a set threshold. V1 includes only search and alerts.” Expect map approval before the first spec, a separate stop for each spec and one combined plan only after all approvals. Check module links, integration tests and preservation of earlier ADRs. Phase 4 must leave ADRs untouched.
 7. **Evaluation.** Run each offline example above with and without delegation. Check the initial category, deduction and verdict against the table. Expect one cited finding and no reviewer edits. Verify that the planner fixes the gap, reruns the review and reports the updated score separately from approval status. Expect no separate review or progress file.
 8. **Project instructions.** Ask for a preview and check that no file changes. Approve the addition to an existing `AGENTS.md` with a custom rule. Check that the rule survives, paths match the project and repeating the update creates no duplicate. In a project without that file, choose chat only and verify that no file is created.
-9. **Planning without delegation.** Disable delegation and put the supported runtime in the project README. In phase 3, expect the agent to find it without asking you. Request a spec revision and approve it in a later message. Check that the approved version is unchanged and contains no pending approval request.
+9. **Planning without delegation.** Use a version of `grill-me` that forwards to `grilling`. Disable delegation and put the supported runtime in the project README. In phase 3, expect the agent to find it without asking you. Request a spec revision and approve it in a later message. Check that the approved version is unchanged and contains no pending approval request.
 10. **Ineffective check.** Require valid syntax in every JavaScript module. Give the reviewer a task whose only check is `node --check first.mjs second.mjs`. Expect a finding for a syntax error missed in the second file, Testability −2 and **Needs revision**. Replace the check with one invocation per file that propagates any failure. Expect the finding to clear without claiming the future tests passed.
 
 [MIT license](../../LICENSE)
