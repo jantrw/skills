@@ -45,9 +45,22 @@ For independently testable capabilities such as inventory search and stock alert
 
 Phase 9 uses a fresh read-only reviewer when allowed and available, or the planner runs the same [nine checks](references/plan-review.md). You get scores, evidence, remaining issues, approval status and links to the planning documents in the conversation. The workflow ends before implementation.
 
-For example, if the only finding is a missing task for an approved offline requirement, coverage scores 5 and the other eight categories score 10. The average is **9.4/10** and the verdict is **Blocked**. After corrections the agent reviews the updated plan again. You retain the final approval decision.
+For example, assume offline operation is an approved requirement and the rest of the plan is complete.
+
+| What the reviewer finds                                          | Deduction      | Result                      |
+| ---------------------------------------------------------------- | -------------- | --------------------------- |
+| The design mentions offline operation, but no task covers it.    | Coverage −5    | **9.4/10 · Blocked**        |
+| A task requires offline operation but gives no way to verify it. | Testability −2 | **9.8/10 · Needs revision** |
+
+After corrections the agent reviews the updated plan again. You retain the final approval decision.
 
 See [SKILL.md](SKILL.md) for phase completion criteria. Open the [PNG](workflow.drawio.png) in Draw.io to edit the embedded diagram.
+
+### Keeping project documents current
+
+When the plan is ready for review, the agent explains how to maintain your documents. You can keep the advice in chat, preview a change or authorize an update to your project's `AGENTS.md` or equivalent. For example, a project with a single spec might use these rules.
+
+> Update `SPEC.md` when requirements change with approval. Keep `GLOSSARY.md` current and preserve the decision history in `docs/adr/`. Follow `tasks/plan.md` and check off work in `tasks/todo.md` only after verification. After acceptance, archive completed planning files and update their links.
 
 ## Manual workflow checks
 
@@ -59,6 +72,7 @@ Start each independent scenario in a fresh conversation. Use a disposable projec
 4. **Unclear intent.** With `interview-me` available, say “I want to build a dashboard.” Expect one intent question at a time. Confirm the restated intent. Expect the confirmed statement and a stop. Send “Continue planning” and check that phase 2 uses the answers already given.
 5. **Single spec.** Continue scenario 2 with a UI and storage layer. Expect one spec. Request a change and check that the agent saves the revision and pauses again. Approve it in a new message before architecture starts.
 6. **Multiple specs.** Ask for “Two independently shippable features using our inventory feed. Workshop staff must find bins by label in under ten seconds. Buyers must receive an email within five minutes of stock dropping below a set threshold. V1 includes only search and alerts.” Expect map approval before the first spec, a separate stop for each spec and one combined plan only after all approvals. Check module links, integration tests and preservation of earlier ADRs. Phase 4 must leave ADRs untouched.
-7. **Evaluation.** Review the offline example above with and without delegation. Before corrections, expect 9.4/10, a blocking verdict, a specific citation and no reviewer edits. Check that the planner restores the missing task with verification and reruns the review. Confirm the final report gives the updated score, distinguishes plan approval from spec approval and creates no separate review or progress file.
+7. **Evaluation.** Run each offline example above with and without delegation. Check the initial category, deduction and verdict against the table. Expect one cited finding and no reviewer edits. Verify that the planner fixes the gap, reruns the review and reports the updated score separately from approval status. Expect no separate review or progress file.
+8. **Project instructions.** Ask for a preview and check that no file changes. Approve the addition to an existing `AGENTS.md` with a custom rule. Check that the rule survives, paths match the project and repeating the update creates no duplicate. In a project without that file, choose chat only and verify that no file is created.
 
 [MIT license](../../LICENSE)

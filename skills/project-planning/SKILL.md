@@ -90,4 +90,13 @@ Use `planning-and-task-breakdown` to save one integrated plan and one ordered ta
 
 Apply the [plan review rubric](references/plan-review.md) to the saved result. When delegation is available and permitted, dispatch a fresh read-only subagent and wait for its evaluation. Otherwise perform the same review yourself. Report which method was used.
 
-Finish in the conversation with the evaluation, open questions, actual approval status and links to the map if present, specs, relevant ADRs, plan and task list. Keep the review and progress in the conversation. A score cannot grant user approval or start implementation.
+Report the evaluation, open questions, actual approval status and links to the map if present, specs, relevant ADRs, plan and task list. Keep the review and progress in the conversation. A score cannot grant user approval or start implementation.
+
+#### Optional project instructions (`AGENTS.md`)
+
+When the plan is ready for user review, give the user a short maintenance note in their language. Refer only to documents and task targets this project uses.
+
+- Keep the specs and capability map current as approved requirements change. Update the glossary when terms change. Record significant decisions in ADRs and preserve earlier records.
+- Follow the active plan, update it when dependencies change and check off tasks only after verification. After acceptance, archive the brief, plan and completed task list as appropriate and repair moved links.
+
+Read existing project instructions first. Offer to add these maintenance rules to the project's `AGENTS.md` or existing equivalent, preview the change or leave it in chat. Only create or edit the agreed project file with explicit permission. Preserve existing rules, skip duplicates and flag conflicts. Keep scores and current progress out of the file. Leave the planning documents in place.

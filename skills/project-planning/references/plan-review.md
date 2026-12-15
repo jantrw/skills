@@ -22,11 +22,13 @@ Trace every approved success criterion to a task and a concrete verification ste
 
 ## Score and report
 
-For each distinct finding, cite a file section or task ID, explain the impact and recommend a specific correction. Assign it to one primary category and deduct once.
+For each distinct finding, cite a file section or task ID, explain the impact and recommend a specific correction. Apply the first matching severity and deduct once in the primary category.
 
-- **Blocker (−5)** — implementation would violate an approved requirement, cannot proceed safely or lacks essential evidence.
-- **Major (−2)** — a concrete gap needs correction before handoff.
+- **Blocker (−5)** — no task covers an approved requirement (Coverage), the plan contradicts one (Consistency), or implementation cannot proceed safely or lacks essential evidence. A mention in the design, an ADR or a checklist of criterion IDs alone does not count as a task. A shared task counts if it explicitly covers the outcome.
+- **Major (−2)** — a task covers the outcome but lacks a concrete way to verify it (Testability), or another gap needs correction before handoff.
 - **Minor (−1)** — a localized improvement that does not affect correctness.
+
+For example, if offline operation is required and no task addresses it, deduct 5 from Coverage. If a task requires offline operation but gives no way to check it, deduct 2 from Testability instead.
 
 Start each category at 10 and floor it at 0. Report all nine scores with brief evidence. Compute the unweighted mean of the nine scores, rounded to one decimal out of 10. Report **Blocked** for any blocker, **Needs revision** for any remaining major issue, otherwise **Ready for user review**. Severity determines the verdict regardless of the mean. Show outstanding findings in severity order.
 
