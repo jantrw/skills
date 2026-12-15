@@ -14,7 +14,7 @@ Install `project-planning` and select your harness when prompted. You need Node.
 npx skills@latest add jantrw/skills --skill project-planning -g
 ```
 
-To install all eight dependencies up front, use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness). Otherwise, the agent asks before installing missing skills. The standalone installer prepares `skills` and `yaml` in a temporary directory. It needs registry access if npm has no cached copy.
+To install the six core skills plus both optional skills up front, use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness). Otherwise, the agent asks before installing the missing skills it needs. The standalone installer prepares `skills` and `yaml` in a temporary directory. It needs registry access if npm has no cached copy.
 
 Open your project in the selected harness and choose `project-planning` from its skill picker. For example, use `/project-planning` in Claude Code or `$project-planning` in Codex. Include your idea and any useful context. The skill asks for your idea first if you haven't already described it in the conversation.
 
@@ -26,21 +26,39 @@ I want to build a local inventory app for my workshop.
 
 [![Project planning flowchart](workflow.drawio.png)](workflow.drawio.png)
 
-The agent uses your idea and any context you already gave. If the idea is missing, it asks for it in free text before checking dependencies. An existing `grill-me` that calls `grilling` needs both skills. A standalone `grill-me` works on its own. Planning pauses if a dependency remains unavailable.
+### From idea to brief
 
-When your purpose and intended outcome are clear, the agent moves straight to shaping the idea. If an interview is needed, the agent ends the turn with your confirmed intent. Reply in a new message to continue planning.
+The agent asks for a missing idea before checking dependencies. It checks the six skills for phases 3–8 up front. A standalone `grill-me` works on its own. A version that forwards to `grilling` needs both skills.
 
-Each phase uses earlier answers, decisions, and files. The agent saves the specification and ends the turn by asking for approval. Approve the saved specification in a new message to start architecture design. The workflow ends with links to the specification, relevant architecture decision records (ADRs), the implementation plan, and the ordered task list.
+The first two phases adapt to your brief. Only the skills you use need to be available.
+
+- If your purpose or intended outcome is unclear, `interview-me` helps clarify it. After you confirm the intent, send a new message to continue.
+- If you still need to choose a direction or explore scope, `idea-refine` helps compare alternatives. With a chosen direction, problem, audience, success criteria and initial scope, you go straight to challenging the idea. The agent asks about isolated gaps as needed.
+
+### From requirements to tasks
+
+The agent challenges assumptions, updates domain vocabulary and carries rules and edge cases into the specification. It saves each spec and waits for approval in a new message, including after revisions.
+
+For independently testable capabilities such as inventory search and stock alerts, first approve a map of module IDs, dependencies and build order. Review one spec at a time. Once all are approved, the agent designs the architecture, records significant decisions in phase 7 and prepares a single plan and ordered task list with integration checks. Earlier architecture decision records (ADRs) are preserved.
+
+### What the evaluation means
+
+Phase 9 uses a fresh read-only reviewer when allowed and available, or the planner runs the same [nine checks](references/plan-review.md). You get scores, evidence, remaining issues, approval status and links to the planning documents in the conversation. The workflow ends before implementation.
+
+For example, if the only finding is a missing task for an approved offline requirement, coverage scores 5 and the other eight categories score 10. The average is **9.4/10** and the verdict is **Blocked**. After corrections the agent reviews the updated plan again. You retain the final approval decision.
 
 See [SKILL.md](SKILL.md) for phase completion criteria. Open the [PNG](workflow.drawio.png) in Draw.io to edit the embedded diagram.
 
 ## Manual workflow checks
 
-Start each of the first three checks in a fresh conversation in a harness with the planning dependencies already installed. Continue either of the last two conversations to the specification check.
+Start each independent scenario in a fresh conversation. Use a disposable project and the six core skills. Make optional skills available only as indicated.
 
-1. Invoke the skill on its own. Expect one free-text question for your idea. Reply “I want to plan, but haven't described the idea yet.” Expect the same question and no planning phases.
-2. Invoke it with “I need an offline inventory app for my workshop so I can find items by label and bin in under ten seconds.” Expect the agent to start shaping the idea without an intent interview.
-3. Invoke it with “I want to build a dashboard.” Expect one intent question at a time. Confirm the intent when the agent restates it, using the native selector if offered. Expect the confirmed statement and the end of the turn. Send “Continue planning” as a new message and check that idea shaping begins.
-4. Continue until the agent saves the specification. Expect the turn to end after the request for approval. Ask for a change and check that the agent saves the revised specification and pauses again. Approve the saved revision in a new message and check that architecture design begins.
+1. **Missing idea.** Invoke the skill on its own. Expect one free-text question for your idea. Reply “I want to plan, but haven't described the idea yet.” Expect the same question and no planning phases.
+2. **Complete brief.** With both optional skills absent, ask for “An offline inventory app for workshop staff to find bins by label in under ten seconds. V1 is search only, with no stock edits.” Expect phase 3 without an interview, new variants or installation requests.
+3. **Open direction.** Say “Workshop staff need to find bins in under ten seconds. Help me choose between labels and an app.” Expect an offer to install only `idea-refine`. Decline and check that planning pauses.
+4. **Unclear intent.** With `interview-me` available, say “I want to build a dashboard.” Expect one intent question at a time. Confirm the restated intent. Expect the confirmed statement and a stop. Send “Continue planning” and check that phase 2 uses the answers already given.
+5. **Single spec.** Continue scenario 2 with a UI and storage layer. Expect one spec. Request a change and check that the agent saves the revision and pauses again. Approve it in a new message before architecture starts.
+6. **Multiple specs.** Ask for “Two independently shippable features using our inventory feed. Workshop staff must find bins by label in under ten seconds. Buyers must receive an email within five minutes of stock dropping below a set threshold. V1 includes only search and alerts.” Expect map approval before the first spec, a separate stop for each spec and one combined plan only after all approvals. Check module links, integration tests and preservation of earlier ADRs. Phase 4 must leave ADRs untouched.
+7. **Evaluation.** Review the offline example above with and without delegation. Before corrections, expect 9.4/10, a blocking verdict, a specific citation and no reviewer edits. Check that the planner restores the missing task with verification and reruns the review. Confirm the final report gives the updated score, distinguishes plan approval from spec approval and creates no separate review or progress file.
 
 [MIT license](../../LICENSE)
