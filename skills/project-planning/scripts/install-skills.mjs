@@ -1,22 +1,29 @@
 import { spawnSync } from "node:child_process";
 import {
+  copyFileSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readdirSync,
+  readFileSync,
   realpathSync,
+  rmSync,
   rmdirSync,
-  statSync,
+  writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { homedir, tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { isSkillName } from "./skill-name.mjs";
 
-const skillDirectory = fileURLToPath(new URL("../", import.meta.url));
+const skillsVersion = "1.10.1";
 const dependencies = [
   [
-    "addyosmani/agent-skills",
+    "https://github.com/addyosmani/agent-skills",
     [
+      "interview-me",
       "idea-refine",
       "spec-driven-development",
       "documentation-and-adrs",
@@ -24,15 +31,77 @@ const dependencies = [
     ],
   ],
   // This revision contains the interview that project-planning uses.
-  ["mattpocock/skills#62f43a18177be6ec82da242e59ffbc490a4c22ea", ["grill-me"]],
-  ["mattpocock/skills", ["domain-modeling", "codebase-design"]],
+  [
+    "https://github.com/mattpocock/skills#62f43a18177be6ec82da242e59ffbc490a4c22ea",
+    ["grill-me"],
+  ],
+  [
+    "https://github.com/mattpocock/skills",
+    ["domain-modeling", "codebase-design", "grilling"],
+  ],
 ];
 
-function hasSkill(directory, name) {
-  const file = statSync(join(directory, name, "SKILL.md"), {
-    throwIfNoEntry: false,
+function spawnNode(args, cwd, message, env) {
+  const { error, status, stdout, stderr } = spawnSync(process.execPath, args, {
+    cwd,
+    encoding: "utf8",
+    env,
   });
-  return file?.isFile() && file.size > 0;
+  if (error) throw error;
+  if (status !== 0) {
+    throw new Error(
+      [message, stdout.trim(), stderr.trim()].filter(Boolean).join("\n"),
+    );
+  }
+  if (stderr) process.stderr.write(stderr);
+  return stdout;
+}
+
+function prepareLockUpdater(skillsPackage, cwd, home, stateHome) {
+  // Extend the temporary package's guarded writer so registration and
+  // publication can run under the same lock used by the CLI.
+  const path = join(skillsPackage, "dist", "_chunks", "list-state.mjs");
+  const source = readFileSync(path, "utf8");
+  const write = [
+    "const result = change(lock);",
+    "await writeLockFile(await realpath(lockPath).catch(() => lockPath), lock);",
+    "return result;",
+  ].join("\n\t\t");
+  const guardedWrite = [
+    "const result = change(lock);",
+    "const save = async (target) => writeLockFile(target ?? await realpath(lockPath).catch(() => lockPath), lock);",
+    'if (typeof result === "function") return result(save);',
+    "await save();",
+    "return result;",
+  ].join("\n\t\t");
+  const { version } = JSON.parse(
+    readFileSync(join(skillsPackage, "package.json"), "utf8"),
+  );
+  if (
+    version !== skillsVersion ||
+    !source.includes("async function updateSkillLock(change)") ||
+    !source.includes(write)
+  ) {
+    throw new Error(
+      `The skills@${skillsVersion} global lock interface has changed.`,
+    );
+  }
+  writeFileSync(
+    path,
+    source.replace(write, guardedWrite) + "\nexport { updateSkillLock };\n",
+  );
+  const updater = join(cwd, "record-installed-skills.mjs");
+  copyFileSync(
+    fileURLToPath(new URL("./record-installed-skills.mjs", import.meta.url)),
+    updater,
+  );
+  return (args, message) =>
+    spawnNode([updater, ...args], cwd, message, {
+      ...process.env,
+      HOME: home,
+      USERPROFILE: home,
+      XDG_STATE_HOME: stateHome,
+    });
 }
 
 export function installMissingSkills({
@@ -40,6 +109,7 @@ export function installMissingSkills({
   codexHome = process.env.CODEX_HOME?.trim() || join(home, ".codex"),
   claudeHome = process.env.CLAUDE_CONFIG_DIR?.trim() || join(home, ".claude"),
   configHome = process.env.XDG_CONFIG_HOME || join(home, ".config"),
+  stateHome = process.env.XDG_STATE_HOME || "",
   npm = process.env.npm_execpath,
   agent = "universal",
   repository,
@@ -48,13 +118,14 @@ export function installMissingSkills({
   if (!repository && selected.length === 0) {
     throw new Error("Specify the missing planning skills to install.");
   }
+
   const sharedSkills = join(home, ".agents", "skills");
   const claudeSkills = join(claudeHome, "skills");
-  const destinations = new Map([
+  const probes = new Map([
     ["universal", [sharedSkills]],
     ["codex", [sharedSkills, join(codexHome, "skills")]],
     ["claude-code", [claudeSkills]],
-    ["cursor", [join(home, ".cursor", "skills")]],
+    ["cursor", [join(home, ".cursor", "skills"), sharedSkills]],
     ["gemini-cli", [join(home, ".gemini", "skills"), sharedSkills]],
     ["github-copilot", [join(home, ".copilot", "skills"), sharedSkills]],
     [
@@ -66,106 +137,272 @@ export function installMissingSkills({
       ],
     ],
   ]);
-  const directories = destinations.get(agent);
+  const directories = probes.get(agent);
   if (!directories) {
     throw new Error(
-      `Unknown installer target ${agent}. Choose ${[...destinations.keys()].join(", ")}.`,
+      `Unknown installer target ${agent}. Choose ${[...probes.keys()].join(", ")}.`,
     );
   }
-  const [globalSkills, ...compatibleSkills] = directories;
+
   const packages = [...dependencies];
   if (repository) {
     const repositorySkills = join(repository, "skills");
     const localNames = readdirSync(repositorySkills, { withFileTypes: true })
       .filter(
         (entry) =>
-          entry.isDirectory() && hasSkill(repositorySkills, entry.name),
+          entry.isDirectory() &&
+          isSkillName(entry.name) &&
+          lstatSync(join(repositorySkills, entry.name, "SKILL.md"), {
+            throwIfNoEntry: false,
+          }),
       )
       .map((entry) => entry.name);
-    packages.push([".", localNames]);
+    packages.push([resolve(repository), localNames]);
   }
-  const known = packages.flatMap(([, names]) => names);
-  const unknown = selected.filter((name) => !known.includes(name));
+  const known = new Map();
+  for (const [source, names] of packages) {
+    for (const name of names) {
+      if (!known.has(name)) known.set(name, source);
+    }
+  }
+  const unknown = selected.filter((name) => !known.has(name));
   if (unknown.length) throw new Error(`Unknown skills: ${unknown.join(", ")}.`);
-  const wanted = selected.length ? selected : known;
-  const isMissing = (name) =>
-    !directories.some((directory) => hasSkill(directory, name));
+  const wanted = new Set(
+    selected.length
+      ? selected
+      : [...known.keys()].filter((name) => name !== "grilling"),
+  );
   const agentsDirectory = join(home, ".agents");
   const lock = join(agentsDirectory, ".project-planning-install.lock");
-  if (!wanted.some(isMissing) && !lstatSync(lock, { throwIfNoEntry: false })) {
-    return 0;
-  }
-  mkdirSync(agentsDirectory, { recursive: true });
-  try {
-    mkdirSync(lock);
-  } catch (error) {
-    if (error.code !== "EEXIST") throw error;
-    throw new Error(
+  const locked = () =>
+    new Error(
       `Installation is locked at ${lock}. Wait for the other installer, or remove the empty lock directory after verifying the previous process has stopped.`,
     );
+  if (lstatSync(lock, { throwIfNoEntry: false })) throw locked();
+
+  const useRepoYaml =
+    (repository || !isEntryPoint) &&
+    lstatSync(
+      new URL("../../../node_modules/yaml/package.json", import.meta.url),
+      { throwIfNoEntry: false },
+    );
+  let temporary;
+  let lockedByUs = false;
+  function prepareTools() {
+    if (temporary) return;
+    // macOS resolves /var to /private/var in the child process's cwd.
+    temporary = mkdtempSync(
+      join(realpathSync(tmpdir()), "project-planning-install-"),
+    );
+    const npmOutput = spawnNode(
+      [
+        npm,
+        "install",
+        "--prefix",
+        temporary,
+        "--prefer-offline",
+        "--global=false",
+        "--no-save",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        `skills@${skillsVersion}`,
+        ...(useRepoYaml ? [] : ["yaml@2.9.1"]),
+      ],
+      temporary,
+      "Could not prepare the skills installer.",
+    );
+    if (npmOutput) process.stdout.write(npmOutput);
   }
 
   try {
-    let installed = 0;
-    for (const [source, names] of packages) {
-      const missing = names.filter(
-        (name) => wanted.includes(name) && isMissing(name),
-      );
-      if (missing.length === 0) continue;
-
-      for (const name of missing) {
-        const target = join(globalSkills, name);
-        if (lstatSync(target, { throwIfNoEntry: false })) {
-          throw new Error(
-            `Repair or move ${target} before retrying. It already exists without a nonempty SKILL.md.`,
-          );
-        }
-        const conflictingFile = compatibleSkills
-          .map((directory) => join(directory, name, "SKILL.md"))
-          .find((file) => lstatSync(file, { throwIfNoEntry: false }));
-        if (conflictingFile) {
-          throw new Error(`Repair or move ${conflictingFile} before retrying.`);
+    let reader = fileURLToPath(new URL("./read-skill.mjs", import.meta.url));
+    // A standalone skill has no node_modules. Load its reader beside the temporary npm tools.
+    if (!useRepoYaml) {
+      prepareTools();
+      const copy = join(temporary, "read-skill.mjs");
+      copyFileSync(reader, copy);
+      reader = copy;
+    }
+    const { readSkill, readInstalledSkill, needsGrilling, requireGrilling } =
+      createRequire(import.meta.url)(reader);
+    const installedSkill = (name) => readInstalledSkill(directories, name);
+    const needsGrillingConsent = (body) =>
+      !wanted.has("grilling") && needsGrilling(directories, body);
+    const findMissing = () => {
+      const missing = new Set();
+      for (const name of wanted) {
+        const installed = installedSkill(name);
+        if (installed === undefined) missing.add(name);
+        if (name === "grill-me" && needsGrillingConsent(installed)) {
+          if (selected.length) requireGrilling();
+          missing.add("grilling");
         }
       }
+      return missing;
+    };
+    // These are the global copy destinations of the pinned skills CLI.
+    const claude = agent === "claude-code";
+    const destination = claude ? claudeSkills : sharedSkills;
+    if (findMissing().size === 0) {
+      if (lstatSync(lock, { throwIfNoEntry: false })) throw locked();
+      return 0;
+    }
+    mkdirSync(agentsDirectory, { recursive: true });
+    try {
+      mkdirSync(lock);
+      lockedByUs = true;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      throw locked();
+    }
 
-      const { error, status } = spawnSync(
-        process.execPath,
+    const missing = findMissing();
+    if (missing.size === 0) return 0;
+    prepareTools();
+    const skillsPackage = join(temporary, "node_modules", "skills");
+    const record = prepareLockUpdater(
+      skillsPackage,
+      temporary,
+      resolve(home),
+      stateHome && resolve(stateHome),
+    );
+    record(
+      ["check"],
+      "Could not read the global skills lock before installation.",
+    );
+
+    const stageHome = join(temporary, "home");
+    const stageHomeModule = join(temporary, "stage-home.mjs");
+    // Redirect the Node CLI's global destinations while retaining the home
+    // and config environment that Git and its credential helpers read.
+    writeFileSync(
+      stageHomeModule,
+      `import os from "node:os";
+import { syncBuiltinESMExports } from "node:module";
+os.homedir = () => ${JSON.stringify(stageHome)};
+syncBuiltinESMExports();
+`,
+    );
+    const stageClaude = join(stageHome, ".claude");
+    const stageState = join(stageHome, ".local", "state");
+    const stageEnv = {
+      ...process.env,
+      CLAUDE_CONFIG_DIR: stageClaude,
+      CODEX_HOME: join(stageHome, ".codex"),
+      XDG_STATE_HOME: stageState,
+    };
+    const stagedSkills = claude
+      ? join(stageClaude, "skills")
+      : join(stageHome, ".agents", "skills");
+    const stageLock = join(stageState, "skills", ".skill-lock.json");
+    for (const [source, names] of packages) {
+      const pending = names.filter(
+        (name) => missing.has(name) && known.get(name) === source,
+      );
+      if (pending.length === 0) continue;
+      const output = spawnNode(
         [
-          npm,
-          "exec",
-          "--yes",
-          "--",
-          "skills@latest",
+          "--import",
+          pathToFileURL(stageHomeModule).href,
+          join(skillsPackage, "bin", "cli.mjs"),
           "add",
           source,
-          "-g",
+          "--global",
           "-a",
-          agent,
-          // Copy directly into this agent's directory to preserve the shared copy.
+          claude ? "claude-code" : "universal",
           "--copy",
           "-y",
+          "--json",
           "--skill",
-          ...missing,
+          ...pending,
         ],
-        { cwd: repository ?? skillDirectory, stdio: "inherit" },
+        temporary,
+        `Skill installation failed for ${source}.`,
+        // WARNING: the CLI's provenance lookup uses GH_HOST for retry URLs.
+        // Keep credentials for these public sources scoped to github.com.
+        source.startsWith("https://github.com/")
+          ? { ...stageEnv, GH_HOST: "github.com" }
+          : stageEnv,
       );
-      if (error) throw error;
-      if (status !== 0)
-        throw new Error(`Skill installation failed for ${source}.`);
-
-      const uninstalled = missing.filter(
-        (name) => !hasSkill(globalSkills, name),
-      );
-      if (uninstalled.length) {
+      for (const result of JSON.parse(output)) {
+        if (result.security?.flagged) {
+          console.warn(
+            `WARNING: The skills CLI flagged ${result.name} in its security audit.\n${JSON.stringify(result.security, null, 2)}`,
+          );
+        }
+      }
+      for (const name of pending) {
+        if (readSkill(stagedSkills, name) === undefined) {
+          throw new Error(`The installer did not stage ${name}.`);
+        }
+      }
+    }
+    const stagedEntries = JSON.parse(readFileSync(stageLock, "utf8")).skills;
+    for (const name of missing) {
+      if (!Object.hasOwn(stagedEntries, name)) {
         throw new Error(
-          `The installer did not install ${uninstalled.join(", ")}.`,
+          `The installer did not stage global provenance for ${name}.`,
         );
       }
-      installed += missing.length;
+    }
+
+    // Recheck the approved plan before any global write and again before each copy.
+    const stillMissing = findMissing();
+    for (const name of stillMissing) {
+      if (!missing.has(name)) {
+        throw new Error(
+          `${name} became required during installation. Run the installer again.`,
+        );
+      }
+    }
+    if (stillMissing.size === 0) return 0;
+    record(
+      ["check", stageLock, ...stillMissing],
+      "Could not confirm the staged skills' global provenance.",
+    );
+
+    mkdirSync(destination, { recursive: true });
+    const checkGrillingConsent =
+      wanted.has("grill-me") &&
+      !wanted.has("grilling") &&
+      !missing.has("grilling");
+    const approvedDirectories = directories.map((directory) =>
+      resolve(directory),
+    );
+    let installed = 0;
+    for (const name of stillMissing) {
+      const current = installedSkill(name);
+      if (
+        name === "grill-me" &&
+        checkGrillingConsent &&
+        needsGrillingConsent(current)
+      ) {
+        requireGrilling();
+      }
+      if (current !== undefined) continue;
+      const result = record(
+        [
+          "publish",
+          stageLock,
+          name,
+          join(stagedSkills, name),
+          resolve(destination, name),
+          pathToFileURL(reader).href,
+          String(checkGrillingConsent),
+          ...approvedDirectories,
+        ],
+        `Could not publish ${name} with its global provenance.`,
+      );
+      if (result.trim() === "published") installed++;
     }
     return installed;
   } finally {
-    rmdirSync(lock);
+    try {
+      if (temporary) rmSync(temporary, { recursive: true, force: true });
+    } finally {
+      if (lockedByUs) rmdirSync(lock);
+    }
   }
 }
 
