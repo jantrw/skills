@@ -1,5 +1,11 @@
 # jantrw-skills
 
+## 0.5.0
+
+### Minor Changes
+
+- 3b1539f: Install the skill collection as a plugin in Codex, Claude Code or GitHub Copilot CLI.
+
 ## 0.4.0
 
 ### Minor Changes
