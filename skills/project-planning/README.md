@@ -28,7 +28,7 @@ I want to build a local inventory app for my workshop.
 
 ### From idea to brief
 
-The agent asks for a missing idea before checking dependencies. It checks the six skills for phases 3–8 up front. A standalone `grill-me` works on its own. A version that forwards to `grilling` needs both skills.
+The agent asks for a missing idea before checking dependencies. It checks the six skills for phases 3–8 up front, including skills available through plugins. A standalone `grill-me` works on its own. A version that forwards to `grilling` needs both skills.
 
 The first two phases adapt to your brief. Only the skills you use need to be available.
 

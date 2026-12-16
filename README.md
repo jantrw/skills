@@ -20,9 +20,41 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 ## Install skills
 
+Choose one installation method per harness to avoid duplicate skills.
+
+### Install as a plugin
+
+**Codex**
+
+```sh
+codex plugin marketplace add jantrw/skills
+codex plugin add jantrw-skills@jantrw
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add jantrw/skills
+claude plugin install jantrw-skills@jantrw
+```
+
+**GitHub Copilot CLI**
+
+```sh
+copilot plugin marketplace add jantrw/skills
+copilot plugin install jantrw-skills@jantrw
+```
+
+Select a skill from your harness's skill picker. The plugin includes only this repository's skills.
+
+- [project-planning](skills/project-planning/README.md) checks for required skills, including those provided by other plugins. It asks for approval before installing missing skills. The bundled installer requires Node.js 22.20 or later, npm and Git.
+- [retro-loop](skills/retro-loop/README.md) requires a completed run of Matt Pocock's `retro` skill and its findings in the same conversation.
+
+### Install with npm or npx
+
 Requires Node.js 22.20 or later.
 
-### Install missing skills for your harness
+#### Install missing skills for your harness
 
 From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness. This example uses Claude Code.
 
@@ -32,7 +64,7 @@ npm run install:skills -- --agent claude-code
 
 The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
 
-### Install all skills globally
+#### Install all skills globally
 
 ```sh
 npx skills@latest add jantrw/skills --all -g
