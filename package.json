@@ -1,6 +1,6 @@
 {
   "name": "ai-toolkit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "scripts": {
     "install:skills": "node skills/project-planning/scripts/install-skills.mjs --repo",
