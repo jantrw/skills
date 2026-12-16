@@ -24,37 +24,46 @@ Choose one installation method per harness to avoid duplicate skills.
 
 ### Install as a plugin
 
-**Codex**
+Plugins update automatically when marketplace auto-updates are enabled.
+
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```sh
 codex plugin marketplace add jantrw/skills
 codex plugin add jantrw-skills@jantrw
 ```
 
-**Claude Code**
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```sh
 claude plugin marketplace add jantrw/skills
 claude plugin install jantrw-skills@jantrw
 ```
 
-**GitHub Copilot CLI**
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
 
 ```sh
 copilot plugin marketplace add jantrw/skills
 copilot plugin install jantrw-skills@jantrw
 ```
 
-Select a skill from your harness's skill picker. The plugin includes only this repository's skills.
-
-- [project-planning](skills/project-planning/README.md) checks for required skills, including those provided by other plugins. It asks for approval before installing missing skills. The bundled installer requires Node.js 22.20 or later, npm and Git.
-- [retro-loop](skills/retro-loop/README.md) requires a completed run of Matt Pocock's `retro` skill and its findings in the same conversation.
+</details>
 
 ### Install with npm or npx
 
 Requires Node.js 22.20 or later.
 
-#### Install missing skills for your harness
+<a name="install-missing-skills-for-your-harness"></a>
+
+<details>
+<summary><strong>Install missing skills for your harness</strong></summary>
 
 From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness. This example uses Claude Code.
 
@@ -64,7 +73,10 @@ npm run install:skills -- --agent claude-code
 
 The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
 
-#### Install all skills globally
+</details>
+
+<details>
+<summary><strong>Install all skills globally</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --all -g
@@ -72,8 +84,10 @@ npx skills@latest add jantrw/skills --all -g
 
 `--all` selects every skill and all agents that support global installation.
 
+</details>
+
 <details>
-<summary>Install skills interactively</summary>
+<summary><strong>Install skills interactively</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills
@@ -82,7 +96,7 @@ npx skills@latest add jantrw/skills
 </details>
 
 <details>
-<summary>Install one skill interactively</summary>
+<summary><strong>Install one skill interactively</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --skill retro-loop
@@ -93,7 +107,7 @@ Replace `retro-loop` with the name of the skill you want.
 </details>
 
 <details>
-<summary>Install all skills globally and choose the target agents</summary>
+<summary><strong>Install all skills globally and choose the target agents</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --skill "*" -g
@@ -104,7 +118,7 @@ npx skills@latest add jantrw/skills --skill "*" -g
 </details>
 
 <details>
-<summary>List all available skills</summary>
+<summary><strong>List all available skills</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --list
