@@ -19,5 +19,5 @@ test("Claude and Codex share the plugin icon", () => {
   assert.equal(plugin.icon, "./assets/icon.png");
   assert.equal(codex.interface.logo, plugin.icon);
   assert.equal(codex.interface.composerIcon, plugin.icon);
-  assert.ok(statSync(plugin.icon).isFile());
+  assert.ok(statSync(new URL(`../${plugin.icon}`, import.meta.url)).isFile());
 });
