@@ -19,7 +19,7 @@ An interactive answer can arrive in the current turn. When a phase below calls f
 
 ### 1. Check what is available
 
-Once you have an idea, check the six skills for phases 3–8 in the active harness's catalog and the project or user directories it reads. Inspect the resolved `grill-me`. If it delegates to `grilling`, include `grilling` in the check. Recheck that delegation after installing `grill-me`.
+Once you have an idea, check the six skills for phases 3–8 in the active harness's catalog and the project or user directories it reads. Count skills available under a plugin namespace and use their full catalog names. Inspect the resolved `grill-me`. If it delegates to `grilling`, include `grilling` in the check. Recheck that delegation after installing `grill-me`.
 
 Check `interview-me` and `idea-refine` only when their respective phase calls for them. A skipped skill cannot block planning or trigger an installation request. Phase 9 uses the bundled review instructions.
 

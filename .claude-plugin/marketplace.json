@@ -1,0 +1,12 @@
+{
+  "name": "jantrw",
+  "owner": { "name": "jantrw" },
+  "description": "Agent skills by jantrw",
+  "plugins": [
+    {
+      "name": "jantrw-skills",
+      "description": "Project planning and retrospective follow-up",
+      "source": "./"
+    }
+  ]
+}
