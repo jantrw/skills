@@ -1,5 +1,11 @@
 # ai-toolkit
 
+## 0.6.1
+
+### Patch Changes
+
+- 6276eac: Remove CI checks and submission guidance for Anthropic's public plugin directory.
+
 ## 0.6.0
 
 ### Minor Changes
