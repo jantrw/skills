@@ -1,5 +1,14 @@
 # ai-toolkit
 
+## 0.6.0
+
+### Minor Changes
+
+- 1e5b225: Add an Agent Plugins v1.0.0 manifest so GitHub Copilot can discover both AI Toolkit skills at the repository root.
+- d580cfa: Rename the plugin to AI Toolkit. Existing users must uninstall `jantrw-skills` and install `ai-toolkit@jantrw`.
+
+  Add a plugin icon and keep the Claude, Codex and marketplace versions in sync with each release.
+
 ## 0.5.0
 
 ### Minor Changes
