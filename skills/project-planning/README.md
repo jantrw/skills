@@ -8,19 +8,27 @@ Use it when you want a detailed, reviewable plan or when the stakes warrant seve
 
 ## Quick start
 
-Install `project-planning` and select your harness when prompted. You need Node.js 22.20 or later, npm, and Git.
+For the installer, you need Node.js 22.20 or later, npm and Git. If you already installed AI Toolkit, skip this command. Otherwise, select your harness when prompted.
 
 ```sh
 npx skills@latest add jantrw/skills --skill project-planning -g
 ```
 
-To install the six core skills plus both optional skills up front, use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness). Otherwise, the agent asks before installing the missing skills it needs. The standalone installer prepares `skills` and `yaml` in a temporary directory. It needs registry access if npm has no cached copy.
+The six core skills come from two repositories.
 
-Open your project in the selected harness and choose `project-planning` from its skill picker. For example, use `/project-planning` in Claude Code or `$project-planning` in Codex. Include your idea and any useful context. The skill asks for your idea first if you haven't already described it in the conversation.
+- [Matt Pocock](https://github.com/mattpocock/skills) provides `grill-me`, `domain-modeling` and `codebase-design`. The installer pins a standalone [revision of grill-me](https://github.com/mattpocock/skills/blob/62f43a18177be6ec82da242e59ffbc490a4c22ea/skills/productivity/grill-me/SKILL.md). If your existing copy forwards to `grilling`, you also need that skill.
+- [Addy Osmani](https://github.com/addyosmani/agent-skills) provides `spec-driven-development`, `documentation-and-adrs` and `planning-and-task-breakdown`, plus the optional `interview-me` and `idea-refine`.
+
+The agent asks before installing missing skills for your harness. The standalone installer prepares `skills` and `yaml` in a temporary directory. It needs GitHub access for external skills and registry access if npm has no cached copy. To install both bundled skills and all eight planning skills up front, use the [repository installer](https://github.com/jantrw/skills#install-missing-skills-for-your-harness) instead.
+
+Open your project in the selected harness and choose `project-planning` from its skill picker. For a standalone installation, use `/project-planning` in Claude Code or `$project-planning` in Codex. For a plugin installation, select the skill under AI Toolkit. Include your idea and any useful context. The skill asks for your idea first if you haven't already described it in the conversation.
 
 ```text
-I want to build a local inventory app for my workshop.
+Plan an offline inventory search for workshop staff. They should find a bin
+by label in under ten seconds. Use a local copy of the inventory. No edits in v1.
 ```
+
+When reviewing the specification, ask what happens if the network is down. Require a test that starts with a saved inventory, disconnects the network and looks up a known label. Approve the revised spec in a new message. In the final plan, look for a task that checks both the returned bin and the time limit. If offline operation appears only in the design, the [review](#what-the-evaluation-means) should block the plan until the gap is fixed.
 
 ## Workflow
 

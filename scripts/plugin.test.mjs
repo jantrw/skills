@@ -5,11 +5,12 @@ import marketplace from "../.claude-plugin/marketplace.json" with { type: "json"
 import plugin from "../.claude-plugin/plugin.json" with { type: "json" };
 import codex from "../.codex-plugin/plugin.json" with { type: "json" };
 import pkg from "../package.json" with { type: "json" };
+import agentPlugin from "../plugin.json" with { type: "json" };
 
 test("the marketplace points to the repository plugin at the package version", () => {
   assert.equal(marketplace.name, "jantrw");
   assert.equal(marketplace.plugins[0].source, "./");
-  for (const manifest of [marketplace.plugins[0], plugin, codex]) {
+  for (const manifest of [marketplace.plugins[0], plugin, codex, agentPlugin]) {
     assert.equal(manifest.name, pkg.name);
     assert.equal(manifest.version, pkg.version);
   }

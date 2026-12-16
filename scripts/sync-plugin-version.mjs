@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { format } from "prettier";
 import pkg from "../package.json" with { type: "json" };
 
 for (const path of [
+  "plugin.json",
   ".claude-plugin/plugin.json",
   ".codex-plugin/plugin.json",
   ".claude-plugin/marketplace.json",
@@ -12,5 +14,6 @@ for (const path of [
     ? manifest.plugins.find(({ name }) => name === pkg.name)
     : manifest;
   plugin.version = pkg.version;
-  writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+  const json = JSON.stringify(manifest, null, 2);
+  writeFileSync(file, await format(json, { parser: "json" }));
 }
