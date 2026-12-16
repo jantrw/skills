@@ -1,9 +1,16 @@
-import { writeFileSync } from "node:fs";
-import plugin from "../.claude-plugin/plugin.json" with { type: "json" };
+import { readFileSync, writeFileSync } from "node:fs";
 import pkg from "../package.json" with { type: "json" };
 
-plugin.version = pkg.version;
-writeFileSync(
-  new URL("../.claude-plugin/plugin.json", import.meta.url),
-  JSON.stringify(plugin, null, 2) + "\n",
-);
+for (const path of [
+  ".claude-plugin/plugin.json",
+  ".codex-plugin/plugin.json",
+  ".claude-plugin/marketplace.json",
+]) {
+  const file = new URL(`../${path}`, import.meta.url);
+  const manifest = JSON.parse(readFileSync(file, "utf8"));
+  const plugin = manifest.plugins
+    ? manifest.plugins.find(({ name }) => name === pkg.name)
+    : manifest;
+  plugin.version = pkg.version;
+  writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+}

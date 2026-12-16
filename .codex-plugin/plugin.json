@@ -1,0 +1,9 @@
+{
+  "name": "jantrw-skills",
+  "version": "0.5.0",
+  "description": "Plan projects and turn retrospective findings into verified improvements.",
+  "interface": {
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}
