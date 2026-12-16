@@ -35,7 +35,7 @@ Choose the same Agent Skills-compatible coding agent for both installations when
 
 ## Catch a misleading syntax check
 
-In an empty disposable directory, ask your agent to run this experiment with Node.js 22.
+In the current session, ask your agent to run this experiment with Node.js 22 in an empty disposable subdirectory of your project.
 
 ```text
 Create first.mjs with "export const a = 1;" and second.mjs with "export const b = ;".
