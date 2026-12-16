@@ -10,7 +10,7 @@ Token leaks are recurring sources of unnecessary token use, such as duplicate al
 
 ## Quick start
 
-Run the install commands from your project with Node.js and `npx` available.
+Run the install commands from your project with Node.js, `npx` and Git available. If you already installed AI Toolkit, complete step 1 and skip step 2.
 
 ### 1. Install Matt Pocock's retro skill
 
@@ -32,6 +32,21 @@ Choose the same Agent Skills-compatible coding agent for both installations when
 
 1. Invoke the `retro` skill using your agent's skill selector or invocation syntax. Wait for the retrospective report.
 2. Invoke `retro-loop` in the **same conversation**. It requires the completed `retro` run and its findings.
+
+## Catch a misleading syntax check
+
+In the current session, ask your agent to run this experiment with Node.js 22 in an empty disposable subdirectory of your project.
+
+```text
+Create first.mjs with "export const a = 1;" and second.mjs with "export const b = ;".
+Set the check script in package.json to "node --check first.mjs second.mjs".
+Run npm run check, then node --check second.mjs. Report both exit codes.
+Leave the files unchanged after the checks.
+```
+
+The script exits successfully because Node checks only the first file. Checking the second file directly exposes the syntax error. Run `retro` on this session and ask it to assess the missed error. Then invoke `retro-loop`.
+
+Look for a proposal to fix the check itself, for example by running `node --check first.mjs && node --check second.mjs`. Approve just that proposal, then request a simulation. The check should fail with an error in either file and pass when both are valid. After implementation, the original broken file should still make `npm run check` fail. Fixing the file would require separate approval.
 
 ## Approve changes and choose what to simulate
 

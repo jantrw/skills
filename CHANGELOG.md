@@ -1,4 +1,4 @@
-# jantrw-skills
+# ai-toolkit
 
 ## 0.5.0
 

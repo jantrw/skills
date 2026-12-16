@@ -1,0 +1,10 @@
+{
+  "name": "ai-toolkit",
+  "version": "0.5.0",
+  "description": "Plan projects and turn retrospective findings into verified improvements.",
+  "interface": {
+    "displayName": "AI Toolkit",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}
