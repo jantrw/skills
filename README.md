@@ -26,12 +26,14 @@ Choose one installation method per harness to avoid duplicate skills.
 
 Plugins update automatically when marketplace auto-updates are enabled.
 
+If you installed `jantrw-skills`, uninstall it, refresh the `jantrw` marketplace and install `ai-toolkit@jantrw`.
+
 <details>
 <summary><strong>Codex</strong></summary>
 
 ```sh
 codex plugin marketplace add jantrw/skills
-codex plugin add jantrw-skills@jantrw
+codex plugin add ai-toolkit@jantrw
 ```
 
 </details>
@@ -41,7 +43,7 @@ codex plugin add jantrw-skills@jantrw
 
 ```sh
 claude plugin marketplace add jantrw/skills
-claude plugin install jantrw-skills@jantrw
+claude plugin install ai-toolkit@jantrw
 ```
 
 </details>
@@ -51,7 +53,7 @@ claude plugin install jantrw-skills@jantrw
 
 ```sh
 copilot plugin marketplace add jantrw/skills
-copilot plugin install jantrw-skills@jantrw
+copilot plugin install ai-toolkit@jantrw
 ```
 
 </details>
