@@ -14,9 +14,9 @@ Sharing an inventory feed alone need not make alerts depend on search. If both r
 
 After map approval, save the map and use `spec/SPEC-<id>.md` for each module. Link each spec back to the map and its dependencies. Check affected consumers when a provider changes. Repeat phase 5 approval for each revision.
 
-## Check the full agreed scope
+## Describe each spec
 
-State the purpose, users, scope, exclusions and open questions. For each critical case give the starting conditions, action and observable result. Cover every promised outcome, even those planned for later delivery. Use these prompts internally and include only relevant details.
+State the purpose, users, scope, exclusions and open questions. For each critical case give the starting conditions, action and observable result. With a map, limit each spec and its checks to its assigned outcomes, dependencies and linked shared contracts. Use these prompts internally and include only relevant details.
 
 - Who can do what, and who must be denied? Trace normal and interrupted flows, inputs, state changes, screens, messages, recovery, rules, exceptions and exclusions.
 - Check data collection, storage, sharing and deletion, security and privacy, interfaces, failure modes, operating environment, migration and ongoing operation.
@@ -25,9 +25,13 @@ State the purpose, users, scope, exclusions and open questions. For each critica
 
 ## Before requesting approval of each saved version
 
-1. From the user's actual answers and corrections, find each promise, limit and exclusion in the saved text and in an observable acceptance case. Check combinations of rules. Look for lost details and superseded answers.
+1. From the user's actual answers and corrections, find each applicable promise, limit and exclusion in the saved spec or a linked contract. Check each against an observable acceptance case. Include promised later deliveries and combinations of rules. Look for lost details and superseded answers.
 2. In reverse, justify each rule, example and constraint by its origin. Cite the applicable source or briefly identify the confirmed need or delegated choice. Existing behavior alone cannot establish intent. Remove unsupported additions or ask.
 3. Derive a fresh scenario from the original problem independently of the draft. Try a counterexample that could pass the written checks while violating the user's intent. For example, an unavailable message might appear while the previous bin remains visible. Ask if the expected result is unclear. Fix gaps and repeat the comparison before seeking approval.
+
+## Check the full agreed scope before phase 6
+
+Compare the approved specs and any map together against the user's answers and corrections. Look for missing outcomes, including any the map overlooked. Fix gaps or conflicts at the source, then recheck and obtain approval for each affected version.
 
 ## Keep approvals discoverable
 
