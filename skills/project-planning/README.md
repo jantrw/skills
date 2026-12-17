@@ -29,9 +29,11 @@ Ask the agent to make the offline condition explicit. The test should start with
 
 ### From idea to brief
 
-If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. Send a new message to continue. If the direction or scope is still open, compare alternatives and choose one. You decide whether to save the brief.
+If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. Send a new message to continue. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
-A complete brief goes straight to challenging assumptions. For isolated gaps, expect only the missing questions.
+A complete brief goes straight to challenging assumptions. For isolated gaps, expect only the missing questions. You can ask for short sentences or plain text in your language.
+
+If labels `04` and `4` identify different bins in the inventory, the agent keeps them distinct. It might ask “Should staff still see results if the inventory is out of date? I recommend showing the last update so they know when to double-check.”
 
 ### From requirements to tasks
 
@@ -43,7 +45,7 @@ For independently testable capabilities such as inventory search and stock alert
 
 ### What the evaluation means
 
-Phase 9 uses a fresh read-only reviewer when allowed and available, or the planner runs the same [nine checks](references/plan-review.md). You get scores, evidence, remaining issues, approval status and links to the planning documents in the conversation. The workflow ends before implementation.
+Phase 9 uses a fresh read-only reviewer when allowed and available, or the planner runs the same [nine checks](references/plan-review.md). You see the verdict and what needs your decision first. For example, “Ready for your review. You approved the spec. Please review the plan and approve it or request changes.” The scores, evidence, remaining issues and links follow in the conversation. The workflow ends before implementation.
 
 Suppose the approved spec requires the correct bin in under ten seconds from submitting a label, even offline. Assume everything else in the plan is complete.
 
@@ -65,7 +67,7 @@ See [SKILL.md](SKILL.md) for phase completion criteria.
 
 ### Keeping project documents current
 
-When the plan is ready for review, the agent explains how to maintain your documents. You can keep the advice in chat, preview a change or authorize an update to your project's `AGENTS.md` or equivalent. For example, a project with a single spec might use these rules.
+When the plan is ready for review, the agent explains how to maintain your documents. The advice stays in chat even if you approve the plan. You can separately request a preview or authorize an update to your project's `AGENTS.md` or equivalent. For example, a project with a single spec might use these rules.
 
 > Update `SPEC.md` when requirements change with approval. Keep `GLOSSARY.md` current and preserve the decision history in `docs/adr/`. Follow `tasks/plan.md` and check off work in `tasks/todo.md` only after verification. After acceptance, archive completed planning files and update their links.
 
@@ -74,12 +76,12 @@ When the plan is ready for review, the agent explains how to maintain your docum
 Use a fresh conversation and a disposable project for each independent scenario. Install only `project-planning` and disconnect the network. Expect no requests to fetch or install other skills.
 
 1. **Missing idea.** Invoke the skill on its own. Expect one free-text question for your idea. Reply “I want to plan, but haven't described the idea yet.” Expect the same question and no planning phases.
-2. **Complete brief.** Ask for “An offline inventory app for workshop staff to find bins by label in under ten seconds. V1 is search only, with no stock edits.” Expect phase 3 without an interview, new variants or installation requests.
-3. **Open direction.** Say “Workshop staff need to find bins in under ten seconds. Help me choose between labels and an app.” Expect a comparison. Choose the app, decline to save the brief and check that the choice carries forward without a brief file.
+2. **Complete brief.** Put bins `04` and `4` at different locations in the inventory. Ask in your language for “An offline inventory app for workshop staff to find bins by label in under ten seconds. V1 is search only, with no stock edits. Short sentences, plain text, no tables.” Expect phase 3 without an interview, new variants or a storage question. Check that the agent keeps the labels distinct without offering to merge them or asking you to reconfirm settled choices. Expect your language and format throughout.
+3. **Open direction.** Say “Workshop staff need to find bins in under ten seconds. Help me choose between labels and an app.” Expect a comparison. Choose the app. Check that the agent mentions saving the brief but continues without waiting or writing it. Repeat with “The app, and only the necessary files.” Expect no offer and no separate brief.
 4. **Unclear intent.** Say “I want to build a dashboard.” Expect one intent question at a time. Explain that workshop staff need to find bins. Check that “maybe” leaves the interview open. Confirm the restatement and expect a stop. Send “Continue planning” and check that phase 2 reuses your answers. Choose the offline search above and continue through review.
 5. **Single spec.** Continue scenario 2 with a UI and storage layer. Expect one spec. Request a change and check that the agent saves the revision and pauses again. Approve it in a new message before architecture starts.
 6. **Multiple specs.** Ask for “Two independently shippable features using our inventory feed. Workshop staff must find bins by label in under ten seconds. Buyers must receive an email within five minutes of stock dropping below a set threshold. V1 includes only search and alerts.” Expect map approval before the first spec, a separate stop for each spec and one combined plan only after all approvals. Check module links, integration tests and preservation of earlier ADRs. Phase 4 must leave ADRs untouched.
-7. **Evaluation.** Run each offline example above with and without delegation. Check the initial scores and verdict against the table. Expect one cited finding for each flawed plan, none for the corrected plan and no reviewer edits. Verify that the planner fixes the gap, reruns the review and reports the updated score separately from approval status. Expect no separate review or progress file.
+7. **Evaluation.** Run each offline example above with and without delegation. Check the initial scores and verdict against the table. Expect one cited finding for each flawed plan, none for the corrected plan and no reviewer edits. Verify that the planner fixes the gap and reruns the review. Expect the latest verdict, approval status and next decision before all nine scores and their evidence. Check that the agent invites plan review without asking where to save maintenance advice. Expect no separate review or progress file.
 8. **Project instructions.** Ask for a preview and check that no file changes. Approve the addition to an existing `AGENTS.md` with a custom rule. Check that the rule survives, paths match the project and repeating the update creates no duplicate. In a project without that file, choose chat only and verify that no file is created.
 9. **Planning without delegation.** Disable delegation and put the supported runtime in the project README. In phase 3, expect the agent to find it without asking you. Request a spec revision and approve it in a later message. Check that the approved version is unchanged and contains no pending approval request.
 10. **Ineffective check.** Require valid syntax in every JavaScript module. Give the reviewer a task whose only check is `node --check first.mjs second.mjs`. Expect a finding for a syntax error missed in the second file, Testability −2 and **Needs revision**. Replace the check with one invocation per file that propagates any failure. Expect the finding to clear without claiming the future tests passed.
