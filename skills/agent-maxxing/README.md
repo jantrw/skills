@@ -14,7 +14,7 @@ Invoke `agent-maxxing` once from your agent's skill picker. It reviews the curre
 
 > Review the attached build and test sessions. Which retries could we have avoided?
 
-The review is read-only. No other skill or prior report is required.
+The review is read-only.
 
 Suppose a shared runner retried both commands after permission denials because it treated every error as temporary. The agent checks the current retry policy. If the problem remains, expect one proposal to repair that policy, with evidence from both sessions. If a fix is already in place, the review reports which cases have been verified and where evidence is missing.
 

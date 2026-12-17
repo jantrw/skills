@@ -3,7 +3,7 @@
 AI Toolkit bundles two skills for coding agents.
 
 - [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. It asks before installing missing planning skills.
-- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve. Invoke it once to review the current session. No other skill or prior report is required.
+- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve. Invoke it once to review the current session.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
