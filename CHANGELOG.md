@@ -1,4 +1,37 @@
-# jantrw-skills
+# ai-toolkit
+
+## 0.6.1
+
+### Patch Changes
+
+- 6276eac: Remove CI checks and submission guidance for Anthropic's public plugin directory.
+
+## 0.6.0
+
+### Minor Changes
+
+- 1e5b225: Add an Agent Plugins v1.0.0 manifest so GitHub Copilot can discover both AI Toolkit skills at the repository root.
+- d580cfa: Rename the plugin to AI Toolkit. Existing users must uninstall `jantrw-skills` and install `ai-toolkit@jantrw`.
+
+  Add a plugin icon and keep the Claude, Codex and marketplace versions in sync with each release.
+
+## 0.5.0
+
+### Minor Changes
+
+- 3b1539f: Install the skill collection as a plugin in Codex, Claude Code or GitHub Copilot CLI.
+
+## 0.4.0
+
+### Minor Changes
+
+- 55d044d: Add idea intake and the `interview-me` dependency to `project-planning`. Carry prior answers into later phases and use native question dialogs for decisions. Check for `grilling` when the installed `grill-me` forwards to it.
+
+  Skip unnecessary interviews and idea exploration. Approve each capability spec before shared design, preserve earlier ADRs and review the combined plan against nine scored criteria.
+
+  Block plans with uncovered requirements and distinguish tasks missing verification. Offer to add document maintenance guidance to the project's `AGENTS.md` with permission.
+
+  Install missing skills, preserve existing copies, and report malformed skills or occupied install paths as errors.
 
 ## 0.3.0
 
