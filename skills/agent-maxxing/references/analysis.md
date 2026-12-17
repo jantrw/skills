@@ -21,7 +21,7 @@ Use [metrics](metrics.md) only where the data can clarify impact, priority or ve
 Account for each matching retrospective finding and remedy, including unsupported claims and cases that warrant no persistent change.
 
 1. Cite primary evidence for the condition that caused each failure. Test competing explanations against the record. Recommend reducing repeated work only when recorded outcomes show which step could be skipped without losing progress, new evidence or a required check. If outcomes or necessary context are missing, withhold the change and identify the gap. Separate symptoms, verified causes, hypotheses and open questions. Leave the cause undetermined if necessary.
-2. Group incidents across tools, tasks and sessions only when the evidence shows how one concrete change to a shared mechanism or decision point would have changed each outcome. A shared principle or similar symptom alone leaves the causal link unconfirmed. Keep evidence for each incident under one proposal per group. Retain distinct material causes even if confined to one workflow. Account briefly for any material incidents left out.
+2. Group incidents across tools, tasks and sessions only when the evidence shows how one concrete change to a shared mechanism or decision point would have changed each outcome. A shared principle or similar symptom alone leaves the causal link unconfirmed. Keep evidence for each incident and make at most one proposal per group. Retain distinct material causes even if confined to one workflow. Account briefly for any material incidents left out.
 3. Before proposing work, check current authorized sources for existing remedies. Distinguish a proposal, a one-time action and a safeguard still in place. Report which cases demonstrate effectiveness in simulation or in the project and which remain unverified. Recommend only work needed to close a remaining gap. Defer a persistent change for isolated incidents without a reusable remedy.
 4. Assess impact, recurrence conditions and why existing safeguards would miss another case. Keep, refine or develop a remedy at the smallest scope that covers the cause. Check relevant project capabilities and consult current primary documentation when tool behavior matters. Prefer, in order of suitability:
    1. Repair or reuse the mechanism at the cause. Correct or consolidate existing rules and checks at their source.
@@ -59,7 +59,7 @@ Label hypothetical cases. In simulation and project verification, exercise the m
 - **Verification** — Existing evidence and checks for the expected outcomes above.
 - **Effort and risks** — Cost, side effects, and maintenance.
 
-End with the decision table. Use one row per finding, including any recommendation to defer.
+Report resolved issues and unchanged safeguards as evidence outside the decision table without asking for approval. End with one row per proposal, including recommendations to defer unresolved work.
 
 | No. | Finding | Recommended solution | Effort | Risk | Decision |
 | --- | ------- | -------------------- | ------ | ---- | -------- |
