@@ -36,7 +36,7 @@ test("requires the skill name to match its containing directory", () => {
   );
 });
 
-test("rejects a matching skill name and directory the installer would skip", () => {
+test("rejects invalid skill names even when they match the directory", () => {
   const block = "---\nname: Release_Notes\ndescription: Example skill\n---";
   assert.match(
     frontmatterError(block, "Release_Notes"),

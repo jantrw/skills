@@ -4,7 +4,7 @@ Review one or more coding sessions for wasted time, tokens and effort. The agent
 
 ## Quick start
 
-With Node.js 22.20 or later, run this command in your project and select your agent when prompted.
+With Git and Node.js 22.20 or later, run this command in your project and select your agent when prompted.
 
 ```sh
 npx skills@latest add jantrw/skills --skill agent-maxxing

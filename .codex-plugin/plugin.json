@@ -1,7 +1,7 @@
 {
   "name": "ai-toolkit",
   "version": "0.6.1",
-  "description": "Plan projects and turn retrospective findings into verified improvements.",
+  "description": "Plan projects, review coding sessions and verify fixes you approve.",
   "interface": {
     "displayName": "AI Toolkit",
     "logo": "./assets/icon.png",
