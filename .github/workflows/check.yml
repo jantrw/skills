@@ -22,6 +22,15 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Lint skills with Vally
+        if: runner.os == 'Linux'
+        env:
+          VALLY_TELEMETRY_OPTOUT: "1"
+        run: |
+          for skill in skills/*/; do
+            test -f "${skill}SKILL.md"
+            npx --yes --ignore-scripts --package=@microsoft/vally-cli@0.20.0 --package=@microsoft/vally@0.20.0 vally lint "$skill"
+          done
       - run: npm ci --ignore-scripts
       - run: npm run format:check
       - run: npm run check-frontmatter

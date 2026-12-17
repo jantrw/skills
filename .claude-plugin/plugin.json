@@ -1,0 +1,10 @@
+{
+  "name": "ai-toolkit",
+  "displayName": "AI Toolkit",
+  "version": "0.6.1",
+  "author": {
+    "name": "jantrw"
+  },
+  "description": "Plan projects and turn retrospective findings into verified improvements.",
+  "icon": "./assets/icon.png"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "jantrw",
+  "owner": {
+    "name": "jantrw"
+  },
+  "description": "Agent skills by jantrw",
+  "plugins": [
+    {
+      "name": "ai-toolkit",
+      "displayName": "AI Toolkit",
+      "description": "Project planning and retrospective follow-up",
+      "source": "./",
+      "version": "0.6.1"
+    }
+  ]
+}

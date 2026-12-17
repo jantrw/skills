@@ -9,7 +9,7 @@
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "test": "node --test scripts/*.test.mjs",
     "changeset": "changeset",
-    "version": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit",
+    "version": "changeset version && node scripts/sync-plugin-version.mjs && npm install --package-lock-only --ignore-scripts --no-audit",
     "release:tag": "changeset tag"
   },
   "devDependencies": {

@@ -1,6 +1,9 @@
 # Agent Skills
 
-Reusable skills for AI agents.
+AI Toolkit bundles two skills for coding agents.
+
+- [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. It asks before installing missing planning skills.
+- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve. Invoke it once to review the current session. No other skill or prior report is required.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
@@ -20,11 +23,58 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 ## Install skills
 
+Choose one installation method per harness to avoid duplicate skills.
+
+### Install as a plugin
+
+The plugin includes both skills. Only Project Planning has external prerequisites, which install separately. Plugins update automatically when marketplace auto-updates are enabled.
+
+If you installed `jantrw-skills`, uninstall it, refresh the `jantrw` marketplace and install `ai-toolkit@jantrw`.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```sh
+codex plugin marketplace add jantrw/skills
+codex plugin add ai-toolkit@jantrw
+```
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Claude Code also installs the development dependencies listed in the repository lockfile.
+
+```sh
+claude plugin marketplace add jantrw/skills
+claude plugin install ai-toolkit@jantrw
+```
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
+
+```sh
+copilot plugin marketplace add jantrw/skills
+copilot plugin install ai-toolkit@jantrw
+```
+
+</details>
+
+### Install with npm or npx
+
 Requires Node.js 22.20 or later.
 
-### Install missing skills for your harness
+<a name="install-missing-skills-for-your-harness"></a>
 
-From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness. This example uses Claude Code.
+<details>
+<summary><strong>Install missing skills for your harness</strong></summary>
+
+From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness.
+
+The repository installer adds missing skills globally, including both bundled skills and the core and optional planning skills. This example uses Claude Code.
 
 ```sh
 npm run install:skills -- --agent claude-code
@@ -32,7 +82,10 @@ npm run install:skills -- --agent claude-code
 
 The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
 
-### Install all skills globally
+</details>
+
+<details>
+<summary><strong>Install all skills globally</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --all -g
@@ -40,8 +93,10 @@ npx skills@latest add jantrw/skills --all -g
 
 `--all` selects every skill and all agents that support global installation.
 
+</details>
+
 <details>
-<summary>Install skills interactively</summary>
+<summary><strong>Install skills interactively</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills
@@ -50,7 +105,7 @@ npx skills@latest add jantrw/skills
 </details>
 
 <details>
-<summary>Install one skill interactively</summary>
+<summary><strong>Install one skill interactively</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --skill agent-maxxing
@@ -61,7 +116,7 @@ Replace `agent-maxxing` with the name of the skill you want.
 </details>
 
 <details>
-<summary>Install all skills globally and choose the target agents</summary>
+<summary><strong>Install all skills globally and choose the target agents</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --skill "*" -g
@@ -72,7 +127,7 @@ npx skills@latest add jantrw/skills --skill "*" -g
 </details>
 
 <details>
-<summary>List all available skills</summary>
+<summary><strong>List all available skills</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --list
