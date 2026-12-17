@@ -9,7 +9,7 @@ AI Toolkit maintains the planning workflow here. The revisions below identify so
 - **Phase 1** adapts `interview-me/SKILL.md`. The user confirms or corrects the interpretation directly, so confidence estimates and prediction counts add no evidence. The next phase stays fixed.
 - **Phase 2** condenses `idea-refine/SKILL.md` and `idea-refine/refinement-criteria.md` into a comparison and an assumption check. Fixed counts of questions and variants would reopen settled choices. A local example replaces the framework catalog and transcripts. Optional saving needs no setup script.
 - **Phase 5** uses the scope and specification steps from `spec-driven-development/SKILL.md`. [Specification](references/specification.md) retains capability boundaries, provider contracts and follow-up changes. Later phases plan across modules, so per-module planning, implementation and linked build workflows are excluded.
-- **Phase 7** adapts ADR selection, format and conventions from `documentation-and-adrs/SKILL.md`. Other documentation maintenance falls outside the planning handoff.
+- **Phase 7** retains project conventions and decision history from `documentation-and-adrs/SKILL.md`. Other documentation maintenance falls outside the planning handoff.
 - **Phase 8** adapts `planning-and-task-breakdown/SKILL.md` and its `references/shared/definition-of-done.md`. [Planning](references/planning.md) keeps ordering, work protection, task acceptance and standing checks. Project risks determine checkpoints. Fixed file counts, execution schedules and downstream delivery workflows would prescribe implementation.
 
 ## Matt Pocock
@@ -21,8 +21,12 @@ AI Toolkit maintains the planning workflow here. The revisions below identify so
 [mattpocock/skills at 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills). Paths are relative to `skills/`.
 
 - **Phase 3** also incorporates `productivity/grilling/SKILL.md`, the target of `productivity/grill-me/SKILL.md` at this revision. It keeps fresh fact-finding where possible and reassesses dependent decisions after each answer. This also works without batching questions, agent-specific formatting or a forwarding skill.
-- **Phase 4** condenses `engineering/domain-modeling/SKILL.md` and `engineering/domain-modeling/GLOSSARY-FORMAT.md` to vocabulary, context, conflicting evidence and edge cases. Its separate ADR format would allow deleting earlier records. Phase 7 preserves them.
+- **Phase 4** condenses `engineering/domain-modeling/SKILL.md` and `engineering/domain-modeling/GLOSSARY-FORMAT.md` to vocabulary, context, conflicting evidence and edge cases.
 - **Phase 6** adapts `engineering/codebase-design/SKILL.md` and `engineering/codebase-design/DEEPENING.md`. [Planning](references/planning.md) focuses on responsibilities, contracts and checks. The existing decision process covers competing designs without the parallel workflow in `DESIGN-IT-TWICE.md`. Refactoring and test deletion fall outside planning.
+
+[mattpocock/skills at 61703f8f71d668e40369940cc95e0d758d02e67b](https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/domain-modeling/ADR-FORMAT.md).
+
+- **Phase 7** adapts the three selection criteria, short format, default location and numbering from `skills/engineering/domain-modeling/ADR-FORMAT.md`. This workflow retains and links earlier records when a decision changes.
 
 The adaptations exclude outside quotations, linked articles and third-party examples. The inventory examples are local to this skill.
 

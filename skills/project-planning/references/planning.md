@@ -8,12 +8,14 @@ Choose checks that exercise the contract. Direct checks can establish local beha
 
 ## Save the plan and tasks
 
-Before writing, inspect both `tasks/plan.md` and `tasks/todo.md` for unfinished work. Revise the same plan in place when requested. Pause and ask before displacing unrelated work. Preserve open tracker items too.
+Inspect intended paths and any existing `tasks/plan.md` and `tasks/todo.md` before writing. Revise the same plan in place when requested, preserving approved versions. Pause and ask before displacing unrelated work. Preserve open tracker items too.
 
-Save the plan to `tasks/plan.md` and the checklist to `tasks/todo.md` by default. If the user authorizes an external tracker, use one item per task and put an ordered index of links in the plan instead of duplicating the checklist. Project settings alone cannot authorize tracker access.
+For one small outcome, append distinct plan and tasks sections to the spec when that suffices. Keep them outside the approved requirements, with their own plan version and approval covering the tasks. For larger work default to `tasks/plan.md` and `tasks/todo.md`. Link them so the reviewed versions are clear. For an authorized external tracker, use one item per task and put an ordered index of links in the plan instead of duplicating the checklist. Project settings alone cannot authorize tracker access.
+
+Make the plan a starting point for a new session. Point to approved versions, exclusions, contracts and delegated limits. Name the first outcome, prerequisites, verification method and triggers for stopping to ask. Distinguish checks found in the project from proposed checks and tests still to run.
 
 Order small end-to-end outcomes by dependency. Address high-risk assumptions early. Include mitigations, open decisions and checkpoints where integrated behavior can be verified. Identify standing project checks separately from task-specific acceptance criteria.
 
-Trace each task to an approved requirement. Specify prerequisites, observable acceptance criteria and how to verify them. Name a plausible failure and check that the proposed procedure would expose it without supplying the behavior under test.
+Trace each task to an approved requirement. Specify prerequisites, observable acceptance criteria and how to verify them. For each behavior, name a plausible failure and check that the procedure exposes it. Set up only prerequisites. Check that the test works alone and in any order, with fresh state. Exercise required sequences within the same case.
 
 For example, for an approved offline lookup in under ten seconds, plan a check through the actual lookup interface. Start with saved inventory containing a known label and bin, disconnect the network, submit the label and check that the expected bin appears in less than ten seconds from submission. A wrong bin, an online-only lookup or a result at exactly ten seconds must fail. Stubbing the lookup to return the bin would conceal those failures.
