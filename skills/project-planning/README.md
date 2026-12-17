@@ -76,7 +76,9 @@ Suppose the approved spec requires the correct bin in under ten seconds from sub
 
 The reviewer also checks whether the proposed tests would catch failures. For example, if the only syntax check passes several files to a tool that checks just the first, the plan needs revision (Testability −2). The review explains how critical checks would catch failures and identifies tests still to run after implementation.
 
-After corrections the agent reviews the updated plan again. You retain the final approval decision.
+If the missing offline task also leaves a known risk unaddressed, the reviewer cites the same gap under Risk. Risk keeps 10 points and only Coverage loses 5.
+
+After corrections the agent reviews the updated plan again. You retain the final approval decision. If you return after approving plan v1 and its approval still holds, the agent reports that status without asking again.
 
 See [SKILL.md](SKILL.md) for phase completion criteria.
 

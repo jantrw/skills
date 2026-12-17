@@ -6,14 +6,14 @@ For each isolated run:
 
 1. Use the accepted [verification cases](analysis.md#verification-cases) and identify checks for likely side effects.
 2. Reproduce the original failure on the unfixed baseline where feasible. Record setup, commands, and observed behavior. If reproduction is infeasible, identify the missing evidence and any comparable baseline that supports a conclusion.
-3. Apply the accepted change inside the isolated environment. Run all three cases under comparable conditions and check for side effects.
+3. Apply the accepted change inside the isolated environment. Run all accepted cases under comparable conditions and check for side effects.
 4. Record what changed, what was observed, and what the evidence supports.
 
-| Result           | Criterion                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Passed**       | The change prevented or reliably detected both failures, preserved legitimate behavior and caused no observed regression. |
-| **Failed**       | The expected improvement was absent or the change caused a regression.                                                    |
-| **Partial**      | The change reduced the problem but left a material failure path or inconsistent detection.                                |
-| **Unverifiable** | Setup, reproduction, or available evidence could not support a conclusion.                                                |
+| Result           | Criterion                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Passed**       | The change prevented or reliably detected all failures, preserved legitimate behavior and caused no observed regression. |
+| **Failed**       | The expected improvement was absent or the change caused a regression.                                                   |
+| **Partial**      | The change reduced the problem but left a material failure path or inconsistent detection.                               |
+| **Unverifiable** | Setup, reproduction, or available evidence could not support a conclusion.                                               |
 
 A pass clears the selected proposal for implementation within its accepted scope. For a failed, partial, or unverifiable outcome, stop that finding. Report the result, what failed or could not be established, which assumption was disproved or remains unverified, and what additional change or evidence might help. Ask “Should I revise the solution and simulate it again?” Wait for an explicit reply before revising or retrying. A revised remedy or wider scope returns to proposal approval and a separate simulation decision. A retry of the unchanged remedy requires explicit authorization for that attempt. Keep retries finite by stopping after each attempt that does not pass. If the human declines or defers a retry, close the finding without implementation.
