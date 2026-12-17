@@ -13,7 +13,7 @@ Use the idea and context the user already supplied in the conversation. If there
 
 Use the user's language and level of detail throughout. Respect requests for brevity, short sentences, plain text or no tables. Lead with the practical question and your recommendation when there is a choice. Explain technical trade-offs through what changes for the user.
 
-For meaningful options, use a native interactive question tool when available and suited to the user's preferences. Prefer keyboard-selectable options, single-select for mutually exclusive choices and room for a custom answer. Otherwise offer numbered choices in text. Use free text for open-ended questions.
+Rule out options that violate known constraints. For meaningful options, use a native interactive question tool when available and suited to the user's preferences. Prefer keyboard-selectable options, single-select for mutually exclusive choices and room for a custom answer. Otherwise offer numbered choices in text. Use free text for open-ended questions.
 
 An interactive answer can arrive in the current turn. When a phase below calls for a later reply, put the request in your final response and wait for a new user message.
 
@@ -41,13 +41,15 @@ After exploring alternatives, mention in passing that you can save the brief for
 
 ### 3. Challenge the idea
 
-Check relevant project instructions, docs and code before asking. Use a fresh fact-finder when delegation is allowed and available, otherwise check authorized evidence yourself. Rule out incompatible options. Flag facts you cannot verify.
+Check relevant project instructions, docs and code before asking. Use a fresh fact-finder when delegation is allowed and available, otherwise check authorized evidence yourself. Flag facts you cannot verify.
 
 Resolve prerequisites first. For example, establish whether a stale copy is usable before asking how old it can be. For each unresolved trade-off, explain the options, recommend one with reasons and wait for the user's answer. Reassess remaining questions after each decision. Check shared understanding by briefly reflecting decisions as you move on. Ask for clarification only if something remains unclear. Carry decisions, costs and scope changes into modeling and requirements.
 
 ### 4. Model the domain
 
-Follow the root `GLOSSARY-MAP.md` to the relevant glossary if present. Ask if the context is ambiguous. Otherwise use root `GLOSSARY.md`. Compare terms with current usage and code. Raise contradictions, disambiguate synonyms and probe rules with concrete edge cases such as two bins sharing a label. Check cases where several rules apply at once. If their outcomes conflict and precedence is unclear, ask the user which rule takes priority.
+Follow the root `GLOSSARY-MAP.md` to the relevant glossary if present. Ask if the context is ambiguous. Otherwise use root `GLOSSARY.md`. Compare terms with current usage and code. Raise contradictions and disambiguate synonyms.
+
+Probe rules with concrete edge cases. When evidence settles a case, turn it into a testable requirement without offering a choice. For example, if `04` and `4` identify different records, each lookup must return its own record. If a new request contradicts the evidence, show the conflict and ask how to resolve it. Check cases where several rules apply at once. If their outcomes conflict and precedence is unclear, ask the user which rule takes priority.
 
 Update only the glossary as terms are agreed, creating it on the first resolved term. Keep glossary entries to agreed terms, short definitions, relationships and confusing synonyms. Exclude application behavior, rules, edge cases and implementation details. Carry behavior, rules and exceptions into the phase 5 spec and significant design choices with their rationale into phase 7. Defer all architecture decision records (ADRs) until then.
 
