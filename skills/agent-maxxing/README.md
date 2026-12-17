@@ -30,7 +30,7 @@ Once those decisions are settled, the agent asks which accepted proposals to sim
 
 The agent applies only approved changes. If a simulation fails, the affected proposal stays out of the project and the agent asks before revising or retrying.
 
-In the runner example, both build and test must stop after the first permission denial. A temporary connection failure must still trigger the intended retry. The agent checks these outcomes in the project even if you skip simulation. The final report separates what changed, simulation results, project evidence and open questions. See [SKILL.md](SKILL.md) for the workflow.
+In the runner example, both build and test must stop after the first permission denial. If the policy allows retries after both connection resets and timeouts, a timeout must still trigger a retry. This catches a fix that retries only connection resets. The agent checks these outcomes in the project even if you skip simulation. The final report separates what changed, simulation results, project evidence and open questions. See [SKILL.md](SKILL.md) for the workflow.
 
 ## Attribution
 

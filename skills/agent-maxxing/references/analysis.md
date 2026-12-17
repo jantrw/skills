@@ -43,7 +43,7 @@ For each persistent proposal, specify observable outcomes for three cases. Revis
 - A different case with the same cause that the remedy must also cover. Prefer an independent recorded example in scope.
 - A similar case where legitimate behavior must continue.
 
-Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that all three expectations were met and no regressions were found.
+Choose a case that would expose a plausible wrong fix even if it passed the original example. Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that all three expectations were met and no regressions were found.
 
 ## Proposal format
 
