@@ -53,10 +53,10 @@ npx skills@latest add jantrw/skills
 <summary>Install one skill interactively</summary>
 
 ```sh
-npx skills@latest add jantrw/skills --skill retro-loop
+npx skills@latest add jantrw/skills --skill agent-maxxing
 ```
 
-Replace `retro-loop` with the name of the skill you want.
+Replace `agent-maxxing` with the name of the skill you want.
 
 </details>
 

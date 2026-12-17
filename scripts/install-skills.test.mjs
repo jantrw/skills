@@ -84,8 +84,8 @@ test("the bundled and repository installers only add missing requested skills", 
   rmdirSync(occupied);
 
   assert.throws(
-    () => installBundled({ ...options, selected: ["retro-loop"] }),
-    /Unknown skills: retro-loop/,
+    () => installBundled({ ...options, selected: ["agent-maxxing"] }),
+    /Unknown skills: agent-maxxing/,
   );
   assert.throws(() => installBundled(options), /Specify the missing/);
   const approved = {
@@ -158,7 +158,7 @@ test("the bundled and repository installers only add missing requested skills", 
   const localNames = calls[4].slice(12);
   assert.ok(
     localNames.includes("project-planning") &&
-      localNames.includes("retro-loop"),
+      localNames.includes("agent-maxxing"),
   );
   assert.equal(calls[5][5], "addyosmani/agent-skills");
   assert.deepEqual(calls[5].slice(12), ["idea-refine"]);
