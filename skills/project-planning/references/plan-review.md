@@ -36,7 +36,7 @@ For each distinct finding, cite a file section or task ID, explain the impact an
 
 For example, if offline operation is required and no task addresses it, deduct 5 from Coverage. If a task requires offline operation but gives no way to check it, deduct 2 from Testability instead.
 
-Start each category at 10 and floor it at 0. Include all nine scores with brief evidence in the review for the planner. For critical outcomes, cite the task and explain how its check detects failure, even at full marks. Compute the unweighted mean of the nine scores, rounded to one decimal out of 10. Report **Blocked** for any blocker, **Needs revision** for any remaining major issue, otherwise **Ready for user review**. Severity determines the verdict regardless of the mean. Show outstanding findings in severity order.
+Start each category at 10 and floor it at 0. Include all nine scores with brief evidence in the review for the planner. For critical outcomes, cite the task and explain how its check detects failure, even at full marks. Compute the unweighted mean of the nine scores, rounded to one decimal out of 10. Regardless of score or prior approval, report **Blocked** for any blocker, or **Needs revision** for major issues without blockers. Otherwise report **Review passed · already approved** if verified approval still covers the unchanged plan version, or **Ready for user review** if approval is pending. A passing review never grants approval. Show outstanding findings in severity order.
 
 ## Resolve findings
 
