@@ -3,7 +3,7 @@
 AI Toolkit bundles two skills for coding agents.
 
 - [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. All nine phases work offline after installation.
-- [Retro Loop](skills/retro-loop/README.md) checks retrospective findings against session evidence and lets you simulate approved fixes before applying them. Install Matt Pocock's `retro` and `writing-for-agents` separately.
+- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve. Invoke it once to review the current session.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
@@ -27,7 +27,7 @@ Choose one installation method per harness to avoid duplicate skills.
 
 ### Install as a plugin
 
-The plugin includes both skills. Install the [Retro Loop prerequisites](skills/retro-loop/README.md#quick-start) separately. Plugins update automatically when marketplace auto-updates are enabled.
+The plugin includes both skills. Plugins update automatically when marketplace auto-updates are enabled.
 
 If you installed `jantrw-skills`, uninstall it, refresh the `jantrw` marketplace and install `ai-toolkit@jantrw`.
 
@@ -91,10 +91,10 @@ npx skills@latest add jantrw/skills
 <summary><strong>Install one skill interactively</strong></summary>
 
 ```sh
-npx skills@latest add jantrw/skills --skill retro-loop
+npx skills@latest add jantrw/skills --skill agent-maxxing
 ```
 
-Replace `retro-loop` with the name of the skill you want.
+Replace `agent-maxxing` with the name of the skill you want.
 
 </details>
 
