@@ -9,7 +9,9 @@ Use the idea and context already supplied. If the idea is missing, ask "What is 
 
 ## Work with the user
 
-Use the user's language and level of detail throughout, including in files. Respect requests for brevity, short sentences, plain text or no tables. For every technical choice, explain what people will notice, what could go wrong and what it costs before introducing any necessary terms. Compare viable options on the same grounds, recommend one and explain what it gives up. Use a small sketch or decision table if it helps.
+In chat and saved files, use the user's language and level of detail. Respect requests for brevity, short sentences, plain text or no tables. Omit unnecessary jargon, product names and internal labels. For nontechnical readers, describe what happens and what you checked. Explain necessary terms in everyday words at first use and say whether the user needs to do anything.
+
+For every technical choice, explain what people will notice, what could go wrong and what it costs before introducing any necessary terms. Compare viable options on the same grounds, recommend one and explain what it gives up. Show how it plays out in a familiar case so the user can spot misunderstandings. Use a small sketch or decision table if it helps.
 
 Ask one question at a time and wait. Start with open questions about the problem. Allow free text, corrections and “I don't know.” For meaningful options, prefer a native interactive question tool when available and suitable. Use keyboard-selectable choices, single-select for exclusive options and room for a custom answer. Otherwise offer numbered choices in text.
 
