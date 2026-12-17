@@ -1,8 +1,8 @@
 # Analysis and proposals
 
-## Trace the session
+## Trace each session
 
-Compare the request, decisions, actions and results. Look for the first point where a different choice could have improved the outcome. Follow relevant leads only. Use these perspectives to find gaps, without producing a checklist of empty findings.
+Compare the request, decisions, actions and results. Count shared events once across sources and sessions. Trace each failure to the first point where a different choice could have improved the outcome, using only what was known and authorized then. Use these perspectives to find gaps, without producing a checklist of empty findings.
 
 - **Task Understanding** — Compare the outcome with intent and acceptance criteria. Look for missed constraints, scope creep and clarifications the available evidence already answered.
 - **Navigation** and **Information Access** — Trace long searches to missing pointers, hidden dependencies, inaccessible docs, logs or interfaces. Check existing sources before proposing new ones.
@@ -18,13 +18,13 @@ Use [metrics](metrics.md) only where the data can clarify impact, priority or ve
 
 ## Evaluate findings
 
-Group incidents by cause. Account for each matching retrospective finding and remedy, including unsupported claims and cases that warrant no persistent change.
+Account for each matching retrospective finding and remedy, including unsupported claims and cases that warrant no persistent change.
 
-1. Cite session events, logs or files. Separate symptoms, verified causes, hypotheses and open questions. Classify by cause independently of the report. Leave it undetermined if necessary.
-2. Assess impact, recurrence conditions and why existing safeguards would miss another case. Defer a persistent change for isolated incidents without a reusable remedy.
-3. Keep or refine a supported remedy if it covers that class of failures within project constraints at the smallest applicable scope. Correct or consolidate existing rules and checks at their source.
-4. If a remedy is absent, infeasible, too broad or leaves a material gap, explain why and develop one. Check relevant project capabilities and consult current primary documentation when tool behavior matters. Prefer, in order of suitability:
-   1. Repair or reuse the mechanism at the cause.
+1. Cite primary evidence for the condition that caused each failure. Test competing explanations against the record. For repeated calls, compare results, progress, new evidence and required checks before calling them waste. Separate symptoms, verified causes, hypotheses and open questions. Leave the cause undetermined if necessary.
+2. Group incidents across tools, tasks and sessions only when one change at the same underlying cause would cover them all. Keep evidence for each incident under one proposal per group. Retain distinct material causes even if confined to one workflow. Account briefly for any material incidents left out.
+3. Before proposing work, check current authorized sources for existing remedies. Distinguish a proposal, a one-time action and a safeguard still in place. Report which cases demonstrate effectiveness in simulation or in the project and which remain unverified. Recommend only work needed to close a remaining gap. Defer a persistent change for isolated incidents without a reusable remedy.
+4. Assess impact, recurrence conditions and why existing safeguards would miss another case. Keep, refine or develop a remedy at the smallest scope that covers the cause. Check relevant project capabilities and consult current primary documentation when tool behavior matters. Prefer, in order of suitability:
+   1. Repair or reuse the mechanism at the cause. Correct or consolidate existing rules and checks at their source.
    2. Add a deterministic safeguard using existing tests, lint, hooks, CI, sandboxing, or equivalent controls.
    3. Improve a tool workflow or add a reusable script when existing tools lack the needed behavior.
    4. Adjust a skill.
@@ -33,9 +33,17 @@ Group incidents by cause. Account for each matching retrospective finding and re
 
 Weigh coverage, effort, maintenance, and effects on other workflows. Prefer existing components and one source of truth. Compare trade-offs when a materially different alternative is viable. If the cause or remedy cannot be substantiated, propose deferring the change or gathering specific evidence.
 
-Before recommending a persistent change, explain how it would prevent or detect both the observed failure and a plausible second case with different incident details but the same cause. Give an observable verification signal for each case. Use one check if it covers both. Revise or defer a remedy that fails this comparison.
-
 Order findings by recurrence risk, impact, and expected benefit. Number them consecutively as `1`, `2`, `3`, and so on. Use those plain numbers in headings, tables, and follow-ups, and keep them stable through revision, approval, simulation, and reporting. Give each recommendation and alternative a distinct description so the human can select it. Specify enough scope for approval, including affected files or components, changes to behavior, and any needed workspace setup. Exclude commits, pushes and production changes from proposal approval.
+
+## Verification cases
+
+For each persistent proposal, specify observable outcomes for three cases. Revise or defer the remedy if it cannot meet them.
+
+- The original failure and how the remedy prevents or detects it.
+- A different case with the same cause that the remedy must also cover. Prefer an independent recorded example in scope.
+- A similar case where legitimate behavior must continue.
+
+Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that all three expectations were met and no regressions were found.
 
 ## Proposal format
 
@@ -47,8 +55,8 @@ Order findings by recurrence risk, impact, and expected benefit. Number them con
 - **Recommended solution** — The remedy in plain language. Explain any material change to a prior proposal or why the finding should be deferred.
 - **Alternative** — A viable alternative and its trade-offs, when applicable.
 - **Technical implementation** — Affected components, behavior, and scope.
-- **Persistence** — Explain why the remedy will keep working in future sessions, if applicable.
-- **Verification** — The behavior and checks that would demonstrate effectiveness.
+- **Persistence** — What is already in place and what would carry over to future sessions.
+- **Verification** — Existing evidence and checks for the expected outcomes above.
 - **Effort and risks** — Cost, side effects, and maintenance.
 
 End with the decision table. Use one row per finding, including any recommendation to defer.

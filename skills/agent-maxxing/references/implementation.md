@@ -4,11 +4,11 @@ Before writing, confirm the accepted proposal and its target. In Git, verify the
 
 Make the smallest change that addresses the accepted cause. Prefer existing components and follow project conventions. Add only guards, tests, or documentation needed to deliver the approved remedy. Keep unrelated fixes out. Commits, pushes, and production changes are outside this workflow unless separately and explicitly requested. Check the proposed change against the approved scope before and after writing.
 
-Run the agreed verification in the project context. Check the actual diff, the prevention or detection behavior, and relevant regressions. Distinguish a simulation pass from project verification. If a check fails or cannot run, record the result and its impact. Request a new approval before making any necessary change outside the accepted solution or scope.
+Check the actual diff and run the agreed [verification cases](analysis.md#verification-cases) in the project whether simulation passed or was skipped. If a check fails or cannot run, record the result and its impact. Request a new approval before making any necessary change outside the accepted solution or scope.
 
 ## Final report
 
-Give every finding a row. Distinguish implementation status from simulation status and verification. Include rejected, deferred, blocked, and unverified findings.
+Give every finding a row. Distinguish what was applied and what persists from the results of simulation and project verification. Include rejected, deferred, blocked, and unverified findings.
 
 | No. | Finding | Solution | Implemented | Simulated | Result                                       |
 | --- | ------- | -------- | ----------- | --------- | -------------------------------------------- |
