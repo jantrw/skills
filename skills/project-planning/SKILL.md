@@ -11,6 +11,8 @@ Use the idea and context already supplied. If the idea is missing, ask "What is 
 
 In chat and saved files, use the user's language and level of detail. Respect requests for brevity, short sentences, plain text or no tables. Omit unnecessary jargon, product names and internal labels. For nontechnical readers, describe what happens and what you checked. Explain necessary terms in everyday words at first use and say whether the user needs to do anything.
 
+In plans and replies, separate tests for whoever implements the plan later from anything the user needs to do. Say when the user has no tests to run. Only name an assignee or describe a commitment when the evidence supports it.
+
 For every technical choice, explain what people will notice, what could go wrong and what it costs before introducing any necessary terms. Compare viable options on the same grounds, recommend one and explain what it gives up. Show how it plays out in a familiar case so the user can spot misunderstandings. Use a small sketch or decision table if it helps.
 
 Ask one question at a time and wait. Start with open questions about the problem. Allow free text, corrections and “I don't know.” For meaningful options, prefer a native interactive question tool when available and suitable. Use keyboard-selectable choices, single-select for exclusive options and room for a custom answer. Otherwise offer numbered choices in text.
@@ -78,9 +80,11 @@ Follow the [task guidance](references/planning.md). Save one integrated versione
 
 Run both checks in the [plan review rubric](references/plan-review.md). Resolve findings and recheck before handoff.
 
-Open the closing reply with the verdict, actual approval status and one plain question, even when several phases finish together. Ask for the missing decision or evidence, or for approval of the named plan version or changes. Record explicit approval only when given. Stop before implementation.
+Open the closing reply with the verdict, the approval status of the relevant versions and one plain question, even when several phases finish together. Ask for the missing decision or evidence, or for approval of the named plan version or changes. Record explicit approval only when given. Stop before implementation.
 
-Explain what the plan covers, the main risk, what still needs testing and where to start once authorized. Link the relevant files or sections. Then report the review method, any corrections or findings and the plan score alongside unrun tests. Group equal scores with brief evidence for each category. Keep the review and progress in chat. Scores assess the plan and cannot confer approval.
+Explain what the plan covers, where to start once authorized and how a specific check would catch the main risk. Say who reviewed what, what changed, which findings remain and which tests still need to run. Link to the supporting files or sections.
+
+Keep the review and progress in chat. By default, show the plan score alongside unrun tests and group equal scores with brief evidence for each category. For nontechnical readers or when asked to be brief, show the score and breakdown only on request. Scores assess the plan and cannot confer approval.
 
 #### Optional project instructions
 
