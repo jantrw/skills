@@ -1,5 +1,18 @@
 # ai-toolkit
 
+## 0.7.0
+
+### Minor Changes
+
+- b796fef: `project-planning` includes local guides for all nine phases. They help you weigh technical choices, check each specification against your answers and assess whether someone can start from the saved plan alone.
+- 9e7ac54: Use `agent-maxxing` to review coding sessions, check retrospective findings against evidence and verify fixes you approve.
+
+### Patch Changes
+
+- 8ac45af: `agent-maxxing` selects verification cases that expose plausible incorrect fixes and clarifies which approved changes proceed directly when you simulate only some of them.
+
+  `project-planning` reuses valid approvals and shows how a single finding affects multiple review categories without deducting twice.
+
 ## 0.6.1
 
 ### Patch Changes
