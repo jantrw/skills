@@ -35,7 +35,7 @@ Weigh coverage, effort, maintenance, and effects on other workflows. Prefer exis
 
 Before recommending a persistent change, explain how it would prevent or detect both the observed failure and a plausible second case with different incident details but the same cause. Give an observable verification signal for each case. Use one check if it covers both. Revise or defer a remedy that fails this comparison.
 
-Order findings by recurrence risk, impact, and expected benefit. Number them consecutively as `1`, `2`, `3`, and so on. Use those plain numbers in headings, tables, and follow-ups, and keep them stable through revision, approval, simulation, and reporting. Give each recommendation and alternative a distinct description so the human can select it. Specify enough scope for approval, including affected files or components, changes to behavior, and any needed workspace setup.
+Order findings by recurrence risk, impact, and expected benefit. Number them consecutively as `1`, `2`, `3`, and so on. Use those plain numbers in headings, tables, and follow-ups, and keep them stable through revision, approval, simulation, and reporting. Give each recommendation and alternative a distinct description so the human can select it. Specify enough scope for approval, including affected files or components, changes to behavior, and any needed workspace setup. Exclude commits, pushes and production changes from proposal approval.
 
 ## Proposal format
 
@@ -47,7 +47,7 @@ Order findings by recurrence risk, impact, and expected benefit. Number them con
 - **Recommended solution** — The remedy in plain language. Explain any material change to a prior proposal or why the finding should be deferred.
 - **Alternative** — A viable alternative and its trade-offs, when applicable.
 - **Technical implementation** — Affected components, behavior, and scope.
-- **Persistence** — How the remedy remains effective across sessions, if applicable.
+- **Persistence** — Explain why the remedy will keep working in future sessions, if applicable.
 - **Verification** — The behavior and checks that would demonstrate effectiveness.
 - **Effort and risks** — Cost, side effects, and maintenance.
 
