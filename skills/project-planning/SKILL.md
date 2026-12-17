@@ -13,7 +13,9 @@ Use the idea and context the user already supplied in the conversation. If there
 
 Use the user's language and level of detail throughout. Respect requests for brevity, short sentences, plain text or no tables. Lead with the practical question and your recommendation when there is a choice. Explain technical trade-offs through what changes for the user.
 
-Rule out options that violate known constraints. For meaningful options, use a native interactive question tool when available and suited to the user's preferences. Prefer keyboard-selectable options, single-select for mutually exclusive choices and room for a custom answer. Otherwise offer numbered choices in text. Use free text for open-ended questions.
+Before offering options in any phase, rule out any that fall short of the user's stated outcome or constraints. Keep hard requirements in force even under less favorable conditions. For a deadline, check exactly what must happen by then. An acknowledgement, progress update or timeout notice cannot substitute for a required result. If no outcome fits or a new request contradicts the evidence, show the conflict and ask how to resolve it.
+
+For meaningful options, use a native interactive question tool when available and suited to the user's preferences. Prefer keyboard-selectable options, single-select for mutually exclusive choices and room for a custom answer. Otherwise offer numbered choices in text. Use free text for open-ended questions.
 
 An interactive answer can arrive in the current turn. When a phase below calls for a later reply, put the request in your final response and wait for a new user message.
 
@@ -49,7 +51,7 @@ Resolve prerequisites first. For example, establish whether a stale copy is usab
 
 Follow the root `GLOSSARY-MAP.md` to the relevant glossary if present. Ask if the context is ambiguous. Otherwise use root `GLOSSARY.md`. Compare terms with current usage and code. Raise contradictions and disambiguate synonyms.
 
-Apply project evidence, prior answers and hard limits to concrete edge cases, including timeouts. If only one outcome fits, proceed with it and record a check without offering a choice. For example, if `04` and `4` identify different records, each lookup must return its own record. If a timeout outcome is still open, ask what should happen within the limit. If no outcome fits or a new request contradicts the evidence, show the conflict and ask how to resolve it. Check cases where several rules apply at once. If their outcomes conflict and precedence is unclear, ask the user which rule takes priority.
+Apply project evidence, prior answers and hard limits to concrete edge cases, including timeouts. If only one outcome fits, proceed with it and record a check without offering a choice. For example, if `04` and `4` identify different records, each lookup must return its own record. If a timeout outcome is still open, ask what should happen within the limit. Check cases where several rules apply at once. If their outcomes conflict and precedence is unclear, ask the user which rule takes priority.
 
 Update only the glossary as terms are agreed, creating it on the first resolved term. Keep glossary entries to agreed terms, short definitions, relationships and confusing synonyms. Exclude application behavior, rules, edge cases and implementation details. Carry behavior, rules and exceptions into the phase 5 spec and significant design choices with their rationale into phase 7. Defer all architecture decision records (ADRs) until then.
 
