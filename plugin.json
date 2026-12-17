@@ -5,8 +5,8 @@
   "author": {
     "name": "jantrw"
   },
-  "description": "Plan projects and turn retrospective findings into verified improvements.",
+  "description": "Plan projects, review coding sessions and verify fixes you approve.",
   "repository": "https://github.com/jantrw/skills",
   "license": "MIT",
-  "keywords": ["project-planning", "retrospectives"]
+  "keywords": ["project-planning", "agent-maxxing"]
 }

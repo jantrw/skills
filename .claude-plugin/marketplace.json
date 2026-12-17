@@ -8,7 +8,7 @@
     {
       "name": "ai-toolkit",
       "displayName": "AI Toolkit",
-      "description": "Project planning and retrospective follow-up",
+      "description": "Plan projects, review coding sessions and verify fixes you approve.",
       "source": "./",
       "version": "0.6.1"
     }

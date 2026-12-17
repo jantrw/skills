@@ -2,8 +2,8 @@
 
 AI Toolkit bundles two skills for coding agents.
 
-- [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. All nine phases work offline after installation.
-- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve. Invoke it once to review the current session.
+- [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks.
+- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
@@ -23,13 +23,11 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 ## Install skills
 
-Choose one installation method per harness to avoid duplicate skills.
+Choose one installation method per agent to avoid duplicate skills.
 
 ### Install as a plugin
 
 The plugin includes both skills. Plugins update automatically when marketplace auto-updates are enabled.
-
-If you installed `jantrw-skills`, uninstall it, refresh the `jantrw` marketplace and install `ai-toolkit@jantrw`.
 
 <details>
 <summary><strong>Codex</strong></summary>
@@ -43,8 +41,6 @@ codex plugin add ai-toolkit@jantrw
 
 <details>
 <summary><strong>Claude Code</strong></summary>
-
-Claude Code also installs the development dependencies listed in the repository lockfile.
 
 ```sh
 claude plugin marketplace add jantrw/skills
@@ -65,7 +61,7 @@ copilot plugin install ai-toolkit@jantrw
 
 ### Install with npx
 
-Requires Node.js 22.20 or later.
+Requires Node.js 22.20 or later and Git.
 
 <details>
 <summary><strong>Install all skills globally</strong></summary>
