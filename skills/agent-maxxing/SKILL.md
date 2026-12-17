@@ -26,14 +26,14 @@ After settling the proposals, ask:
 > Which accepted improvements should be simulated before final implementation?
 >
 > A) Simulate all accepted improvements individually.
-> B) Simulate selected improvements. Tell me which ones.
+> B) Simulate some accepted improvements and implement the rest directly. Which ones should I simulate?
 > C) Skip simulation and implement the accepted improvements directly.
 >
 > You can answer in your own words.
 
 **End the turn and wait for an explicit answer to this question.** Proposal approval grants no simulation permission. Accept the user's choice in plain language or by letter. Resolve partial selections using proposal numbers, descriptions, or clear references such as “simulate only the first two accepted proposals.” Follow an explicit correction such as “B, but skip simulation” as a decision to skip. Ask for clarification and wait if the choice is missing, the selection is unclear, or conflicting instructions leave the intent unresolved.
 
-For accepted improvements selected for simulation, read [simulation](references/simulation.md) and follow its outcome and retry rules. Proceed directly to implementation for accepted improvements outside the simulation selection or when the user explicitly skips simulation.
+For accepted improvements selected for simulation, read [simulation](references/simulation.md) and follow its outcome and retry rules. Within the user’s explicit limits, proceed directly to implementation for accepted improvements outside the simulation selection or when the user explicitly skips simulation.
 
 ## 4. Implement, verify, and close
 

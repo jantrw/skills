@@ -28,7 +28,7 @@ For each proposed check, trace a failure it should catch. Would the procedure co
 
 ## Score and report
 
-For each distinct finding, cite a file section or task ID, explain the impact and recommend a specific correction. Apply the first matching severity and deduct once in the primary category.
+For each distinct finding, cite a file section or task ID, explain the impact and recommend a specific correction. Apply the first matching severity and deduct once in the primary category. Reference the same finding in every other affected category, even at full marks.
 
 - **Blocker (−5)** — no task covers an approved requirement (Coverage), the plan contradicts one (Consistency), or implementation cannot proceed safely or lacks essential evidence. A mention in the design, an ADR or a checklist of criterion IDs alone does not count as a task. A shared task counts if it explicitly covers the outcome.
 - **Major (−2)** — a task covers the outcome but lacks a concrete way to verify it, including when its only check can silently miss the required failure (Testability), or another gap needs correction before handoff.

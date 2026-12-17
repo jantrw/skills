@@ -37,13 +37,15 @@ Order findings by recurrence risk, impact, and expected benefit. Number them con
 
 ## Verification cases
 
-For each persistent proposal, specify observable outcomes for three cases. Revise or defer the remedy if it cannot meet them.
+For each persistent proposal, specify observable outcomes covering all three expectations. Revise or defer the remedy if it cannot meet them.
 
 - The original failure and how the remedy prevents or detects it.
 - A different case with the same cause that the remedy must also cover. Prefer an independent recorded example in scope.
 - A similar case where legitimate behavior must continue.
 
-Choose a case that would expose a plausible wrong fix even if it passed the original example. Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that all three expectations were met and no regressions were found.
+For each behavior, identify plausible incorrect implementations that could pass the proposed checks. Choose the smallest set of cases that distinguishes them from the required behavior while covering all three expectations. Prefer adapting existing cases to adding new ones.
+
+Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that every case met its expected outcome and no regressions were found.
 
 ## Proposal format
 

@@ -80,7 +80,7 @@ Follow the [task guidance](references/planning.md). Save one integrated versione
 
 Run both checks in the [plan review rubric](references/plan-review.md). Resolve findings and recheck before handoff.
 
-Open the closing reply with the verdict, the approval status of the relevant versions and one plain question, even when several phases finish together. Ask for the missing decision or evidence, or for approval of the named plan version or changes. Record explicit approval only when given. Stop before implementation.
+Open the closing reply with the verdict and the approval status of the relevant versions, even when several phases finish together. Reuse verified approvals of unchanged versions unless a change to a dependency or decision invalidates them. Ask one plain question only if evidence, a decision or approval is still needed. For plan approval, name the version and invite corrections. Record explicit approval only when given. Stop before implementation.
 
 Explain what the plan covers, where to start once authorized and how a specific check would catch the main risk. Say who reviewed what, what changed, which findings remain and which tests still need to run. Link to the supporting files or sections.
 
