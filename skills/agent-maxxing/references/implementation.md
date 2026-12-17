@@ -4,7 +4,7 @@ Before writing, confirm the accepted proposal and its target. In Git, verify the
 
 Make the smallest change that addresses the accepted cause. Prefer existing components and follow project conventions. Add only guards, tests, or documentation needed to deliver the approved remedy. Keep unrelated fixes out. Commits, pushes, and production changes are outside this workflow unless separately and explicitly requested. Check the proposed change against the approved scope before and after writing.
 
-Check the actual diff and run the agreed [verification cases](analysis.md#verification-cases) in the project whether simulation passed or was skipped. If a check fails or cannot run, record the result and its impact. Request a new approval before making any necessary change outside the accepted solution or scope.
+Whether simulation passed or was skipped, review the actual diff, run the agreed [verification cases](analysis.md#verification-cases) and check for relevant regressions in the project. If a check fails or cannot run, record the result and its impact. Request a new approval before making any necessary change outside the accepted solution or scope.
 
 ## Final report
 
