@@ -43,7 +43,7 @@ Ask about one decision at a time, prerequisites first. For example, establish wh
 
 ### 4. Model the domain
 
-Follow the root `GLOSSARY-MAP.md` to the relevant glossary if present. Ask if the context is ambiguous. Otherwise use root `GLOSSARY.md`. Compare terms with current usage and code. Raise contradictions, disambiguate synonyms and probe rules with concrete edge cases such as two bins sharing a label.
+Follow the root `GLOSSARY-MAP.md` to the relevant glossary if present. Ask if the context is ambiguous. Otherwise use root `GLOSSARY.md`. Compare terms with current usage and code. Raise contradictions, disambiguate synonyms and probe rules with concrete edge cases such as two bins sharing a label. Check cases where several rules apply at once. If their outcomes conflict and precedence is unclear, ask the user which rule takes priority.
 
 Update only the glossary as terms are agreed, creating it on the first resolved term. Keep glossary entries to agreed terms, short definitions, relationships and confusing synonyms. Exclude application behavior, rules, edge cases and implementation details. Carry behavior, rules and exceptions into the phase 5 spec and significant design choices with their rationale into phase 7. Defer all architecture decision records (ADRs) until then.
 
