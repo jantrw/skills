@@ -1,6 +1,6 @@
 # Working on this skill collection
 
-This repository contains reusable Agent Skills for AI agents, along with a cross-platform installer and checks for the skill packages.
+This repository contains reusable Agent Skills for AI agents, along with checks for the skill packages.
 
 - Keep reusable agent instructions in `skills/<name>/SKILL.md` and user-facing examples in the skill's README. When changing a workflow, update the examples it affects.
 - Keep shared instructions and examples harness-neutral. When naming harnesses or agents, use examples from several supported integrations. Label harness-specific requirements and installation targets. Check the [root README](README.md) when changing installation or compatibility.

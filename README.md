@@ -2,7 +2,7 @@
 
 AI Toolkit bundles two skills for coding agents.
 
-- [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. It asks before installing missing planning skills.
+- [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks. All nine phases work offline after installation.
 - [Retro Loop](skills/retro-loop/README.md) checks retrospective findings against session evidence and lets you simulate approved fixes before applying them. Install Matt Pocock's `retro` and `writing-for-agents` separately.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
@@ -27,7 +27,7 @@ Choose one installation method per harness to avoid duplicate skills.
 
 ### Install as a plugin
 
-The plugin includes both skills. Their external prerequisites install separately. Plugins update automatically when marketplace auto-updates are enabled.
+The plugin includes both skills. Install the [Retro Loop prerequisites](skills/retro-loop/README.md#quick-start) separately. Plugins update automatically when marketplace auto-updates are enabled.
 
 If you installed `jantrw-skills`, uninstall it, refresh the `jantrw` marketplace and install `ai-toolkit@jantrw`.
 
@@ -63,26 +63,9 @@ copilot plugin install ai-toolkit@jantrw
 
 </details>
 
-### Install with npm or npx
+### Install with npx
 
 Requires Node.js 22.20 or later.
-
-<a name="install-missing-skills-for-your-harness"></a>
-
-<details>
-<summary><strong>Install missing skills for your harness</strong></summary>
-
-From a checkout on Linux, Windows 11, or macOS with Git installed, choose your harness.
-
-The repository installer adds missing skills globally, including both bundled skills and the core and optional planning skills. Install the [Retro Loop prerequisites](skills/retro-loop/README.md#quick-start) separately. This example uses Claude Code.
-
-```sh
-npm run install:skills -- --agent claude-code
-```
-
-The bundled installer supports Claude Code (`claude-code`), Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), GitHub Copilot (`github-copilot`), and OpenCode (`opencode`). The default `universal` target writes to `~/.agents/skills` for harnesses that read that shared directory. For other harnesses, use the `skills` CLI commands below.
-
-</details>
 
 <details>
 <summary><strong>Install all skills globally</strong></summary>
