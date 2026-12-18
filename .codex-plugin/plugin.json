@@ -1,6 +1,6 @@
 {
   "name": "ai-toolkit",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Plan projects, review coding sessions and verify fixes you approve.",
   "interface": {
     "displayName": "AI Toolkit",

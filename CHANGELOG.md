@@ -1,5 +1,12 @@
 # ai-toolkit
 
+## 0.7.2
+
+### Patch Changes
+
+- d712d60: Check project-planning documents for gaps and repetition, clarify which rules apply, and catch tests that mask failures.
+- 73fef82: Use interactive choices by default in project-planning interviews.
+
 ## 0.7.1
 
 ### Patch Changes
