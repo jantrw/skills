@@ -25,15 +25,17 @@ Expect questions about real searches. You can answer in your own words, ask for 
 
 ## Workflow
 
-The agent can complete all nine phases using the bundled guides and your local project files.
+The agent can complete all nine phases using the bundled guides and your local project files. It names each phase as it starts and moves on automatically when it finishes.
+
+You can revisit earlier answers at any time. During phase 6 (Design the architecture), you might say “I forgot to mention that staff also search by part number.” The agent returns to phase 2 (Shape the idea) and asks whether the first version should support both searches. It checks what changes and asks you to approve any revised specifications before resuming the design.
 
 ![Nine planning phases from clarifying intent to reviewing the implementation plan](workflow.drawio.png)
 
 ### From idea to brief
 
-If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. Send a new message to continue. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
-A complete brief goes straight to challenging assumptions. The agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “Walk me through the last time you looked for a bin.” A recent move could lead to this choice.
+With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “In phase 3, we'll challenge the idea using a real example. What happened the last time you looked for a bin?” A recent move could lead to this choice.
 
 > An old location can send staff to the wrong aisle. Hiding it can leave them without directions. Since you said a wasted trip is worse, I recommend hiding outdated locations. Should staff ever see an old location?
 
@@ -56,7 +58,7 @@ One reviewer tries to work from saved materials alone. Another checks the plan a
 
 > Ready for your review. You approved search v2. Do you approve plan v1 or want changes?
 >
-> One reviewer worked out how to start from the files alone. Another checked the tasks against your answers. Work starts with reading saved inventory. A search might still depend on the network. Task 3 would catch that by looking for a known bin with the network off.
+> In phase 9 (Evaluate the plan), one reviewer worked out how to start from the files alone. Another checked the tasks against your answers. Work starts with reading saved inventory. A search might still depend on the network. Task 3 would catch that by looking for a known bin with the network off.
 >
 > Whoever builds the app needs to run that test later. You have no tests to run. I can show you the scores on request.
 
