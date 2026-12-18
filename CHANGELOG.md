@@ -1,5 +1,12 @@
 # ai-toolkit
 
+## 0.7.1
+
+### Patch Changes
+
+- 9f0370d: Keep the project-planning spec draft and glossary current throughout the interview. Document complex designs and index planning documents in the project README.
+- 36916b5: `project-planning` names each phase and moves on automatically when it finishes. You can revise earlier answers at any time without repeated reminders.
+
 ## 0.7.0
 
 ### Minor Changes
