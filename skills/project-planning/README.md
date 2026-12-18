@@ -96,6 +96,6 @@ By handoff the agent creates or extends your project's `README.md` in your langu
 
 The agent separately offers guidance for future assistants. You can preview it in chat. Editing `AGENTS.md` requires your explicit permission and preserves existing rules. For example, if the project documents a special offline check and the agent verifies the command, it might add this rule.
 
-> When changing label matching, run `npm run test:offline` with the network disabled as described in `[Offline checks](SPEC.md#offline-checks)`.
+> Before launch, update the offline checks in `SPEC.md` for approved changes to label matching. Preserve earlier versions. Run `npm run test:offline` with the network disabled as described in `[Offline checks](SPEC.md#offline-checks)`.
 
 See the [sources and MIT license](NOTICE.md) for the adapted guidance.

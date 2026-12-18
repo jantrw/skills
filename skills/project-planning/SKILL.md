@@ -104,4 +104,4 @@ Keep the review and progress in chat. By default, show the plan score alongside 
 
 When ready for review, offer in one sentence to preview or update guidance for future assistants on keeping project documents current. Skip if declined. Leave advice in chat without asking a storage question. Name `AGENTS.md` or its equivalent only for a requested preview or edit. Read existing rules first. Edit only with separate explicit permission. Preserve rules, avoid duplicates and flag conflicts.
 
-Keep guidance brief and specific to the project. Include only non-obvious rules supported by project evidence and verified commands where useful. Say when they apply. Link to authoritative guidance without repeating the README index.
+Keep guidance brief and specific to the project. Include only non-obvious rules supported by project evidence and verified commands where useful. Say when to run them. Link to authoritative documents and say which approved changes require updating them. Preserve decision history and repair README links when documents move or retire. Avoid repeating the README index.
