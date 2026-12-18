@@ -35,6 +35,8 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
+From the first agreement, the agent updates a draft specification before asking the next question. For example, it records “under ten seconds” and leaves the starting point open. If you clarify that timing starts when staff submit a label, it updates the draft. Shared terms like “bin” go in the project glossary as you agree on their meaning. If you restart, the agent checks the saved documents and picks up at the next open question.
+
 With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “In phase 3, we'll challenge the idea using a real example. What happened the last time you looked for a bin?” A recent move could lead to this choice.
 
 > An old location can send staff to the wrong aisle. Hiding it can leave them without directions. Since you said a wasted trip is worse, I recommend hiding outdated locations. Should staff ever see an old location?
@@ -43,7 +45,7 @@ Only if you allow older locations does it make sense to ask how old they can be.
 
 ### From requirements to tasks
 
-The agent checks each saved specification against your answers and corrections. It looks for missing promises, unsupported rules and cases that could fool the tests. For example, “Unavailable” could appear while yesterday’s bin remains visible. If the outcome matters and is unclear, the agent asks before requesting approval.
+In phase 5, the agent completes and checks each specification against your answers and corrections. It looks for missing promises, unsupported rules and cases that could fool the tests. For example, “Unavailable” could appear while yesterday’s bin remains visible. If the outcome matters and is unclear, the agent asks before requesting approval.
 
 Review the linked version. Ask for changes or approve that version explicitly in a new message. Every revision gets the same pause. Approved versions stay identifiable across sessions without copying your chat. A later change to what users experience comes back to you for a decision and renewed approval.
 

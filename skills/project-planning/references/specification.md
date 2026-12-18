@@ -8,11 +8,11 @@ For shipped behavior, preserve the original spec. Save a separate `SPEC-<change>
 
 Start with one `SPEC.md`. A screen and its storage can deliver one outcome together. Split for independently verifiable outcomes, such as finding bins and receiving low-stock alerts.
 
-For multiple capabilities, propose `spec/capability-map.md`. Give each module a stable kebab-case ID, responsibilities and direct dependencies. Derive build order from these dependencies. Resolve cycles by revisiting ownership before asking for approval.
+For multiple capabilities, keep decisions together in the working draft until map approval. In phase 5, propose `spec/capability-map.md`. Give each module a stable kebab-case ID, responsibilities and direct dependencies. Derive build order from these dependencies. Resolve cycles by revisiting ownership before asking for approval.
 
 Sharing an inventory feed alone need not make alerts depend on search. If both rely on a separately specified provider, specify that provider first. Define the shared contract there, including failure behavior. Consumers reference the contract and specify how they respond.
 
-After map approval, save the map and use `spec/SPEC-<id>.md` for each module. Link each spec back to the map and its dependencies. Check affected consumers when a provider changes. Repeat phase 5 approval for each revision.
+After map approval, save the map. As each module comes up in build order, move its decisions into `spec/SPEC-<id>.md` and replace them in the draft with a link. Link each spec back to the map and its dependencies. Check affected consumers when a provider changes. Repeat phase 5 approval for each revision.
 
 ## Describe each spec
 
