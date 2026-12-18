@@ -10,7 +10,7 @@ Distinguish current behavior, approved targets and drafts. Cite evidence for wha
 
 Start with one `SPEC.md`. Keep variants of one outcome together even when separately testable. Split independent capabilities such as search and alerts when delivery, maintenance, ownership or dependencies warrant separate specs.
 
-For multiple capabilities, keep decisions together in the working draft until map approval. In phase 5, propose `spec/capability-map.md`. Give each module a stable kebab-case ID, responsibilities and direct dependencies. Derive build order from these dependencies. Resolve cycles by revisiting ownership before asking for approval.
+Only for a split, propose `spec/capability-map.md` in phase 5. Keep decisions together in the working draft until map approval. Give each module a stable kebab-case ID, responsibilities and direct dependencies. Derive build order from these dependencies. Resolve cycles by revisiting ownership before asking for approval.
 
 Sharing an inventory feed alone need not make alerts depend on search. If both rely on a separately specified provider, specify that provider first. Define the shared contract there, including failure behavior. Consumers reference the contract and specify how they respond.
 
@@ -37,6 +37,8 @@ Compare the approved specs and any map together against the user's answers and c
 
 ## Keep approvals discoverable
 
-Use existing revision records where available. Otherwise identify each draft by version and record explicit approval with its exact scope, version and date in the same artifact, outside the approved text. Apply this to maps, specs and plans separately. Never infer approval or include private exchanges or secrets. Preserve the approved version when revising. Distinguish the new draft from the earlier approval and flag affected dependencies for renewed approval.
+Use existing revision records where available. Otherwise identify each draft by version and record explicit approval with its exact scope, version and date in the same artifact, outside the approved text. Apply this to maps, specs and plans separately. Never infer approval or include private exchanges or secrets.
+
+Preserve the approved version. Link the new draft to the approved target it would replace, even if unshipped. Flag affected dependencies for renewed approval. Once the replacement takes effect, mark the affected scope as superseded and link to its successor in the earlier version's revision record, outside the approved text.
 
 If the approval or scope cannot be verified, ask.

@@ -70,7 +70,7 @@ Test meanings against examples. If `04` and `4` identify different records, each
 Complete each spec from the working draft. Invite missing requirements where gaps remain. Resolve choices affecting user experience before writing them as requirements. Leave design and tasks for later.
 
 - Keep variants and technical layers serving one outcome in one spec.
-- For independent capabilities, propose a map with stable module IDs, responsibilities, dependencies and build order. Get explicit approval of the map version and save it before writing any module spec. Write one at a time in dependency order. Link shared contracts.
+- If independent capabilities warrant separate specs, propose a map with stable module IDs, responsibilities, dependencies and build order. Get explicit approval of the map version and save it before writing any module spec. Write one at a time in dependency order. Link shared contracts.
 
 Before requesting approval, check **each saved version** against actual answers and corrections in both directions. If a consequential decision or necessary evidence is missing, mark the draft blocked and ask for what is missing instead of requesting approval.
 
@@ -90,13 +90,13 @@ By default create `docs/adr/` only for the first qualifying record. Use the high
 
 ### 8. Plan implementation
 
-Follow the [task guidance](references/planning.md). Save one integrated versioned plan with risks, links to approved specs and relevant ADRs, and an ordered checklist. For multiple capabilities, link the map, identify tasks by module ID and spec, and include integration checks.
+Follow the [task guidance](references/planning.md). Save one integrated versioned plan with risks, links to approved specs and relevant ADRs, and an ordered checklist. If capabilities have separate specs, link the map, identify tasks by module ID and spec, and include integration checks.
 
 ### 9. Evaluate the plan
 
 Before handoff, create or update the project's `README.md`, even for small projects. In the user's language, give a short index of the documents produced, with working relative links and a brief purpose for each. Preserve existing content and links, reuse entries and omit placeholders.
 
-Run both checks in the [plan review rubric](references/plan-review.md), including the final review of all documents created or updated. Resolve findings and recheck before handoff.
+Run both checks in the [plan review rubric](references/plan-review.md) on all documents created or updated. Resolve findings and recheck before handoff. Repeat applicable checks for any document added or changed after review, including optional project instructions.
 
 Open the closing reply with the verdict and the approval status of the relevant versions, even when several phases finish together. Reuse verified approvals of unchanged versions unless a change to a dependency or decision invalidates them. Ask one plain question only if evidence, a decision or approval is still needed. For plan approval, name the version and invite corrections. Record explicit approval only when given. Stop before implementation.
 
