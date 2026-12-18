@@ -25,13 +25,15 @@ Expect questions about real searches. You can answer in your own words, ask for 
 
 ## Workflow
 
-The agent can complete all nine phases using the bundled guides and your local project files.
+The agent can complete all nine phases using the bundled guides and your local project files. It moves on automatically as each phase finishes.
+
+You can revisit earlier answers at any time. During architecture design, you might say “I forgot to mention that staff also search by part number.” The agent checks what changes and asks you to approve any revised specifications before resuming the design.
 
 ![Nine planning phases from clarifying intent to reviewing the implementation plan](workflow.drawio.png)
 
 ### From idea to brief
 
-If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. Send a new message to continue. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
 A complete brief goes straight to challenging assumptions. The agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “Walk me through the last time you looked for a bin.” A recent move could lead to this choice.
 
