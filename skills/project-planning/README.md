@@ -51,8 +51,8 @@ In phase 5, the agent completes and checks each specification against your answe
 
 Review the linked version. Ask for changes or approve that version explicitly in a new message. Every revision gets the same pause. The agent records which version you approved without copying your chat. A later change to what users experience comes back to you for a decision and renewed approval.
 
-- A small search feature can use one `SPEC.md` including any necessary definitions. The agent adds the plan and tasks later in separate sections with their own approval.
-- For independent capabilities like search and stock alerts, first approve a map of responsibilities, dependencies and build order. Review one spec at a time. Shared contracts have one home. Larger projects normally use `tasks/plan.md` and `tasks/todo.md`.
+- Searches by label and part number share one `SPEC.md` even with separate tests. For a small feature, the agent adds the plan and tasks in separate sections with their own approval.
+- If search and stock alerts ship independently, first approve a map of responsibilities, dependencies and build order. Review one spec at a time. Shared contracts have one home. Larger projects normally use `tasks/plan.md` and `tasks/todo.md`.
 
 After all specs are approved, the agent designs the whole solution. A simple offline lookup can keep its design in the plan. For a complex app, or whenever you ask or the agent finds it useful, the plan links to `ARCHITECTURE.md` or your existing design document. It might show how a planned search service reads the current inventory and how to verify that boundary.
 
@@ -82,7 +82,7 @@ Suppose the approved spec requires the correct bin in under ten seconds from sub
 > - Whoever implements search should test it with A9 saved in bin B4. Disconnect the network and submit A9 through the app. Check that B4 appears in under ten seconds from submission. Fail the check for a wrong bin, a network dependency or a result at exactly ten seconds.
 > - No tests are needed from you.
 
-The reviewer also checks whether the proposed tests would catch failures. For example, if the only syntax check passes several files to a tool that checks just the first, the plan needs revision (Testability −2). The review explains how critical checks would catch failures and identifies tests still to run after implementation.
+For alerts that must survive a restart without duplicates, check that exactly one alert remains after restart and again after resending the same event. Checking only at the end could miss lost history because resending could recreate the alert (Testability −2). The review identifies tests still to run after implementation.
 
 If the missing offline task also leaves a known risk unaddressed, the reviewer cites the same gap under Risk. Risk keeps 10 points and only Coverage loses 5.
 
@@ -91,6 +91,8 @@ After corrections the agent reviews the updated plan again. You retain the final
 See [SKILL.md](SKILL.md) for phase completion criteria.
 
 ### Keeping project documents current
+
+Before handoff, the agent checks every document it wrote or updated for gaps and repetition. For example, the plan can link to the label rules in the spec while keeping the test that distinguishes `04` from `4`.
 
 By handoff the agent creates or extends your project's `README.md` in your language. Even a small project gets a short index, for example `[Offline search](SPEC.md) — Requirements, plan and checks.` It links only to actual documents, preserves existing text and links and reuses entries on later edits.
 

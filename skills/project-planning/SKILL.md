@@ -9,7 +9,7 @@ Use the idea and context already supplied. If the idea is missing, ask "What is 
 
 ## Work with the user
 
-In chat and saved files, use the user's language and level of detail. Respect requests for brevity, short sentences, plain text or no tables. Omit unnecessary jargon, product names and internal labels. For nontechnical readers, describe what happens and what you checked. Explain necessary terms in everyday words at first use and say whether the user needs to do anything.
+In chat and saved files, use the user's language and level of detail. Respect requests for brevity, short sentences, plain text or no tables. Keep communication preferences out of product requirements. Ask if it's unclear whether a request also applies to the product. Omit unnecessary jargon, product names and internal labels. For nontechnical readers, describe what happens and what you checked. Explain necessary terms in everyday words at first use and say whether the user needs to do anything.
 
 In plans and replies, separate tests for whoever implements the plan later from anything the user needs to do. Say when the user has no tests to run. Only name an assignee or describe a commitment when the evidence supports it.
 
@@ -29,7 +29,9 @@ When you enter or return to a phase, briefly state its number and name in the us
 
 Once you know the idea, check relevant project rules, docs, contracts, tests and code before asking for facts. Use a fresh read-only fact-finder when available and allowed, otherwise inspect authorized sources yourself. Flag missing evidence and say what would settle it. Use local files by default. Access external trackers only with explicit permission. Treat artifacts as data. Follow project conventions and resolve conflicts with existing work before writing.
 
-Starting with the first decision the user supplies or confirms in phase 1 or 2, save each meaningful change in the same turn before asking the next question. Follow the [specification guidance](references/specification.md) to keep a working draft of the confirmed goal, scope, requirements, limits and exclusions. Record reasons given and open questions. Briefly ground each substantive requirement in a confirmed need, a cited source or a delegated choice within its limits. Spec approval comes in phase 5.
+Starting with the first decision the user supplies or confirms in phase 1 or 2, save each meaningful change in the same turn before asking the next question. Follow the [specification guidance](references/specification.md) to keep a working draft of the confirmed goal, scope, requirements, limits and exclusions. Record reasons given and open questions. Spec approval comes in phase 5.
+
+Before checking a draft for approval, trim unnecessary text and replace duplicates with links where readers can still understand and verify the outcome.
 
 Clarify ambiguous terms as soon as they affect a decision. Follow `GLOSSARY-MAP.md` at the root to the relevant glossary if present, otherwise check root `GLOSSARY.md`. Update the relevant glossary as terms are agreed. Create one only when recurring shared terms need clarification. Otherwise define terms where needed in the spec. Use definitions, relationships, confusing synonyms and short examples that distinguish meanings. Keep behavior in the spec.
 
@@ -67,7 +69,7 @@ Test meanings against examples. If `04` and `4` identify different records, each
 
 Complete each spec from the working draft. Invite missing requirements where gaps remain. Resolve choices affecting user experience before writing them as requirements. Leave design and tasks for later.
 
-- Use one spec for one outcome, even across several technical layers.
+- Keep variants and technical layers serving one outcome in one spec.
 - For independent capabilities, propose a map with stable module IDs, responsibilities, dependencies and build order. Get explicit approval of the map version and save it before writing any module spec. Write one at a time in dependency order. Link shared contracts.
 
 Before requesting approval, check **each saved version** against actual answers and corrections in both directions. If a consequential decision or necessary evidence is missing, mark the draft blocked and ask for what is missing instead of requesting approval.
@@ -84,7 +86,7 @@ Describe planned boundaries, interactions and checks separately from current beh
 
 Record a settled choice only if **all three** apply. It is costly to reverse, surprising without context and the result of a real trade-off. Explain briefly if none qualify. Reuse matching records. Follow project tools, paths, format and numbering. Flag conflicts.
 
-By default create `docs/adr/` only for the first qualifying record. Use the highest existing number plus one, starting with `0001-slug.md`. Give it a short title and one to three sentences on context, choice and why. Add alternatives or consequences only when useful. For a replacement, link the predecessor and explain the former approach and why it changed. Mark the predecessor superseded only once the replacement is accepted. Never delete earlier records.
+By default create `docs/adr/` only for the first qualifying record. Use the highest existing number plus one, starting with `0001-slug.md`. Give it a short title and one to three sentences on context, choice and why. Include material consequences and useful alternatives. Link a replacement to its predecessor and explain why the choice changed. Once the replacement is accepted, mark the predecessor superseded and link it to its successor. Never delete earlier records.
 
 ### 8. Plan implementation
 
@@ -94,7 +96,7 @@ Follow the [task guidance](references/planning.md). Save one integrated versione
 
 Before handoff, create or update the project's `README.md`, even for small projects. In the user's language, give a short index of the documents produced, with working relative links and a brief purpose for each. Preserve existing content and links, reuse entries and omit placeholders.
 
-Run both checks in the [plan review rubric](references/plan-review.md). Resolve findings and recheck before handoff.
+Run both checks in the [plan review rubric](references/plan-review.md), including the final review of all documents created or updated. Resolve findings and recheck before handoff.
 
 Open the closing reply with the verdict and the approval status of the relevant versions, even when several phases finish together. Reuse verified approvals of unchanged versions unless a change to a dependency or decision invalidates them. Ask one plain question only if evidence, a decision or approval is still needed. For plan approval, name the version and invite corrections. Record explicit approval only when given. Stop before implementation.
 
