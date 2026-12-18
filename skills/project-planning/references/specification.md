@@ -37,4 +37,4 @@ Compare the approved specs and any map together against the user's answers and c
 
 Use existing revision records where available. Otherwise identify each draft by version and record explicit approval with its exact scope, version and date in the same artifact, outside the approved text. Apply this to maps, specs and plans separately. Never infer approval or include private exchanges or secrets. Preserve the approved version when revising. Distinguish the new draft from the earlier approval and flag affected dependencies for renewed approval.
 
-If the approval or scope cannot be verified on resumption, ask.
+If the approval or scope cannot be verified, ask.

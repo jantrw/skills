@@ -35,24 +35,28 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
-From the first agreement, the agent updates a draft specification before asking the next question. For example, it records “under ten seconds” and leaves the starting point open. If you clarify that timing starts when staff submit a label, it updates the draft. Shared terms like “bin” go in the project glossary as you agree on their meaning. If you restart, the agent checks the saved documents and picks up at the next open question.
+From the first decision in phase 1 or 2, the agent updates a draft specification before asking the next question. It notes why each requirement applies. For example, staff need a result in under ten seconds, but when does timing start? If you say “when staff submit a label,” the agent updates the draft that turn.
+
+The agent clarifies terms when they affect a choice. A glossary example might distinguish a bin (B4) from a label (A9). The spec says what searching for A9 should return. If you propose changing “bin” to mean an entire shelf in v2, v1 keeps its meaning. If you reject the change, the agent checks that no v2 rules or examples rely on it.
 
 With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “In phase 3, we'll challenge the idea using a real example. What happened the last time you looked for a bin?” A recent move could lead to this choice.
 
 > An old location can send staff to the wrong aisle. Hiding it can leave them without directions. Since you said a wasted trip is worse, I recommend hiding outdated locations. Should staff ever see an old location?
 
-Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
+Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 
 ### From requirements to tasks
 
 In phase 5, the agent completes and checks each specification against your answers and corrections. It looks for missing promises, unsupported rules and cases that could fool the tests. For example, “Unavailable” could appear while yesterday’s bin remains visible. If the outcome matters and is unclear, the agent asks before requesting approval.
 
-Review the linked version. Ask for changes or approve that version explicitly in a new message. Every revision gets the same pause. Approved versions stay identifiable across sessions without copying your chat. A later change to what users experience comes back to you for a decision and renewed approval.
+Review the linked version. Ask for changes or approve that version explicitly in a new message. Every revision gets the same pause. The agent records which version you approved without copying your chat. A later change to what users experience comes back to you for a decision and renewed approval.
 
 - A small search feature can use one `SPEC.md` including any necessary definitions. The agent adds the plan and tasks later in separate sections with their own approval.
 - For independent capabilities like search and stock alerts, first approve a map of responsibilities, dependencies and build order. Review one spec at a time. Shared contracts have one home. Larger projects normally use `tasks/plan.md` and `tasks/todo.md`.
 
-After all specs are approved, the agent designs the whole solution. In phase 7, a short architecture decision record (ADR) explains a hard-to-reverse choice that would surprise future readers and involved a real trade-off. Earlier decisions are preserved.
+After all specs are approved, the agent designs the whole solution. A simple offline lookup can keep its design in the plan. For a complex app, or whenever you ask or the agent finds it useful, the plan links to `ARCHITECTURE.md` or your existing design document. It might show how a planned search service reads the current inventory and how to verify that boundary.
+
+In phase 7, a short architecture decision record (ADR) explains a hard-to-reverse choice that would surprise future readers and involved a real trade-off. Earlier decisions are preserved.
 
 ### What the evaluation means
 
@@ -82,14 +86,16 @@ The reviewer also checks whether the proposed tests would catch failures. For ex
 
 If the missing offline task also leaves a known risk unaddressed, the reviewer cites the same gap under Risk. Risk keeps 10 points and only Coverage loses 5.
 
-After corrections the agent reviews the updated plan again. You retain the final approval decision. If you return after approving plan v1 and its approval still holds, the agent reports that status without asking again.
+After corrections the agent reviews the updated plan again. You retain the final approval decision. If your approval of plan v1 still holds, the agent reports that status without asking again.
 
 See [SKILL.md](SKILL.md) for phase completion criteria.
 
 ### Keeping project documents current
 
-When the plan is ready, the agent offers help keeping documents current. Plan approval leaves that advice in chat. You can request a preview or separately authorize an update to instructions for future assistants. For example, a project using `npm test` might use these rules.
+By handoff the agent creates or extends your project's `README.md` in your language. Even a small project gets a short index, for example `[Offline search](SPEC.md) — Requirements, plan and checks.` It links only to actual documents, preserves existing text and links and reuses entries on later edits.
 
-> When search behavior changes, check the approved version in `SPEC.md` and update it only with approval. Preserve earlier decisions in `docs/adr/`. Follow `tasks/plan.md`. Run `npm test` and the offline checks in `tasks/todo.md` before marking search complete. After acceptance, archive the temporary plan and checklist and repair links.
+The agent separately offers guidance for future assistants. You can preview it in chat. Editing `AGENTS.md` requires your explicit permission and preserves existing rules. For example, if the project documents a special offline check and the agent verifies the command, it might add this rule.
+
+> When changing label matching, run `npm run test:offline` with the network disabled as described in `[Offline checks](SPEC.md#offline-checks)`.
 
 See the [sources and MIT license](NOTICE.md) for the adapted guidance.
