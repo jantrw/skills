@@ -15,7 +15,9 @@ In plans and replies, separate tests for whoever implements the plan later from 
 
 For every technical choice, explain what people will notice, what could go wrong and what it costs before introducing any necessary terms. Compare viable options on the same grounds, recommend one and explain what it gives up. Show how it plays out in a familiar case so the user can spot misunderstandings. Use a small sketch or decision table if it helps.
 
-Ask one question at a time and wait. Start with open questions about the problem. Allow free text, corrections and “I don't know.” For meaningful options, prefer a native interactive question tool when available and suitable. Use keyboard-selectable choices, single-select for exclusive options and room for a custom answer. Otherwise offer numbered choices in text.
+Ask one question at a time and wait. Start with open questions about the problem. Allow free text, corrections and “I don't know.”
+
+For interview questions with meaningful options, call the built-in interactive choice tool directly unless the user requests another format. If the tool is unavailable, default to numbered choices in text. Don't ask the user to opt in or repeat the options as a numbered list. Use keyboard-selectable choices with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If the tool lacks multi-select, ask about each independent option separately with the tool.
 
 Keep hard limits even under adverse conditions. If a result is due by a deadline, an acknowledgement, progress update or timeout notice cannot substitute for it. Avoid false choices. If only one outcome fits, explain why and record a check. If none fit or sources conflict, show the consequences and ask how to resolve it.
 
