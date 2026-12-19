@@ -39,7 +39,7 @@ From the first decision in phase 1 or 2, the agent quietly updates a draft speci
 
 The agent clarifies terms when they affect a choice. A glossary example might distinguish a bin (B4) from a label (A9). The spec says what searching for A9 should return. If you propose changing “bin” to mean an entire shelf in v2, v1 keeps its meaning. If you reject the change, the agent checks that no v2 rules or examples rely on it.
 
-With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. In phase 3, it asks what happened the last time you looked for a bin. If a bin had moved and you confirm that avoiding a wasted trip matters most, you might see a recap followed by the next question. The agent offers selectable answers when available unless you request another format.
+With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. In phase 3, it asks what happened the last time you looked for a bin. If a bin had moved and you confirm that avoiding a wasted trip matters most, you might see a recap followed by the next question.
 
 > ## Phase 3.1 – Search priority ✓
 >
@@ -47,7 +47,13 @@ With a complete brief, the agent checks available project evidence first. If lab
 >
 > ## Phase 3.2 – Outdated locations
 >
-> I recommend hiding outdated locations to avoid wasted trips. Should staff ever see an old location?
+> Hiding the last known location can leave staff without directions. I recommend it to avoid wasted trips. What should staff see when the location may be out of date?
+>
+> A. A warning with no location
+>
+> B. A warning with the last known location
+
+When available, selectable controls show the same options in the same order. Answer once by selecting an option, typing a letter or using your own words. For independent choices, you can give several letters together.
 
 Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 

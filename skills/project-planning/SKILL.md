@@ -27,7 +27,9 @@ After you know the idea, give each interview question a heading in the user's la
 >
 > What do staff need to see to find the bin?
 
-For interview questions with meaningful options, call the built-in interactive choice tool directly unless the user requests another format. If the tool is unavailable, default to numbered choices in text. Don't ask the user to opt in or repeat the options as a numbered list. Use keyboard-selectable choices with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If the tool lacks multi-select, ask about each independent option separately with the tool.
+For interview questions with meaningful choices, list the options in chat as A, B, C, … and immediately call the built-in interactive choice tool with the same options in the same order, unless the user requests another format. Ask once and accept one reply by selection, letter or free text.
+
+Use keyboard-selectable controls with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If suitable controls are unavailable, use the lettered text alone. Without multi-select, keep independent options together and accept several letters in one reply, such as A and C.
 
 Keep hard limits even under adverse conditions. If a result is due by a deadline, an acknowledgement, progress update or timeout notice cannot substitute for it. Avoid false choices. If only one outcome fits, explain why and record a check. If none fit or sources conflict, show the consequences and ask how to resolve it.
 
