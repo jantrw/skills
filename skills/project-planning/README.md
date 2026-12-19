@@ -33,7 +33,9 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 ### From idea to brief
 
-If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal. In phase 2, you settle any open choices about the approach and what belongs in the first release. Suppose your brief says staff need to find bins and you mention that bins often move. Should staff also be able to report a move? The agent waits for that decision before asking how reporting should work. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal.
+
+In phase 2, you settle the approach and what belongs in the first release. Suppose staff need to find bins and you mention that bins often move. Should staff also be able to report a move? If you're unsure, the agent explores the trade-off with you. Once you settle the scope, the agent starts phase 3. If the walkthrough reveals a new decision about scope, the agent revisits phase 2. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
 From the first decision in phase 1 or 2, the agent quietly updates a draft specification before asking the next question. It notes why each requirement applies. For example, staff need a result in under ten seconds, but when does timing start? If you say “when staff submit a label,” the agent updates the draft that turn.
 
@@ -53,7 +55,7 @@ With a complete brief, the agent checks available project evidence and skips que
 >
 > B. A warning with the last known location
 
-When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. For independent choices, you can give several letters together.
+When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. For independent choices, you can give several letters together. If you're still considering another option, say so and it stays open.
 
 Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 

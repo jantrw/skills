@@ -63,9 +63,11 @@ Otherwise ask about the missing parts. If stuck, ask for a recent example. Resta
 
 ### 2. Shape the idea
 
-Reuse the brief and ask only about gaps. If direction or scope is open, compare feasible options with how the user handles the problem today. For instance, clearer signs help staff who know the aisle. A searchable index may help newcomers but go stale. Ask how staff actually search.
+Reuse the brief and ask only about gaps. If direction or scope is open, compare feasible options with how the user handles the problem today. For instance, clearer signs help staff who know the aisle. A searchable index may help newcomers but go stale.
 
-Before moving on, establish which approach the user wants, what people must be able to do in the first release and what can wait. If staff mention reporting bin moves, settle whether that belongs in the first release before asking how to report one. Carry forward the rationale, smallest useful scope, exclusions and how to disprove risky assumptions.
+Before asking another phase 2 question, identify the open choice about the approach or what belongs in the first release. If staff mention reporting bin moves, settle whether that belongs in the first release before asking how to report one. When the user picks from a list of optional capabilities, take a definite selection as the complete set for that question. If the user leaves an option open, explore the trade-off or ask whether it can wait.
+
+When no such choice remains, start phase 3 in the same reply. Questions about the steps, conditions or exceptions in an agreed workflow belong in the phase 3 walkthrough. If it reveals a new scope decision, return to phase 2. Carry forward the rationale, smallest useful scope, exclusions and how to disprove risky assumptions.
 
 After exploring alternatives, mention in passing that you can save the brief. Continue without waiting. Skip the offer for a complete brief or if the user declined extra files. Save only with explicit permission to `docs/ideas/<idea-name>.md` or the user's preferred path.
 
