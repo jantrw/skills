@@ -53,7 +53,7 @@ With a complete brief, the agent checks available project evidence and skips que
 >
 > B. A warning with the last known location
 
-When available, selectable controls show the same options in the same order. Answer once by selecting an option, typing a letter or using your own words. For independent choices, you can give several letters together.
+When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. For independent choices, you can give several letters together.
 
 Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 

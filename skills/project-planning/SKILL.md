@@ -27,9 +27,11 @@ After you know the idea, give each interview question a heading in the user's la
 >
 > What do staff need to see to find the bin?
 
-For interview questions with meaningful choices, list the options in chat as A, B, C, … and immediately call the built-in interactive choice tool with the same options in the same order, unless the user requests another format. Ask once and accept one reply by selection, letter or free text.
+Across progress messages and the final reply, give each recap, recommendation and reason once. If you need a progress message after an answer, use the recap itself or describe only the work. Keep the customer's decision in the recap alone. If it already states the goal, ask for confirmation directly.
 
-Use keyboard-selectable controls with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If suitable controls are unavailable, use the lettered text alone. Without multi-select, keep independent options together and accept several letters in one reply, such as A and C.
+For meaningful choices, show the topic and lettered options (A, B, C, …) in chat. Immediately ask the question in the built-in interactive choice tool with the same options in the same order. If the tool is waiting for input, end the turn there. Accept one reply by selection, letter or free text. Respect requests for another format.
+
+Use keyboard-selectable controls with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If suitable controls are unavailable, ask the question in chat with the lettered options. Without multi-select, keep independent options together and accept several letters in one reply, such as A and C.
 
 Keep hard limits even under adverse conditions. If a result is due by a deadline, an acknowledgement, progress update or timeout notice cannot substitute for it. Avoid false choices. If only one outcome fits, explain why and record a check. If none fit or sources conflict, show the consequences and ask how to resolve it.
 
