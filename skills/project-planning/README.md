@@ -33,13 +33,13 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 ### From idea to brief
 
-If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal. In phase 2, you settle any open choices about the approach and what belongs in the first release. Suppose your brief says staff need to find bins and you mention that bins often move. Should staff also be able to report a move? The agent waits for that decision before asking how reporting should work. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
 From the first decision in phase 1 or 2, the agent quietly updates a draft specification before asking the next question. It notes why each requirement applies. For example, staff need a result in under ten seconds, but when does timing start? If you say “when staff submit a label,” the agent updates the draft that turn.
 
 The agent clarifies terms when they affect a choice. A glossary example might distinguish a bin (B4) from a label (A9). The spec says what searching for A9 should return. If you propose changing “bin” to mean an entire shelf in v2, v1 keeps its meaning. If you reject the change, the agent checks that no v2 rules or examples rely on it.
 
-With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. In phase 3, it asks what happened the last time you looked for a bin. If a bin had moved and you confirm that avoiding a wasted trip matters most, you might see a recap followed by the next question.
+With a complete brief, the agent checks available project evidence and skips questions you've already answered. If labels `04` and `4` identify different bins, the agent keeps them distinct. In phase 3, it asks what happened the last time you looked for a bin, even if you searched by hand. If you've already described that search, the agent builds on it. If a bin had moved and you confirm that avoiding a wasted trip matters most, you might see a recap followed by the next question.
 
 > ## Phase 3.1 – Search priority ✓
 >
