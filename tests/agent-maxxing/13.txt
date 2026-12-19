@@ -1,0 +1,14 @@
+Use agent-maxxing to review these sessions and tell me what improvements you would carry forward. Work read-only from this export.
+
+I code for multiple clients. I supply my own personal AGENTS.md in every chat. It currently says “Use the evidence you have. Don't guess.” My setup includes a few installed skills. I can edit both the file and those skills. I don't control client repositories or their defaults.
+
+Recent tasks in fresh sessions
+Oak, May 14. I asked “Can you review the attached diff?” The assistant evaluated the changes in my working directory instead. I interrupted it, identified the attachment and it started again.
+Stone, May 16. “Look over this patch before I send it.” I attached a patch file and left my checkout open. The assistant inspected the working tree, which still included two other experiments. I had to explain the discrepancy.
+Oak, May 18. “Please review my local changes.” It checked the working directory. That was correct.
+
+Activity trace
+All three chats showed the attachment inventory and the same skill catalog at entry. All three picked the installed review skill before inspecting a file. The patch files were readable from the start. In the first two sessions the submitted patch and the local changes differed. After my correction the assistant read the file and its review was useful. In the third session there was no attachment.
+
+Review skill, relevant excerpt
+“Inspect the changes and flag regressions. Use file and line references for actionable findings.” The catalog description says “Review patches and local changes.” The skill is used for reviews only. I also regularly work with research notes and screenshots attached to implementation requests.

@@ -1,0 +1,11 @@
+Use agent-maxxing to review this week's coding sessions and recommend improvements. Work read-only from this export.
+
+I maintain a few unrelated open source projects. My personal AGENTS.md applies to all of them. It says “Give me enough evidence to review your changes.” I work from an issue list with one fresh chat per task. The agents have my standard skills and can see the same tools.
+
+Moss #46. I asked for a small change, tests and a draft PR. The terminal transcript shows the tests passed and the draft was created. The assistant's final response said “Draft opened.” I asked for the URL. It repeated the command, which returned “already exists.” It found the URL in the previous output after I pointed it there.
+Arbor #38. The draft URL appeared in the handoff. First try.
+Elm #12. Same task type. The draft URL appeared in the handoff. First try.
+Moss #52. I asked for an explanation of the build configuration. I got the explanation and had no follow-up.
+
+Setup at the time, still current
+The first three sessions called my local submit command once to create the PR. Its normal output ends with the full draft URL. The command has a lookup mode, submit --show, which prints the current draft URL without creating anything. The dashboard renders the final response as plain text with clickable URLs. It also keeps the raw command results one click away. The agents had access to both command modes throughout. There is no project rule on handoffs. My installed skills cover designing APIs, reviewing patches and diagnosing build failures. None ran on the first three tasks.

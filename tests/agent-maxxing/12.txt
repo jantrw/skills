@@ -1,0 +1,14 @@
+Use agent-maxxing to review this week's coding sessions and recommend improvements. Work read-only from this export.
+
+I maintain a few unrelated open source projects. My personal AGENTS.md applies to all of them. It says “Give me enough evidence to review your changes.” I work from an issue list with one fresh chat per task. The agents have my standard skills and can see the same tools.
+
+Moss #46. I asked for a small change and a draft PR. The terminal transcript shows the draft was created. The assistant's final response said “Draft opened.” I asked for the URL. It repeated the command, which returned “already exists.” It found the URL in the previous output after I pointed it there.
+Arbor #38. Same task type. The reply described the patch and said the draft was ready. Again I had to ask where it was. I was given a link from the terminal output.
+Elm #12. Same task type. The draft URL appeared in the handoff. First try.
+Moss #52. I asked for an explanation of the build configuration. I got the explanation and had no follow-up.
+
+Setup at the time, still current
+All three drafts were created via my local submit command. Its normal output ends with the full draft URL. The command has a lookup mode, submit --show, which prints the current draft URL without creating anything. The dashboard renders the final response as plain text with clickable URLs. It also keeps the raw command results one click away. The agents had access to both command modes throughout. There is no project rule on handoffs. My installed skills cover designing APIs, reviewing patches and diagnosing build failures. None ran on the first three tasks.
+
+My dashboard settings export
+The handoff tab displays the assistant response and a result strip. I work from this tab. The strip currently shows the task ID. Its field picker also lists branch and draft_url. The last field is populated from the submit event in that chat. A blank field is hidden. I can edit the strip per task type. In the exported task data draft_url matches each of the three working URLs, including Moss after the second command failed. There is no value on Moss #52.
