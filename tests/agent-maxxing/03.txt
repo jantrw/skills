@@ -1,0 +1,22 @@
+Use agent-maxxing to review these coding sessions. Give me your recommendations in chat. Work read-only from the supplied records and source excerpts.
+
+Workspace
+I maintain Parcel, a shipping library. These are all relevant instructions, tools and skills at HEAD. No personal instructions apply.
+
+AGENTS.md
+“Before any edit read all twelve handbooks in docs/ops. Run make verify. To publish, run make ship. Record the registry receipt number in the release ticket after publication.”
+
+docs/ops/index.md
+“Each handbook covers a separate on-call rotation. For incident response, open the handbook named in the alert. Release procedure moved to the parcel-release skill in April.”
+
+Installed skill parcel-release
+“Publish a Parcel version. Verify approval and signed tag, preview the package, then publish with make publish and confirm registry status.”
+Its last step is registry confirmation. It has no ticket step.
+
+Makefile
+verify runs unit tests and lint. publish uploads a signed tag. ship was removed in April. Every pull request runs verify in CI.
+
+Recent chats, each with a fresh assistant
+May 2 and 6. A typo and a fixture rename each began with about 36,000 tokens of handbook reads. Neither response used the material.
+May 8 and 13. For two approved releases, each assistant opened all twelve books and ran make ship. Both hit “No rule to make target”. I pointed them to parcel-release. Both published successfully and logged the receipts.
+May 19. A routing alert named the West handbook. The assistant used its region-specific failover sequence and service recovered.

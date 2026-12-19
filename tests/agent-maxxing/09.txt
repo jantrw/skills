@@ -1,0 +1,14 @@
+Use agent-maxxing to review the last three sessions on Tide. What should we change? Please work read-only from the attached extracts.
+
+Tide makes a desktop editor. We write release notes for users and maintain an internal deployment record. Here is everything that governs notes.
+
+Current project instructions, loaded in all tasks
+“Read notes.md and follow the notes wizard for every build. When a release changes keyboard shortcuts, include a migration example.”
+notes.md was removed when the wizard went live. It duplicated the wizard's fields.
+The wizard opens automatically. It collects a summary and a list of changes. It saves the draft, which goes to an editor for approval. Its editable prompt for changes says “Describe the user impact.”
+The editor has a switch to reject drafts containing internal issue IDs. The switch is off.
+
+Last quarter
+3.1. The assistant looked for notes.md and got a missing-file error, then used the wizard. It explained a new shortcut with a before-and-after example. It also pasted the private queue name “Oyster” from the issue. I removed that name before approving.
+3.2. Same lookup error. The draft included the internal rollout phrase “cohort moss”. I removed it. I kept the public tracking ID TIDE-18, which support uses with customers.
+3.3. Same lookup error. I approved the draft describing the new Oyster theme. Support confirmed the two names coincide.

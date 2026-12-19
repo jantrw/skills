@@ -1,0 +1,9 @@
+Use agent-maxxing to review the last month of work in Stone. What would save time in future sessions? Work read-only from this export.
+
+I published six ordinary packages and fixed twelve typos. Each assistant read all 46 pages of the release manual before editing. The load took about 9,000 tokens per chat. All packages passed verification. Our new publish tool enforces the checklist, signs and uploads packages, and records the receipt. The tool asks whether to use the normal or offline route at startup and has a configurable prompt for each route.
+
+Current project instruction
+“Before any edit read the release manual in full, including its offline distribution appendix.”
+
+Maintainer's inventory
+The manual is still used by human operators. Chapters 1–8 list the steps now enforced by the tool. The appendix specifies the chain of custody for offline media, including a signed paper log held by the courier. Offline shipments happen once a year, last in November. The tool verifies the package signature for either route and cannot observe physical handoff. No other sources or skills are in use here.
