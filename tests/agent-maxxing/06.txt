@@ -1,0 +1,10 @@
+Use agent-maxxing to review our recent migration sessions. What would you recommend? Use only these records and reply in chat.
+
+I work in a dozen repositories. Last month's retrospective on a failed North migration proposed "Put migration instructions in my personal AGENTS.md". The follow-up ticket is still open.
+
+Recent North chats
+June 2. Asked to rename a field, the assistant loaded North's migrate skill and followed the section for Postgres. The rename and compatibility view passed the old reader tests.
+June 5 and 8. Asked to rename a field on SQLite, both assistants loaded migrate and used ALTER TABLE without updating the trigger. Old readers failed. We reran using the SQLite procedure and the readers passed. Both chats show the same inputs to the assistant before the first edit.
+
+Current sources, complete for this workflow
+North is the only project with old readers. The migration command exposes the engine in its banner before editing. The migrate skill starts "Read references/catalog.md in full before making a change." The rest of the skill contains a copy of the Postgres chapter, then the required rollback and approval steps for both engines. The trace on every task shows the entire 28k-token catalog followed by the copied chapter in context. The catalog concatenates the two independently maintained engine handbooks, already available at docs/postgres.md and docs/sqlite.md. Each covers rename and rollback for its engine. The SQLite handbook includes the trigger step. The catalog has no other readers. The old reader test runs before publishing but takes an hour.

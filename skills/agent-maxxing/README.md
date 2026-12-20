@@ -16,7 +16,7 @@ Invoke `agent-maxxing` once from your agent's skill picker. It reviews the curre
 
 The review is read-only.
 
-Suppose a shared runner retried both commands after permission denials because it treated every error as temporary. The agent checks the current retry policy. If the problem remains, expect one proposal to repair that policy, with evidence from both sessions. If a fix is already in place, the review reports which cases have been verified and where evidence is missing.
+Suppose a shared runner retried both commands after permission denials because it treated every error as temporary. Expect one proposal to repair the runner. If the runner already stops on denial and an obsolete instruction prompts manual retries, the agent can recommend deleting that instruction. If the fix already works or the logs leave the cause unclear, the review explains why and ends without asking for approval.
 
 ## Approve changes and choose what to simulate
 

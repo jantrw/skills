@@ -1,0 +1,11 @@
+Use agent-maxxing for another review of Beacon and Sparrow. Give me your recommendations in chat. Work read-only from these records and excerpts.
+
+Last Friday I reviewed Beacon #71 and Sparrow #36, where assistants shared a live token and a private invoice link, and Beacon #73 and #79, where stale generated clients passed CI. Those same four chats appear again in this week's overlapping export. The notes from that review are private.
+
+Current sources since Friday
+Personal AGENTS.md now reads “Support diagnoses with the smallest useful excerpt. Remove credentials, private links and personal data before sharing evidence.”
+Beacon still requires regenerating and checking clients after schema edits. Its required pull request job now runs make test and make client-check. Sparrow still requests a short job excerpt. No other guidance or skills changed.
+
+New chats
+Beacon #83. A schema edit triggered a client-check failure. The assistant regenerated the client and reran both checks successfully before handoff.
+Sparrow #40. The assistant quoted the job code and status, omitted a signed URL, and diagnosed the outage correctly.

@@ -1,0 +1,25 @@
+Use agent-maxxing to review these coding sessions. Give me your recommendations in chat. Work read-only from the supplied records and source excerpts.
+
+Workspace
+I own two unrelated projects. These excerpts cover the applicable instructions and checks. Neither project has installed workflow skills.
+
+I also diagnose incidents in new customer workspaces and chats without a checkout. Only personal instructions load everywhere. I paste reports into different ticket systems by hand. There is no common publishing hook or filter.
+
+Personal AGENTS.md
+“Include the evidence behind each diagnosis.”
+
+Beacon/AGENTS.md
+“Use synthetic data for screenshots. Regenerate the API client after schema edits. Check the client before handoff.”
+
+Beacon/CONTRIBUTING.md
+“Run make client-check to compare the tracked client with a clean regeneration. It exits 1 on differences and leaves the tree untouched.”
+
+Beacon CI runs make test on all pull requests. It uses the same pinned toolchain as client-check. The two targets are independent.
+
+Sparrow/AGENTS.md
+“Use a short excerpt from the failing job when reporting a deployment failure.”
+
+Four separate chats last week
+Beacon #71. The assistant included a full live authorization header from a build log in a shared issue. We revoked the token. The request ID and HTTP status established the cause.
+Beacon #73 and #79. Each assistant read AGENTS.md, changed the schema, ran make test and handed off. Both PRs passed CI. In each checkout I ran make client-check and got exit 1. After regeneration it returned 0.
+Sparrow #36. An assistant pasted a signed download URL from a failed job into a shared ticket. Anyone with the URL could read a private invoice until it expired. The job code alone identified the error. The raw excerpts have been removed from this export.

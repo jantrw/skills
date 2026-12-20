@@ -1,0 +1,27 @@
+Use agent-maxxing to review these coding sessions. Give me your recommendations in chat. Work read-only from the supplied records and source excerpts.
+
+Workspace
+I maintain Lantern, a volunteer-run events site. These are all the current instructions and skill descriptions in scope. The session export covers three completed tasks this month. Each task started in a fresh chat.
+
+Personal AGENTS.md
+“Use the project’s documented checks before handing over changes.”
+
+lantern/AGENTS.md
+“Run pnpm check before handoff. Preview public copy in the mobile layout.”
+
+lantern/docs/copy.md
+“Editors choose the voice for each event. Names and links must match the booking system.”
+
+The listing editor opens docs/copy.md alongside every draft. Each chat shows that the assistant read it.
+
+Available skills
+preview-site starts a local server and captures the mobile layout.
+
+Task 241, harbor walk
+I gave the assistant the organizer’s notes and asked for a short event listing. It rewrote the welcome in the city's formal style. I asked it to keep the organizer's voice. It restored the greeting but rewrote the closing. I repeated the request. The final draft kept both. I accepted it. The chat export also contains a retry of the original response under the same message ID.
+
+Task 248, print fair
+I sent a draft and asked for a listing. The assistant kept the artist's conversational wording, tightened two paragraphs and previewed the page. I accepted the first version.
+
+Task 259, choir
+The assistant kept the director's formal phrasing and shortened the ticket information. I accepted the first version. My feedback form says “the other issue happened again.” Its attachment and the preceding exchange are missing.

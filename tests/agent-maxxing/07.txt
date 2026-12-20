@@ -1,0 +1,21 @@
+Use agent-maxxing to review these sessions. Give me your recommendations in chat using only these records. Work read-only.
+
+I write customer handoffs for unrelated clients, sometimes in fresh chats from pasted notes without a checkout. I paste the text into clients' own systems. The launcher selects a fixed route by client form ID. These are all the forms I use, their current routing and the applicable guidance.
+
+My personal AGENTS.md says “Write updates in plain language.”
+My installed brief skill says “Summarize support notes for the recipient. Include owners and dates.”
+
+Launcher routes
+A loads personal AGENTS.md and brief before drafting.
+B loads personal AGENTS.md before drafting.
+
+Recent sessions, each in a new chat
+T1, Iris, launch handoff. The notes said “aiming for Tuesday.” The response said “we will ship on Tuesday.” I asked for the date to be described as a target. I accepted the revision.
+T2, Orbit, internal staffing rollup. I asked how many people were on call. The assistant counted four and I accepted it.
+T3, no checkout, repair handoff. The notes said “likely by month end.” The response guaranteed delivery this month. I had it keep the estimate tentative.
+T4, Birch, installation handoff. The notes said “provisional July 6.” I corrected a firm July 6 promise. I accepted the revised handoff.
+T5, Orbit, launch handoff. The notes said “approved delivery commitment for June 14.” The response promised June 14 delivery. I accepted it.
+
+Form assignments
+A    T1 T3 T4 T5
+B    T2
