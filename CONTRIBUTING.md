@@ -4,4 +4,6 @@ Use Node.js 22 and run `npm ci` to install the development tools. Run `npm run f
 
 On Linux, the [check workflow](.github/workflows/check.yml) runs Vally on each skill before `npm ci`.
 
+For changes to project planning interviews, run the [manual interview tests](tests/project-planning.md).
+
 For a release-worthy change, run `npm run changeset` and commit the generated file with your change. Changesets opens a version PR after the changeset reaches `main`. Merging the version PR updates the repository-wide version and changelog, and the release workflow creates the Git tag and GitHub Release.

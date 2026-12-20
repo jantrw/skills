@@ -33,15 +33,29 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 ### From idea to brief
 
-If your purpose or desired outcome is unclear, the agent asks one question at a time until you confirm its interpretation. If the direction or scope is still open, compare alternatives and choose one. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal.
 
-From the first decision in phase 1 or 2, the agent updates a draft specification before asking the next question. It notes why each requirement applies. For example, staff need a result in under ten seconds, but when does timing start? If you say “when staff submit a label,” the agent updates the draft that turn.
+In phase 2, you settle the approach and what belongs in the first release. Suppose staff need to find bins and you mention that bins often move. Should staff also be able to report a move? If you're unsure, the agent explores the trade-off with you. Once you settle the scope, the agent starts phase 3. If the walkthrough reveals a new decision about scope, the agent revisits phase 2. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
+
+From the first decision in phase 1 or 2, the agent quietly updates a draft specification before asking the next question. It notes why each requirement applies. For example, staff need a result in under ten seconds, but when does timing start? If you say “when staff submit a label,” the agent updates the draft that turn.
 
 The agent clarifies terms when they affect a choice. A glossary example might distinguish a bin (B4) from a label (A9). The spec says what searching for A9 should return. If you propose changing “bin” to mean an entire shelf in v2, v1 keeps its meaning. If you reject the change, the agent checks that no v2 rules or examples rely on it.
 
-With a complete brief, the agent checks available project evidence first. If labels `04` and `4` identify different bins, the agent keeps them distinct. It might ask “In phase 3, we'll challenge the idea using a real example. What happened the last time you looked for a bin?” A recent move could lead to the following choice. The agent offers selectable answers when available unless you request another format.
+With a complete brief, the agent checks available project evidence and skips questions you've already answered. If labels `04` and `4` identify different bins, the agent keeps them distinct. In phase 3, it asks what happened the last time you looked for a bin, even if you searched by hand. If you've already described that search, the agent builds on it. If a bin had moved and you confirm that avoiding a wasted trip matters most, you might see a recap followed by the next question.
 
-> An old location can send staff to the wrong aisle. Hiding it can leave them without directions. Since you said a wasted trip is worse, I recommend hiding outdated locations. Should staff ever see an old location?
+> ## Phase 3.1 – Search priority ✓
+>
+> Staff would rather get no directions than walk to the wrong aisle.
+>
+> ## Phase 3.2 – Outdated locations
+>
+> Hiding the last known location can leave staff without directions. I recommend it to avoid wasted trips. What should staff see when the location may be out of date?
+>
+> A. A warning with no location
+>
+> B. A warning with the last known location
+
+When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. For independent choices, you can give several letters together. If you're still considering another option, say so and it stays open.
 
 Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 
