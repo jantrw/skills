@@ -1,5 +1,20 @@
 # ai-toolkit
 
+## 0.8.0
+
+### Minor Changes
+
+- 3bb4f18: Add implement-and-verify for bug fixes, features, refactorings and independent reviews. It checks intended behavior, challenges the test setup and probes risks introduced by the change.
+
+### Patch Changes
+
+- 87a1112: Avoid repeating project-planning recommendations and recaps while waiting for an answer.
+- 1b05060: Number interview topics in project-planning and recap confirmed decisions while saving drafts quietly.
+- d43a5e8: `agent-maxxing` weighs fixes against leaving guidance unchanged and asks which cases a narrower solution would miss before recommending broader instructions.
+- 21e1cd4: Pair interactive choices with lettered answers in project-planning interviews and accept multiple letters together for independent options.
+- a1e1e7d: Resolve gaps in project goals and first-release scope before exploring details. Ground follow-up questions in the customer's experience.
+- 2917d7b: Clarify when project-planning interviews move from choosing first-release capabilities to exploring their use.
+
 ## 0.7.2
 
 ### Patch Changes
