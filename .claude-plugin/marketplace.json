@@ -10,7 +10,7 @@
       "displayName": "AI Toolkit",
       "description": "Plan projects, implement and verify software changes, and review coding sessions.",
       "source": "./",
-      "version": "0.7.2"
+      "version": "0.8.0"
     }
   ]
 }
