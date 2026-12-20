@@ -1,8 +1,9 @@
 # Agent Skills
 
-AI Toolkit bundles two skills for coding agents.
+AI Toolkit bundles three skills for coding agents.
 
 - [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks.
+- [Implement and verify](skills/implement-and-verify/README.md) implements fixes, features and refactorings, challenges tests with counterexamples and reviews changes against their requirements.
 - [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
@@ -27,7 +28,7 @@ Choose one installation method per agent to avoid duplicate skills.
 
 ### Install as a plugin
 
-The plugin includes both skills. Plugins update automatically when marketplace auto-updates are enabled.
+The plugin includes all three skills. Plugins update automatically when marketplace auto-updates are enabled.
 
 <details>
 <summary><strong>Codex</strong></summary>

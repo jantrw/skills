@@ -5,8 +5,8 @@
   "author": {
     "name": "jantrw"
   },
-  "description": "Plan projects, review coding sessions and verify fixes you approve.",
+  "description": "Plan projects, implement and verify software changes, and review coding sessions.",
   "repository": "https://github.com/jantrw/skills",
   "license": "MIT",
-  "keywords": ["project-planning", "agent-maxxing"]
+  "keywords": ["project-planning", "implement-and-verify", "agent-maxxing"]
 }
