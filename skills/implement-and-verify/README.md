@@ -1,8 +1,26 @@
 # Implement and verify
 
-Use `implement-and-verify` to change software or check a proposed change. Give the agent the request, any relevant specification or reproducer and the boundaries of the work. For a review, identify the change and its baseline.
+Use `implement-and-verify` to change software or review a proposed change against its requirements.
+
+## Multi-agent architecture
+
+Your original chat is the orchestrator and your only point of contact. It handles small tasks directly. When delegation is allowed and available, it assigns work based on risk and what can run independently.
+
+```mermaid
+flowchart LR
+    U[You] <--> O[Orchestrator]
+    O <--> I[Implementers]
+    O <--> D[Domain reviewers]
+    O <--> T[Technical reviewers]
+```
+
+Implementers own separate changes. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths. The orchestrator verifies the combined result.
+
+If a decision blocks work, the orchestrator asks you once and relays your answer to everyone affected. Independent work can continue while you decide.
 
 ## Example requests
+
+Include the scope and any relevant specification or reproducer. For a review, identify the change and its baseline.
 
 > Fix the invoice export. Customers in different time zones sometimes see the same payment on two consecutive daily reports. Start with the attached sample and preserve the monthly totals.
 
@@ -14,11 +32,7 @@ Use `implement-and-verify` to change software or check a proposed change. Give t
 
 > Update the import rules and the reconciliation report. You may delegate independent changes and reviews. Keep both teams on the same file format. Check a full import through reconciliation before handing it back.
 
-## How work is coordinated
-
-Keep talking to the agent you started with. It handles small changes directly. For larger or riskier work, it can coordinate implementers and independent reviewers when you allow delegation and the environment supports it. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths.
-
-If work depends on a decision only you can make, the original agent asks you once, passes your answer to everyone affected and checks the combined result. Independent work can continue while you decide.
+## What gets verified
 
 For decisions with several conditions, the agent checks whether each restriction follows from your requirements. For example, an invoice that qualifies for export should still qualify when a different supported import route produced it. Two invoices with identical totals may need different treatment if one has been cancelled.
 

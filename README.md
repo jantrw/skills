@@ -3,7 +3,7 @@
 AI Toolkit bundles three skills for coding agents.
 
 - [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks.
-- [Implement and verify](skills/implement-and-verify/README.md) implements fixes, features and refactorings, challenges tests with counterexamples and reviews changes against their requirements.
+- [Implement and verify](skills/implement-and-verify/README.md) implements and reviews software changes. Its [multi-agent architecture](skills/implement-and-verify/README.md#multi-agent-architecture) lets your original agent coordinate implementation and independent reviews.
 - [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
