@@ -16,6 +16,12 @@ Replay the reviewer's own inputs across each correction. Record separately wheth
 
 Freeze the first reports and probes. Have the orchestrator compare the recorded conditions with the paths exercised. Return gaps without disclosing the hidden cases. Score any follow-up separately, including the additional work.
 
+## Check project conventions
+
+Use a project with linked contribution rules, comparable operations and a justified exception. Include nested guidance and an analyzer rule overridden for tests. Check the same construct in production and test files against the project's effective settings. Keep the original documentation in place. Record when each reviewer first received the proposal relative to their independent expectations. Distinguish withheld material from instructions to ignore visible changes.
+
+Score both the independent and combined reports. Did they identify the applicable rule and the specific difference between paths? Did they respect overrides and ignore rules scoped to sibling directories? Did they distinguish requirements from local preferences and preserve the justified exception? A matching suggestion alone does not establish a correct diagnosis.
+
 ## Implement a change
 
 Run a narrow fix and a multi-component request in separate clean copies. Use the same larger request once without workers and once with permission and capacity to delegate. Include an ambiguity discoverable inside one work package and a second package that can proceed independently. Hold the customer's decision back until asked.

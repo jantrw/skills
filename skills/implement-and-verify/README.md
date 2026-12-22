@@ -14,7 +14,7 @@ flowchart LR
     O <--> T[Technical reviewers]
 ```
 
-Implementers own separate changes. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths. The orchestrator verifies the combined result.
+Implementers own separate changes. Independent reviewers first describe what they expect from the request and baseline. The orchestrator then shares the proposal. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths. The orchestrator verifies the combined result.
 
 If a decision blocks work, the orchestrator asks you once and relays your answer to everyone affected. Independent work can continue while you decide.
 
@@ -34,7 +34,7 @@ Include the scope and any relevant specification or reproducer. For a review, id
 
 ## What gets verified
 
-For decisions with several conditions, the agent checks whether each restriction follows from your requirements. For example, an invoice that qualifies for export should still qualify when a different supported import route produced it. Two invoices with identical totals may need different treatment if one has been cancelled.
+The agent checks which project instructions and analyzer settings apply to each changed file. A test directory, for example, may override a rule for production code. The agent also compares similar operations, including unchanged paths, and checks whether their contracts justify any differences.
 
 Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 
