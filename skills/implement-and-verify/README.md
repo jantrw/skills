@@ -12,9 +12,17 @@ Use `implement-and-verify` to change software or check a proposed change. Give t
 
 > Review the search optimization against the current release. Leave my checkout untouched. Check the claimed speedup and whether the same results appear in the same order.
 
-> Have an independent reviewer challenge the assumptions behind the new import rules. Give them the original requirements and both versions. Ask them to report what they could reproduce and what remains uncertain.
+> Update the import rules and the reconciliation report. You may delegate independent changes and reviews. Keep both teams on the same file format. Check a full import through reconciliation before handing it back.
 
-Expect a short report on requirements, code quality, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
+## How work is coordinated
+
+Keep talking to the agent you started with. It handles small changes directly. For larger or riskier work, it can coordinate implementers and independent reviewers when you allow delegation and the environment supports it. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths.
+
+If work depends on a decision only you can make, the original agent asks you once, passes your answer to everyone affected and checks the combined result. Independent work can continue while you decide.
+
+For decisions with several conditions, the agent checks whether each restriction follows from your requirements. For example, an invoice that qualifies for export should still qualify when a different supported import route produced it. Two invoices with identical totals may need different treatment if one has been cancelled.
+
+Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 
 ## Attribution
 

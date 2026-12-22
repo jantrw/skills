@@ -28,7 +28,7 @@ Separate a required process from its output. If a specific operation is part of 
 
 ## Check the cost of the design
 
-Before implementing, estimate what grows with input size, how many distinct states can arise, how often each is processed and how large intermediate values become. Locate the first point that can exceed the intended bound. Check the cost of creating, copying, merging and comparing values before a limit or cache takes effect.
+Analyze each relevant loop and recursive subroutine separately. A bounded outer traversal can hide repeated work inside one step. Estimate distinct states, visits per state, intermediate sizes and what guarantees termination. Locate the first point that can exceed the intended bound. Include creating, copying, merging and comparing values before a limit or cache takes effect.
 
 Use disposable processes with time and memory limits. Start small and stop once the trend or a violation is clear. Vary depth, branching, repeated work and state size independently where relevant. Contrast repeated dependencies with independent work of comparable size. Compare work counts or peak memory as well as elapsed time. Check whether equivalent work arriving via different routes is reused and whether distinct contexts are incorrectly merged.
 
