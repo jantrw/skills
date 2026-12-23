@@ -1,5 +1,11 @@
 # ai-toolkit
 
+## 0.9.0
+
+### Minor Changes
+
+- 88e3fc2: Coordinate implementation and independent reviews through the original conversation, route blocking decisions back to the team and verify combined changes against real contracts.
+
 ## 0.8.0
 
 ### Minor Changes
