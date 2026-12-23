@@ -1,20 +1,14 @@
 # Independent review
 
-For authorized delegation, supply the original request, governing requirements, location of the baseline and candidate, permitted tools and side-effect boundaries. Give a fresh reviewer only the material needed for the assigned question. Keep proposed answers, prior diagnoses and the author's report out of the initial brief. Retain all binding constraints. One reviewer may cover several questions.
+Follow the [main skill](../SKILL.md) for safety, blockers and reporting. Leave the original untouched.
 
-## Instructions for the reviewer
+1. **Before opening the change.** Start with the original request, baseline, requirements and permissions. Exclude diagnoses, solutions and submitted tests. For risky work, use a separate baseline checkout where possible. Record required effects, accepted limits and counterexamples. Send them to the orchestrator before receiving the proposal. If separate messages are unavailable, record them locally first. Disclose prior exposure.
+2. **With the proposal.** [Trace the deciding conditions](../SKILL.md#trace-each-material-outcome) before probing. Isolate unexplained restrictions, including scope and identity. Cover distinct decisions before adding variants.
+3. **Before ranking.** Match every discrepancy to its caller, requirement, expected and actual effect. Isolate causes with controls. Cite current authority for claimed exceptions. Flag conflicts and pass unresolved discrepancies to the orchestrator.
 
-Work read-only on the original. Use disposable copies for execution and counterexamples. Follow the safety and reporting rules in the main skill.
+## Divide review by risk
 
-1. **Before opening the change**, derive the required outcomes from the brief and authoritative behavior. Record a small independent set of cases and what would disprove your expectations. If the diff or diagnosis was already visible, disclose that limitation.
-2. **Inspect the candidate** and trace actual behavior to the caller. Treat the author's tests as evidence to challenge. Choose the most consequential open question for your assignment. Use the relevant [verification strategies](verification-strategies.md).
-3. **Try to falsify your finding.** Compare with a baseline or a control that isolates the suspected cause. Check whether a difference is intentional, permitted or pre-existing. Separate reproduced failures, reasoning from source and missing evidence.
-4. **Give separate requirements and quality judgments.** For material findings, supply the location, a minimal reproducer or reasoning, the caller-visible effect and the smallest correction to the responsible decision. Identify any blocked checks. State what would change your judgment.
+- **Domain review.** Verify required and forbidden outcomes against real uses and external contracts. Check what callers receive. Distinguish differences from violations.
+- **Technical review.** Trace consumers and fallbacks. Check interactions, resource bounds, security, privacy and maintainability. Can broken code pass or correct code fail? Check each changed file against its [project and testing rules](../SKILL.md#establish-the-contract). Compare equivalent operations for inconsistent conditions or idioms. Check for justified differences before suggesting alignment.
 
-## Questions to divide among reviewers
-
-- **Requirements.** What behavior is missing, extra or incompatible? Which independent observation establishes the expected result?
-- **Counterexamples.** Which plausible shortcut would pass the submitted checks? Could a correct implementation fail them? Demonstrate the distinction where safe.
-- **Architecture.** Which other callers, states or resource bounds does the design affect? Can an assumption fail during intermediate work even when the final result looks correct?
-
-When combining reviews, verify disputed findings against the actual revision. Keep unresolved material disagreements visible. Recheck the affected behavior after fixes.
+One reviewer can cover both. Exchange findings only after independent analysis. Divide follow-up probes and keep material disagreements visible.

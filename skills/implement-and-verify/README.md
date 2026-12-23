@@ -1,8 +1,26 @@
 # Implement and verify
 
-Use `implement-and-verify` to change software or check a proposed change. Give the agent the request, any relevant specification or reproducer and the boundaries of the work. For a review, identify the change and its baseline.
+Use `implement-and-verify` to change software or review a proposed change against its requirements.
+
+## Multi-agent architecture
+
+Your original chat is the orchestrator and your only point of contact. It handles small tasks directly. When delegation is allowed and available, it assigns work based on risk and what can run independently.
+
+```mermaid
+flowchart LR
+    U[You] <--> O[Orchestrator]
+    O <--> I[Implementers]
+    O <--> D[Domain reviewers]
+    O <--> T[Technical reviewers]
+```
+
+Implementers own separate changes. Independent reviewers first describe what they expect from the request and baseline. The orchestrator then shares the proposal. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths. The orchestrator verifies the combined result.
+
+If a decision blocks work, the orchestrator asks you once and relays your answer to everyone affected. Independent work can continue while you decide.
 
 ## Example requests
+
+Include the scope and any relevant specification or reproducer. For a review, identify the change and its baseline.
 
 > Fix the invoice export. Customers in different time zones sometimes see the same payment on two consecutive daily reports. Start with the attached sample and preserve the monthly totals.
 
@@ -12,9 +30,13 @@ Use `implement-and-verify` to change software or check a proposed change. Give t
 
 > Review the search optimization against the current release. Leave my checkout untouched. Check the claimed speedup and whether the same results appear in the same order.
 
-> Have an independent reviewer challenge the assumptions behind the new import rules. Give them the original requirements and both versions. Ask them to report what they could reproduce and what remains uncertain.
+> Update the import rules and the reconciliation report. You may delegate independent changes and reviews. Keep both teams on the same file format. Check a full import through reconciliation before handing it back.
 
-Expect a short report on requirements, code quality, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
+## What gets verified
+
+The agent checks which project instructions and analyzer settings apply to each changed file. A test directory, for example, may override a rule for production code. The agent also compares similar operations, including unchanged paths, and checks whether their contracts justify any differences.
+
+Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 
 ## Attribution
 
