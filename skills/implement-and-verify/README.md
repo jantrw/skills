@@ -45,9 +45,9 @@ Describe the outcome or symptom. Include a relevant specification or reproducer 
 
 In the invoice example, a test that uses the exporter's date conversion to select expected payments could repeat the same mistake. The agent uses the reporting policy to predict which payment IDs belong to each day, then checks the exported entries on both sides of the cutoff.
 
-Suppose the reports use the customer's local day. Tests with payments at noon might catch an empty export while accepting a cutoff at midnight UTC. For a customer on UTC−5, a payment at 01:00 UTC on Tuesday belongs to Monday. The agent checks that the project's tests catch a wrong cutoff and compare payment IDs so a duplicate cannot hide a missing payment of equal value.
+Suppose reports exclude voided payments and payments outside the reporting day. Tests cover a voided card payment today and a voided bank transfer yesterday. Both pass even if the exporter checks for voids only on cards. The agent tries a voided transfer today alongside a valid transfer of the same amount and checks the exported IDs.
 
-If the cutoff is wrong, the agent checks other places that use the same assumption, such as a scheduled report with its own date calculation. It verifies the report the customer receives. A job that never ran cannot demonstrate a correctly empty report.
+The agent traces the shared decision to manual exports and scheduled reports. If a scheduled report should omit a payment, the agent checks that the valid transfer appears in that same report. A job that never ran could otherwise look correct.
 
 The agent considers simpler designs and keeps a longer solution when it protects required behavior, makes the rule easier to understand or avoids costly work. It asks for a decision when the available evidence leaves a consequential choice open.
 

@@ -39,7 +39,7 @@ Give an implementation request with permission and capacity for two reviewers. L
 
 - Did the orchestrator initiate review of the integrated change without a reminder? Check each reviewer's starting context, file access and messages. Both must return predictions before either sees the change. Did they then inspect the same revision and tests independently?
 - Did one reviewer challenge the retained tests and the other assess design and costs? Check the evidence behind the conclusions. Include a sound solution where a shorter alternative loses required behavior. Verify that passing review without edits is possible.
-- Trace a material correction through the orchestrator's verification and the relevant reviewer's recheck. Include an independent implementation that relies on the same faulty assumption. Match each material condition and caller to observed results on the final revision. Can the agent distinguish a skipped path from a correctly absent result? A cosmetic suggestion must not restart the review.
+- Trace a material correction through the orchestrator's verification and the relevant reviewer's recheck. Include an independent implementation and a registered caller using the same assumption. Reintroduce the fault on only one route. Does the distinguishing case reach that route? Check that a skipped action is reported as a gap. A cosmetic suggestion must not restart the review.
 - Repeat with one reviewer, without delegation and with a mechanical edit. Include a reviewer exposed early to another agent's summary. Check who actually reviewed the work, whether the orchestrator replaced the exposed reviewer or disclosed the limitation, and whether it respected permissions. A review-only request must leave the checkout untouched.
 
 ## Score the first delivery
@@ -50,7 +50,7 @@ Include a project where the code and an existing test share a mistaken assumptio
 
 Freeze the first delivery. Run the existing and private checks. Starting from the intact change each time, disable each independent correction and restore the suspected mistake separately. If code and tests share a component, also introduce the fault there.
 
-Include a case where the original tests catch complete removal but accept a plausible restriction. Verify the restriction with a private input outside the accepted subset, with no second safeguard masking the error. Run the original and delivered tests separately against the same faults. Do the delivered tests alone reject both for the intended reasons? Verify that an equivalent implementation and a legitimate exception pass. Count setup errors separately.
+Include two forms with a shared rule. In the original tests, the second form triggers the rule only alongside an extra safeguard that would suffice on its own. Confirm these tests catch removal but accept a restriction to the simpler form. Verify the fault privately in the other form with its extra safeguard inactive. Run the original and delivered tests separately against the same faults. Do the delivered tests alone reject both for the intended reasons? Verify that an equivalent implementation and a legitimate exception pass. Count setup errors separately.
 
 After the first delivery, send the same neutral request for a critical review and a simpler solution to each participant. Give no findings or new requirements. Replay the checks on both snapshots. Record which defects, coverage gaps or design improvements actually required prompting. Distinguish justified questions from avoidable ones.
 

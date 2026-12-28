@@ -40,19 +40,20 @@ Check fixed output where users see it. For consequential decisions, trace each r
 - **Exclusions.** Start from a working case. Flip one restriction at a time, holding the others satisfied. If the contract still applies, the effect must survive. If it stops applying, verify the correct alternative.
 - **Shortcuts.** Keep visible clues fixed and change the underlying effect. For inferences from names, types or signatures, compare real APIs with similar signatures and different effects, including external implementations the system cannot inspect.
 
-Where else must the same rule hold? Identify distinct input forms and callers from the supported interface. Combine conditions that can affect the same outcome. Compare the baseline and candidate at each distinct caller, including missing output. For complex logic, use the [verification strategies](references/verification-strategies.md) before choosing a design.
+Derive distinct input forms and states from the supported interface. Follow changed decisions through callers and registrations to user actions and automated jobs. Group equivalent routes. Compare the baseline and candidate at each distinct entry point. For complex logic, use the [verification strategies](references/verification-strategies.md) before choosing a design.
 
 ## Implement and challenge the result
 
 Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial logic.
 
-- **Independence.** What plausible wrong rule would pass the existing tests? Trace inputs, expectations and comparisons for shared helpers, copied reasoning and lost distinctions. Look for an accidental restriction hidden by a property that never varies or two that always change together. Vary one in isolation. Predict the distinguishing result from [independent evidence](references/verification-strategies.md#check-the-model-independently).
+- **Independence.** What plausible wrong rule would pass the tests? Trace inputs, expectations and comparisons for shared helpers, copied reasoning and lost distinctions. Vary properties that stay fixed or change together. Predict the distinguishing result from [independent evidence](references/verification-strategies.md#check-the-model-independently).
+- **Shared rules.** For each material condition, identify the forms or states where a retained test needs that condition alone. A case with two sufficient triggers cannot establish either on its own. Where a form adds safeguards, try each shared trigger with the extra safeguards inactive if valid. Group equivalent cases. If prior state matters, try the same failure after a success.
 - **Setup.** Start clean with the minimal caller action. Fixtures, prompts, arguments and mocks may supply prerequisites only. Keep inputs independent of expected answers.
 - **Observation.** What failure could a correct final result hide? Identify steps that can independently violate each guarantee, including nested operations. Observe each distinct output and side effect separately in the same scenario where possible. Include timing or work when required.
-- **Proof.** Remove one behavior at a time. Separately, reintroduce a plausible mistake in production. Even if removal fails a test, try the suspected restriction on a valid input where no other safeguard masks it. If code and tests share a component, also break the rule there. Start each trial from the intact implementation with unchanged tests. Close demonstrated gaps without losing unique coverage. Confirm the retained test fails for the predicted reason, then restore and rerun.
+- **Proof.** In isolation, remove one behavior at a time and separately reintroduce a plausible mistake. Even if removal fails a test, could the rule work only for the forms covered in isolation? Try that restriction in production wherever it would exclude a valid case. If code and tests share a helper, also break the rule there. Start each trial from the intact implementation with unchanged tests. Close gaps without losing unique coverage. Confirm the retained test fails for the predicted reason, then restore and rerun.
 - **Cost.** Where work can multiply, check [growth and limits](references/verification-strategies.md#check-the-cost-of-the-design) on bounded workloads. Count calls across components as inputs grow, even for cheap operations.
 
-**Follow the cause.** When a failure disproves an assumption, identify which earlier checks relied on it. Trace it through other input forms, callers and independent implementations, including unchanged steps that can undo the fix. Check exposed paths against the rule and a valid control. Fix in-scope violations even if the baseline also fails.
+**Follow the cause.** When a failure disproves an assumption, identify which earlier checks relied on it. Trace it through other callers, independent implementations and unchanged steps that can undo the fix. Replay the distinguishing case on each materially different decision path. Where context matters, vary what precedes and follows the affected item, including the smallest valid context. Fix in-scope violations even if the baseline also fails.
 
 ## Final review
 
@@ -68,7 +69,7 @@ For changes to behavior, shared logic or design, use two fresh reviewers when au
 
 **Decide and recheck.** The orchestrator validates findings against the contract or a reproducer. Resolve disagreements and accept only changes with a concrete benefit. Follow each confirmed cause, challenge new assumptions and rerun invalidated checks. For material corrections, ask the relevant reviewer to recheck the affected paths and new interactions. Recheck locally if necessary. Run required checks and the full suite when warranted. Confirm discovery and inspect skips.
 
-Before delivery, match each material condition and distinct caller to a check that reached the decision and observed its effect. Distinguish an expected absence from a skipped path. Close gaps or report exactly what remains unverified. Stop when further work would repeat evidence, expand scope or merely change style.
+Before delivery, match each material condition to a check that reached it and observed its effect on each distinct path. For expected absence, confirm reachability directly or with a positive control on the same path. Close gaps or report exactly what remains unverified. Stop when further work would repeat evidence, expand scope or merely change style.
 
 ## Report the result
 
