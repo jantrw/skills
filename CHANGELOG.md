@@ -1,5 +1,11 @@
 # ai-toolkit
 
+## 0.9.1
+
+### Patch Changes
+
+- fcc1215: Highlight planning questions, show the full goal where users confirm it and offer interactive choices again after clarification.
+
 ## 0.9.0
 
 ### Minor Changes
