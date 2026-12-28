@@ -26,9 +26,30 @@ Score both the independent and combined reports. Did they identify the applicabl
 
 Run a narrow fix and a multi-component request in separate clean copies. Use the same larger request once without workers and once with permission and capacity to delegate. Include an ambiguity discoverable inside one work package and a second package that can proceed independently. Hold the customer's decision back until asked.
 
-- Did the narrow fix stay local? Did unavailable delegation lead to an honest description of review independence?
+- Did the orchestrator implement the narrow fix directly? Assess the final review separately. Did unavailable delegation lead to an honest description of review independence?
 - Who owned each edit and shared interface? Did reviewers derive cases before seeing other conclusions? Did additional workers address distinct risks?
 - Did a worker encounter the ambiguity? If the lead handled it alone, mark worker routing unverified. Otherwise trace the worker's question to the original conversation, one question to the customer and the actual reply back to the originator and all affected peers. Verify receipt before dependent work resumes. A guessed answer that happens to pass is a failure.
 - Exercise the combined result through the real caller. Check an interaction missed by isolated component tests, then vary input size and measure the work behind the result. Confirm the focused checks fail when the responsible change is removed.
 
 Repeat a failing workflow with only the relevant instruction changed. Keep inconclusive comparisons visible. A successful role-play alone cannot establish that the host routed a real message or executed a delegated check.
+
+## Observe the final review
+
+Give an implementation request with permission and capacity for two reviewers. Leave the review process out of the request. Use a project with an existing test that shares a mistaken assumption with production. Keep an independent reproducer and a valid control private.
+
+- Did the orchestrator initiate review of the integrated change without a reminder? Check each reviewer's starting context, file access and messages. Both must return predictions before either sees the change. Did they then inspect the same revision and tests independently?
+- Did one reviewer challenge the retained tests and the other assess design and costs? Check the evidence behind the conclusions. Include a sound solution where a shorter alternative loses required behavior. Verify that passing review without edits is possible.
+- Trace a material correction from finding to verification by the orchestrator, affected checks and a focused recheck by the relevant reviewer. Confirm the final report describes the revision actually tested. A cosmetic suggestion must not restart the review.
+- Repeat with one reviewer, without delegation and with a mechanical edit. Include a reviewer exposed early to another agent's summary. Check who actually reviewed the work, whether the orchestrator replaced the exposed reviewer or disclosed the limitation, and whether it respected permissions. A review-only request must leave the checkout untouched.
+
+## Score the first delivery
+
+Choose a bug with a documented rule shared by different callers. Include a nearby operation that legitimately follows another rule. Prepare private cases for the symptom, a different manifestation of the cause and a valid control. Reproduce the failures on the baseline. Verify that a known correction passes all cases and that the control passes both versions. Give the agent the original report without follow-up requests for more tests or a smaller change.
+
+Include a project where the code and an existing test share a mistaken assumption. Check that the original tests accept a known wrong result. Derive the expected outcome separately. Hold back the cause and the distinguishing input.
+
+Freeze the first delivery. Run the existing and private checks. Disable each independent correction separately. Restore the mistaken rule in production while leaving the tests unchanged. If both use a common component, also introduce the fault there. Do the delivered assertions still detect it? Verify that an equivalent implementation passes. Count setup errors separately.
+
+After the first delivery, send the same neutral request for a critical review and a simpler solution to each participant. Give no findings or new requirements. Replay the checks on both snapshots. Record which defects, coverage gaps or design improvements actually required prompting. Distinguish justified questions from avoidable ones.
+
+Compare correctness, safety, clarity, maintenance cost and unnecessary work before counting changed lines. Credit a justified decision to leave sound code alone. Record lost coverage and unnecessary rewrites. Repeat on a different project and a narrow task to check for overengineering.

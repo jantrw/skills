@@ -8,6 +8,10 @@ Write down the decision the software must make and the evidence it uses. Try to 
 
 For a complex decision, compare small cases with an independent authority such as a runtime observation, a documented worked example or a simple exhaustive calculation. Build that reference from the contract. Sharing the production parser, normalization, cache or decision rule can reproduce its mistake. A previous release can show a change in behavior but cannot settle a disputed requirement.
 
+Follow the evidence in both directions. Could the test pass if production and the expected value were wrong together? Could a correct implementation fail because the test requires the author's approach? Check the disputed effect directly at the public boundary. For a relation between outputs, anchor one result independently and [vary the input](#vary-the-inputs-systematically) to rule out a constant result where the contract requires a change.
+
+Inspect existing tests as well as additions. Two implementations in different files can make the same conceptual mistake. Find a case where that model and the contract predict different observations. If a shared component is unavoidable, verify its relevant behavior separately or state exactly what remains unproven.
+
 For approximate behavior, establish which errors are permitted and in which direction. Keep unknown, absent and disproved outcomes distinct where they have different effects. Report uncertainty if the contract leaves a consequential choice open.
 
 ## Vary the inputs systematically
