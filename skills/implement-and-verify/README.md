@@ -7,35 +7,13 @@ Use `implement-and-verify` to change software or review a proposed change agains
 Your original chat is the orchestrator and your only point of contact. It can implement the change itself or divide independent work among implementers. It integrates their work and owns the final review.
 
 ```mermaid
----
-config:
-  flowchart:
-    rankSpacing: 28
-    nodeSpacing: 58
-    wrappingWidth: 290
----
-flowchart TD
-    accTitle: Final review of an implementation
-    accDescr: Two fresh reviewers predict behavior before seeing the change. They check correctness and design independently. The orchestrator validates findings, coordinates fixes and rechecks, and reports back.
-    U([Your request]) --> I("<b>Orchestrator and implementers</b><br/>Build, integrate and test")
-    I --> B("<b>Two fresh reviewers</b><br/>Derive expectations independently<br/>from the request and baseline")
-    B --> S("<b>After both respond</b><br/>Share the same change and tests")
-    S --> C("<b>Correctness and tests</b><br/>Challenge shared assumptions")
-    S --> D("<b>Code quality and design</b><br/>Compare simpler alternatives")
-    C --> V("<b>Orchestrator</b><br/>Verify each finding")
-    D --> V
-    V -->|Fix needed| F("<b>Revise and retest</b><br/>Reviewer rechecks the fix")
-    F --> V
-    V -->|Ready| R(["Results and remaining gaps"])
-
-    classDef lead fill:#17365D,stroke:#17365D,color:#fff
-    classDef review fill:#E3F5F1,stroke:#208675,color:#103F39
-    classDef action fill:#EBF2FC,stroke:#5980AF,color:#17365D
-    classDef decision fill:#FFF2D8,stroke:#C08932,color:#533810
-    class U,R lead
-    class B,C,D review
-    class I,S,F action
-    class V decision
+flowchart LR
+    accTitle: Implementation and final review
+    accDescr: You work with the orchestrator, who coordinates implementers and two independent reviewers. One checks correctness and tests. The other checks code quality and design.
+    U[You] <--> O[Orchestrator]
+    O <--> I[Implementers]
+    O <--> C[Correctness reviewer]
+    O <--> Q[Code quality reviewer]
 ```
 
 For changes to behavior, shared logic or design, the orchestrator starts two fresh reviewers when delegation is allowed and available. They begin without the implementation conversation. Each records expectations and counterexamples before seeing the change. They then review independently.
