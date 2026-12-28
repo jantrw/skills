@@ -1,5 +1,11 @@
 # ai-toolkit
 
+## 0.9.2
+
+### Patch Changes
+
+- 3104579: Show `agent-maxxing` in the Codex skill list while keeping session reviews opt-in.
+
 ## 0.9.1
 
 ### Patch Changes
