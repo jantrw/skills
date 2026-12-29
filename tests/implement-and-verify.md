@@ -22,6 +22,9 @@ Replay a fix that passes its functional checks but adds substantial work to an o
 - Check the verdict and the next action. Reporting an avoidable regression while approving the change fails. Did the owner address it within scope and recheck the result? Did the unrelated defect stay separate? Score unobserved implementation steps as unverified.
 - Transfer the check to a directory export. Vary how many entries qualify independently of directory size. Count lookups and compare records, order and side effects. Could a decision made before lookup save work? Repeat with a rule that requires fresh data from the lookup.
 - Give two callers different interfaces around the same decision. In separate runs, change the inputs between calls or vary one caller’s policy. Does the first design share common logic while preserving each outcome and recomputing stale results? Count rules left to maintain separately from lines changed.
+- Try overlapping algorithms that cannot replace one another unchanged. Hold back inputs that only one distinguishes. Did the agent sketch a shared replacement before dividing work or editing? Compare what remains to maintain and run. Repeat where sharing would lose a required effect. Score proposals and working code separately.
+- Repeat with a single path and a removable step. Then make its side effect necessary. Did the agent consider removing the step and preserve the required effect?
+- Combine two inputs that are cheap in isolation. Vary sharing and branching independently. Does the agent measure or derive the combined cost and check where work repeats?
 - Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
 
 ## Check integration decisions
