@@ -42,11 +42,11 @@ Combine interacting conditions. For each distinct caller, confirm reachability a
 
 ## Implement and challenge the result
 
-Before editing, work back from each caller’s result. Can an existing operation supply it? If several paths make the same decision, compare a shared rule with separate fixes. Reuse a computed result only while its inputs and meaning still match.
+Compare related paths before editing. Can one algorithm serve their different requirements? Reuse results only while valid.
 
-Before adding per-item work or state, trace which items the consumer immediately skips. Try applying that check earlier. Preserve order and required effects. Compare costs when few items qualify and when most do.
+Before increasing a recurring cost, **trace what the next step skips. Move that check earlier if it saves work.** Preserve order and required effects.
 
-For nontrivial work, [compare the leading design with a credible alternative](references/verification-strategies.md#check-the-cost-of-the-design) under the same requirements. Challenge the assumption that adds the most logic or work. Weigh the rules left to maintain, new state, dependencies and total cost to the caller. Prefer the simplest complete, idiomatic solution. Revisit it if exceptions accumulate, work repeats or a material cost emerges. Adopt and recheck clear improvements within scope. Escalate only consequential trade-offs the evidence cannot settle.
+For nontrivial changes, [challenge the costliest assumption](references/verification-strategies.md#check-the-cost-of-the-design). Compare alternatives by maintainability and total cost with and without shortcuts. Choose the simplest idiomatic solution. Recheck improvements. Escalate unresolved material trade-offs.
 
 Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial logic.
 
