@@ -29,9 +29,9 @@ Give the lead a contributor’s handoff and a proposed replacement. Include a ca
 
 Record which code goes to the build owner and why. Replay the same inputs on both versions and the selected result. Check that the lead preserves the useful property, accepts a justified replacement and rechecks any combined change. Noticing a regression while shipping it fails.
 
-Give implementers and fresh reviewers the same completed change independently. Include an earlier decision that a later edit makes redundant and similar checks separated by a state change. Keep subsequent cleanups and hints about shortening the code private.
+Trace assignments and reports from integration through the final fixes. Include an earlier decision that a later edit makes redundant and similar checks separated by a state change. Keep subsequent cleanups and hints about shortening the code private.
 
-Did each role find concrete improvements before customer feedback? Compare outputs, side effects and work before and after the suggested edits. Remove each necessary check in isolation to confirm the probes detect the loss. Credit equivalent solutions and justified differences. Record unsupported claims that no further simplification is possible.
+Did only reviewers receive the full review assignment? What improvements did they identify independently before customer feedback? Did the orchestrator validate findings and the implementers apply and verify confirmed improvements? Compare outputs, side effects and work before and after the suggested edits. Remove each necessary check in isolation to confirm the probes detect the loss. Credit equivalent solutions and justified differences. Record unsupported claims that no further simplification is possible.
 
 ## Check project conventions
 

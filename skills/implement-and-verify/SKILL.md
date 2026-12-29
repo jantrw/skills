@@ -47,13 +47,15 @@ Run a focused failing check first where feasible. Preserve baseline cases for be
 
 ## Final review
 
-Review the integrated diff, including pending files, before delivery. For changes to behavior, shared logic or design, use two fresh reviewers when authorized and available. Assign one domain reviewer and one technical reviewer. A single available reviewer covers both roles. For mechanical edits or unavailable delegation, check both perspectives locally.
+Keep implementation and final review assignments separate. Reviewers examine the integrated diff, including pending files, before delivery. For changes to behavior, shared logic or design, use two fresh reviewers when authorized and available. Assign one domain reviewer and one technical reviewer. A single available reviewer covers both roles. For mechanical edits or unavailable delegation, check both perspectives locally.
 
 Exclude the implementation conversation. Give reviewers the request, constraints, permissions and separate baseline copies. Collect all predictions first. Then send the same change and tests with each reviewer's [assignment](references/reviewer-prompt.md#review-roles). Reviewers report independently. Replace exposed reviewers where possible or disclose shared context.
 
-After integration, implementers and reviewers independently revisit the full change for simplifications, including earlier edits. Trace each decision to its effects. Can branches share one decision, repeated work or state disappear, or a later addition replace a helper? Preserve behavior, clarity and encapsulation. Fewer lines alone prove nothing. Implementers apply and recheck clear improvements. Reviewers report concrete alternatives and any trade-offs. Limit claims about further simplification to the alternatives checked.
+Reviewers independently check the full change for simplifications, including earlier edits. Trace each decision to its effects. Can branches share one decision, repeated work or state disappear, or a later addition replace a helper? Preserve behavior, clarity and encapsulation. Fewer lines alone prove nothing. Reviewers report concrete alternatives and any trade-offs. Limit claims about further simplification to the alternatives checked.
 
-Validate findings and resolve disagreements against requirements or reproducers. Check correctness, security, privacy and error handling. Can a special case, dependency or test setup disappear without losing coverage?
+Reviewers check correctness, security, privacy and error handling. Can a special case, dependency or test setup disappear without losing coverage?
+
+The orchestrator validates findings and resolves disagreements against requirements or reproducers. Implementers apply and verify confirmed improvements.
 
 Compare both reports with the contract, observations and diff. Did each probe reach the intended decision? Which roles or transformations are still untested? Which steps did setup perform or prevent? Return gaps to the owner and test missing interactions. Rerun affected checks. For material fixes request a focused recheck or recheck locally. Verify project checks ran and inspect skips. Stop before repeating evidence, expanding scope or changing only style.
 

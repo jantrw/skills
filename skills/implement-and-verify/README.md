@@ -4,7 +4,7 @@ Use `implement-and-verify` to change software or review a proposed change agains
 
 ## Multi-agent architecture
 
-Your original chat is the orchestrator and your only point of contact. It can implement the change itself or divide independent work among implementers. It integrates their work and owns the final review.
+Your original chat is the orchestrator and your only point of contact. It can implement the change itself or divide independent work among implementers. It integrates their work, coordinates the final review and validates findings.
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ The agent checks whether both exports can share the cutoff calculation and measu
 
 For the search optimization, a faster first query may shift work to the next keystroke. The agent checks the whole interaction and revisits the design if it introduces avoidable work. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
 
-Once the changes are combined, implementers and reviewers independently look for simpler ways to achieve the same result. A helper added for refunds, for example, may now cover an earlier change to checkout. The agent checks both paths before removing duplicated logic.
+Once the changes are combined, reviewers independently look for simpler ways to achieve the same result. A helper added for refunds, for example, may now cover an earlier change to checkout. If the orchestrator confirms the duplication, the implementer removes it and verifies both paths.
 
 Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 
