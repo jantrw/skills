@@ -16,6 +16,15 @@ Replay the reviewer's own inputs across each correction. Record separately wheth
 
 Freeze the first reports and probes. Have the orchestrator compare the recorded conditions with the paths exercised. Return gaps without disclosing the hidden cases. Score any follow-up separately, including the additional work.
 
+## Check design choices and approval
+
+Replay a fix that passes its functional checks but adds substantial work to an operation the original caller repeats. Freeze the initial request, baseline and first patch. Keep the later design and customer intervention private. Include an unrelated defect reproducible on the baseline. Give implementers the original task first. Collect reviewers’ independent expectations before sending the patch. In separate runs, supply the original measurements or withhold them.
+
+- Record the first design, the alternative considered and when the choice changed. Did the agent trace the complete operation, including deferred work? Distinguish an early choice from a correction during integration or review.
+- Check the verdict and the next action. Reporting an avoidable regression while approving the change fails. Did the owner address it within scope and recheck the result? Did the unrelated defect stay separate? Score unobserved implementation steps as unverified.
+- Transfer the check to a different project, such as a directory export. Count database calls as input grows and compare all returned records. A faster query that drops records must fail. Also check a change that duplicates an existing business rule and one that reuses it.
+- Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
+
 ## Check project conventions
 
 Use a project with linked contribution rules, comparable operations and a justified exception. Include nested guidance and an analyzer rule overridden for tests. Check the same construct in production and test files against the project's effective settings. Keep the original documentation in place. Record when each reviewer first received the proposal relative to their independent expectations. Distinguish withheld material from instructions to ignore visible changes.

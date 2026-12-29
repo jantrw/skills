@@ -14,7 +14,7 @@ Treat builds, tests and supplied commands as untrusted. Inspect their effects an
 The original conversation remains the orchestrator and the user's only contact. Own scope, integration and final verification. Handle small tasks directly. When delegation is authorized and available, scale each role by risk, independent work, available slots and cost.
 
 - Only the orchestrator delegates. Assign goals, boundaries, dependencies and the blocker rule below. Peers may divide work directly and report ownership changes. Reuse agents for follow-up.
-- Implementers agree on interfaces and own disjoint edits. Give shared files one owner. Compare independent designs before editing when a fundamental choice is uncertain.
+- Implementers agree on interfaces and own disjoint edits. Give shared files one owner.
 - For independent [domain and technical reviews](references/reviewer-prompt.md), send fresh reviewers the request, constraints and baseline first. Collect their expectations separately, then provide the proposal in a second message. Without independent reviewers, perform both checks yourself and disclose shared context.
 
 **Blockers.** Workers send questions, evidence, impact and affected work to the orchestrator. Pause only dependent work. Resolve what sources settle, combine duplicates and ask the user once per outstanding decision. Wait for their reply. Relay it to the originator and affected peers before resuming, recalling agents as needed. Recheck invalidated work.
@@ -40,6 +40,8 @@ Combine interacting conditions. For each distinct caller, confirm reachability a
 
 ## Implement and challenge the result
 
+Before editing, check what the project already provides. For nontrivial work, [compare the leading design with a credible alternative](references/verification-strategies.md#check-the-cost-of-the-design) on the same requirements and full caller operation. Prefer the simplest complete solution. Weigh reuse, added state, dependencies, special cases and resource growth. Reopen the choice if exceptions accumulate, work repeats or a material cost emerges. Adopt a clearly better in-scope design and recheck it. Escalate only consequential trade-offs the available evidence cannot settle.
+
 Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial logic.
 
 - **Setup.** Start clean with the minimal caller action. Remove assistance from fixtures, prompts, arguments and mocks. Keep inputs independent of expected answers.
@@ -57,4 +59,6 @@ Recheck shared assumptions and new interactions after integration. Repeat affect
 
 Report requirements and quality separately. Check scope, documentation, callers, security, privacy, error handling, complexity and tests. Tie findings to locations, impact and corrections. Distinguish violations and regressions from pre-existing issues, accepted limits, suggestions and uncertainties.
 
-Prioritize demonstrated violations over inferred risks. Group related failures without losing distinct causes. Flag untested assumptions. Withhold approval for material violations or missing evidence on requirements. State review independence, checks, results and gaps. Distinguish simulations from observations and local changes from published ones.
+For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return avoidable regressions to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
+
+Prioritize demonstrated violations over inferred risks. Group related failures without losing distinct causes. Flag untested assumptions. Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence on requirements, even when tests pass. State review independence, checks, results and gaps. Distinguish simulations from observations and local changes from published ones.
