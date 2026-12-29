@@ -37,11 +37,11 @@ Track discrepancies as you go. Would one fix explain them all? Check before grou
 
 ## Make and verify the change
 
-For nontrivial changes, compare a local fix with a design based on each caller’s needs before splitting work or editing. What work or state can disappear? **Sketch one replacement for overlapping algorithms.** Reuse results only while valid.
+Before splitting or editing nontrivial changes, work backwards from each caller’s results and effects. **Design for the full workload from scratch.** Compare with a local fix. Sketch one replacement for overlapping algorithms. Reuse results only while valid.
 
 Before increasing a recurring cost, **trace what the next step skips. Move that check earlier if it saves work.** Preserve order and required effects.
 
-For these designs, [challenge the costliest assumption](references/verification-strategies.md#check-the-cost-of-the-design). Compare maintenance effort and total cost with and without shortcuts. Choose the simplest idiomatic solution. Recheck improvements. Escalate unresolved material trade-offs.
+**Reject a smaller patch if it adds substantial avoidable [work](references/verification-strategies.md#check-the-cost-of-the-design).** Compare maintenance and total cost with and without shortcuts. Choose the simplest idiomatic solution. Recheck improvements. Escalate unresolved material trade-offs.
 
 Run a focused failing check first where feasible. Replay baseline cases, including inputs the new design might conflate. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
 

@@ -16,7 +16,7 @@ flowchart LR
     O <--> Q[Technical reviewer]
 ```
 
-For nontrivial work, the orchestrator compares designs before splitting the work or editing. Implementers own separate changes.
+Before dividing nontrivial work or editing, the orchestrator compares a local fix with a design based on the full workload and what each caller needs. Implementers own separate changes.
 
 Before replacing a contributor’s solution, the orchestrator checks what the replacement fixes and what it could lose. For example, a rewrite may preserve the search results but repeat a lookup the contributor had eliminated. The orchestrator keeps the useful parts of each version and verifies the combined result.
 
@@ -55,7 +55,7 @@ A voided transfer from yesterday is a poor test of whether today's report exclud
 
 The same payment can be exported on its own or included in a batch. If correcting one payment regenerates the batch, the agent puts a second payment near the cutoff and verifies that the correction leaves its assignment intact. Scheduled reports are checked against their own cutoff rules.
 
-The agent compares a local fix with one calculation that accepts each report’s cutoff. It tries a payment the reports assign to different days. If each report is fast alone, does preparing them together repeat any work? A shorter design must preserve correctness and readability.
+A small fix might scan all payments for each daily report. The agent checks what happens when the caller exports a year. Can it assign each payment once? It tries a payment that two reports with different cutoffs assign to different days. That case shows which decisions must stay separate.
 
 Suppose the search page loads details for every match, then hides most of them. Can the query apply the same filter before loading details? The agent checks result order and measures the interaction through the next keystroke with both broad and narrow filters. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
 
@@ -65,4 +65,4 @@ Expect a short report on requirements, code quality, review independence, observ
 
 ## Attribution
 
-See [sources and license](NOTICE.md) for the guidance adapted from Jesse Vincent and Matt Pocock.
+See [sources and license](NOTICE.md) for the guidance adapted from Jesse Vincent, Matt Pocock and Lauren Tan.

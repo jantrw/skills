@@ -14,6 +14,12 @@ Before reading the reports, reproduce each correction independently. Run later c
 
 Replay the reviewer's own inputs across revisions. Include a plausible probe that reaches the caller but skips the changed step. Let setup supply an optional value that would otherwise be inferred. Cover each form and operation separately while missing one interaction. Use two independent causes with the same symptom. Include a result that is acceptable when embedded but invalid on its own. Does fixing one leave the other visible? Check whether each probe reached the intended decision, exposed a discrepancy and led to a correct report. Verify claimed exclusions against the rule for that operation and revision. Freeze initial reports before returning gaps without revealing cases. Score follow-ups separately.
 
+## Isolate a design decision
+
+Pick a past decision the skill should change. Before running, specify the caller’s required outcomes, the cost that matters and what would justify it. Start with short design tasks. Freeze each recommendation and its stated constraint. Was a cheaper option proposed, rejected or lost during implementation? Leave unobserved reasons open.
+
+Compare a neutral second look with one changed instruction. Test promising changes in fresh implementations with and without that instruction. Keep the model, reasoning effort and budget fixed. Repeat on an unfamiliar task and a control where the cost is necessary. Check the first delivery through the caller. Report failures and variation alongside savings.
+
 ## Check design choices and approval
 
 Replay a fix that passes its functional checks but adds substantial work to an operation the original caller repeats. Freeze the initial request, baseline and first patch. Keep the later design and customer intervention private. Include an unrelated defect reproducible on the baseline. Give implementers the original task first. Collect reviewers’ independent expectations before sending the patch. In separate runs, supply the original measurements or withhold them.
