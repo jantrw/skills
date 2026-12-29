@@ -1,39 +1,35 @@
 # Verification strategies
 
-Select the checks that distinguish competing explanations. Begin with the highest consequence of a wrong assumption. Stop expanding a test family when further variants exercise the same decision and no material risk remains unexplained.
+Choose checks that distinguish competing explanations.
 
 ## Check the model independently
 
-Write down the decision the software must make and the evidence it uses. Try to make that evidence ambiguous. Can two inputs share the same visible property yet require opposite decisions? Can two different inputs represent the same thing?
+Challenge inferences from names, types or signatures. Find real operations with similar interfaces but different effects, including external implementations the code cannot inspect. For example, are two equal values independent or do they share state?
 
-For a complex decision, compare small cases with an independent authority such as a runtime observation, a documented worked example or a simple exhaustive calculation. Build that reference from the contract. Sharing the production parser, normalization, cache or decision rule can reproduce its mistake. A previous release can show a change in behavior but cannot settle a disputed requirement.
+Check a small case against a documented calculation, an independent implementation of the rule or an observed effect. An earlier release shows behavior but cannot settle a disputed requirement. For approximations establish permitted error and direction. Keep unknown, absent and disproved outcomes distinct where they have different effects.
 
-Follow the evidence in both directions. Could the test pass if production and the expected value were wrong together? Could a correct implementation fail because the test requires the author's approach? Check the disputed effect directly at the public boundary. For a relation between outputs, anchor one result independently and [vary the input](#vary-the-inputs-systematically) to rule out a constant result where the contract requires a change.
-
-Inspect existing tests as well as additions. Two implementations in different files can make the same conceptual mistake. Find a case where that model and the contract predict different observations. If a shared component is unavoidable, verify its relevant behavior separately or state exactly what remains unproven.
-
-For approximate behavior, establish which errors are permitted and in which direction. Keep unknown, absent and disproved outcomes distinct where they have different effects. Report uncertainty if the contract leaves a consequential choice open.
+Trace both sides of assertions. A shared parser, normalization step or cache can make two wrong results agree. If sharing is unavoidable, check the operation independently or identify the gap. Remove setup that would supply an effect the system should produce.
 
 ## Vary the inputs systematically
 
-Use metamorphic testing when relationships between outcomes are easier to derive than every expected result.
+For each [material outcome](../SKILL.md#trace-each-material-outcome), check actual inputs and helper defaults. A property can vary across the suite while staying fixed in every relevant case.
 
-1. Pick a verified starting case. Derive independent dimensions from the supported input language, state transitions or public interface. Include prior state where relevant.
-2. Keep the underlying meaning fixed. Change its representation, surrounding context or route through the system one at a time. Verify equivalent results at the caller. Then change one meaningful property and predict which result should differ.
-3. Combine dimensions that converge on the same decision, especially when one changes how another is interpreted. Prefer one revealing interaction over an exhaustive product. Reduce any failure to the smallest case that still reaches the decision.
+- Hold meaning fixed and change a misleading clue. Then change meaning while keeping the clue. Predict both outcomes independently. If a pairing is invalid, find the closest legal distinction.
+- For transformations consider silent reinterpretation and outright rejection. Try each sensitive form before, inside and after the rewrite where relevant. Check the reader's rules for when that form becomes ordinary data. Remove optional context on either side. Let another operation rewrite the neighbor even when the outer operation is skipped. Read the result again.
+- Check order, duplication and omitted results, including behavior after success or failure.
 
-Cross-check at least one result independently when all variants could share a mistake. For generated cases, record the seed or a minimal reproducer and bound the work.
+Before another batch, compare predictions, observations and first differing decisions. If two failures look alike, vary their triggers separately. Drop redundant probes. Keep a reproducer.
 
 ## Trace the effects of shared changes
 
-Find direct callers and indirect entry points such as adapters or registrations. Group them by what they rely on. For each materially different use, compare the same inputs and initial state on the baseline and candidate. Check both newly included and newly excluded cases. Follow changed routing into existing fallback logic and verify that its assumptions hold for the new inputs.
+Follow changes in routing into existing fallbacks. Check what each step received and produced. Could a later step hide a missing effect behind an apparently correct final result?
 
-Separate a required process from its output. If a specific operation is part of the contract, observe it without triggering it from the test. Try bypassing it while preserving the apparent result. If only the outcome is required, a different valid implementation should still pass.
+When a counterexample breaks an assumption, look for the same dependency in alternative implementations, even where no code is shared. Test the assumption at the public boundary of each affected route. Confirm legitimate exceptions from the applicable requirements.
 
 ## Check the cost of the design
 
-Analyze each relevant loop and recursive subroutine separately. A bounded outer traversal can hide repeated work inside one step. Estimate distinct states, visits per state, intermediate sizes and what guarantees termination. Locate the first point that can exceed the intended bound. Include creating, copying, merging and comparing values before a limit or cache takes effect.
+Identify what stops repeated work. For each loop or traversal, compare total visits with distinct states. When possible, combine branching and cycles. Trace what gets recomputed on each path, especially when partial results cannot be reused. If counters are unavailable, derive how visits grow with each additional choice.
 
-Use disposable processes with time and memory limits. Start small and stop once the trend or a violation is clear. Vary depth, branching, repeated work and state size independently where relevant. Contrast repeated dependencies with independent work of comparable size. Compare work counts or peak memory as well as elapsed time. Check whether equivalent work arriving via different routes is reused and whether distinct contexts are incorrectly merged.
+Bound time and memory. Compare cold and warm runs. Vary depth, branching, sharing and state size independently. Measure work before a limit takes effect. Verify that reuse preserves meaningful differences.
 
-At a cutoff, compare results just below, at and above the boundary against the independent reference. Check what information is lost, how callers handle partial results and whether valid outcomes silently disappear. If the design trades precision for cost, establish whether that trade is allowed before accepting it.
+Check just below, at and above each cutoff in the required units. Trace missing or partial results to callers. Confirm any loss of precision is permitted.

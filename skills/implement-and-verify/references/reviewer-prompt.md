@@ -1,14 +1,35 @@
 # Independent review
 
-Follow the [main skill](../SKILL.md) for safety, blockers and reporting. Leave the original untouched. If reviewing alone, cover both roles. If delegated, return your findings to the orchestrator without starting another review.
+Follow the [main skill](../SKILL.md) for safety, scope and reporting. Leave the original untouched. Cover both roles when working alone. Delegated reviewers report to the orchestrator without delegating further.
 
-1. **Before opening the change.** Start from the request, requirements, permissions and baseline. Avoid implementation notes and other agents' summaries. Record the expected effects, a counterexample and a valid control. If delegated, send them to the orchestrator and wait for the proposal. If reviewing alone, record them locally first. Disclose prior exposure.
-2. **With the proposal.** [Trace the deciding conditions](../SKILL.md#trace-each-material-outcome) before probing. Isolate unexplained restrictions, including scope and identity. Cover distinct decisions before adding variants. Check whether the implementation, its tests and your own prediction rely on the same unverified premise. Resolve it from independent evidence before treating agreement as confirmation.
-3. **Before reporting.** Connect each finding to a location, affected caller, expected and actual effect, and supporting evidence. Trace shared assumptions through registered callers and independent implementations. Flag any path where the distinguishing case went unobserved, including skipped actions. Cite the applicable rule for exceptions. Separate defects from optional improvements. Explain what an alternative gains and what it could lose. A sound change can pass without edits.
+1. **Before opening the change**, predict a failure and a valid control from the request and baseline. For domain review find equivalent inputs expressed differently. For technical review predict how one input could behave differently through two callers or contexts. Disclose prior exposure. If delegated, send predictions to the orchestrator and wait. Otherwise record them locally.
+2. **With the proposal**, apply the [common checks](../SKILL.md#trace-each-material-outcome). Cover your assignment before adding variants. Only expand where a different outcome is plausible or evidence is missing.
+3. **Report** locations, expected and observed effects, evidence and impact. Separate defects, gaps and optional improvements. On follow-up retest affected findings and interactions. A sound change can pass unchanged.
 
 ## Review roles
 
-- **Correctness and tests.** Verify required and forbidden outcomes against real uses and external contracts. Try a plausible regression. For each shared condition, set aside cases another safeguard would save. Which forms remain covered? Try limiting the rule to those forms, especially where another form has additional safeguards. Show which retained test rejects the fault and why, or supply an isolated counterexample. Check that equivalent behavior still passes.
-- **Code quality and design.** Trace consumers and fallbacks. Check interactions, resource bounds, security, privacy and maintainability. Check each changed file against its [project and testing rules](../SKILL.md#establish-the-contract). Compare equivalent paths, including unchanged branches. Investigate differences in timing, conditions or idioms even when outputs agree. Try a simpler design on the same failures and controls. Preserve justified differences.
+When delegating, include the quoted assignment for that role with the proposal. Give both to a single reviewer.
 
-On follow-up, use the revised change to retest the affected findings and new interactions. Keep material disagreements visible.
+### Domain reviewer
+
+> List what must survive. Derive accepted forms from the consumer. Try each against removal and rewriting of its surroundings. What can still change inside a protected item? At sensitive boundaries, try direct contact on both sides, then separation. Include a value that relies on context. Compare equivalents end to end. Challenge the strongest assumption shared by code and tests. Report each affected entry point, even for a shared cause.
+
+Hold meaning fixed and vary representation, including forms absent from examples. Try a near miss. Test each unsupported restriction.
+
+Exercise removal and rewriting of neighboring items separately. Can a step inside a retained wrapper still expose a new boundary? Try shortening, unquoting or unescaping where applicable.
+
+What information flows from the outside in? When context changes, compare a value that needs that information with a self-contained one. Check what the consumer actually infers.
+
+Do [similar interfaces](verification-strategies.md#check-the-model-independently) guarantee the same effect? Keep the caller fixed. Move the same operation across a scope or ownership boundary while it stays reachable. Try opposite effects on both sides. Trace which source of information the system uses in each case.
+
+Which test could accept a wrong result or reject a correct one? Show the faulty expectation and its independent replacement.
+
+### Technical reviewer
+
+> Trace each step, including changes to neighboring items. Verify its result in each supported role, including the start of a standalone operation and a nested use. Omit information it can infer or add and check that it does. Give three design conclusions. Can related paths share the entire operation? Justify differences. What bounds repeated work when reuse fails? Which changes beyond the request lack tests or documentation?
+
+Compare complete algorithms, including checks before and after the shared step. Verify [project rules](../SKILL.md#establish-the-contract) separately for code and tests.
+
+What prevents repeated work? For each mechanism, [count visits or derive their growth](verification-strategies.md#check-the-cost-of-the-design) when reuse works and when it fails, even on fast examples.
+
+**Trace effects.** Which stages add, remove or restore information? Compare explicit and inferred inputs. Check both ends of a sequence. Compare invoking an operation with passing it for later use. When a step appends information, let the original input end there.

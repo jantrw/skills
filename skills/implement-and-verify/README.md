@@ -9,19 +9,19 @@ Your original chat is the orchestrator and your only point of contact. It can im
 ```mermaid
 flowchart LR
     accTitle: Implementation and final review
-    accDescr: You work with the orchestrator, who coordinates implementers and two independent reviewers. One checks correctness and tests. The other checks code quality and design.
+    accDescr: You work with the orchestrator, who coordinates implementers and two independent reviewers. The domain reviewer checks accepted forms and test expectations. The technical reviewer checks uses, side effects and design.
     U[You] <--> O[Orchestrator]
     O <--> I[Implementers]
-    O <--> C[Correctness reviewer]
-    O <--> Q[Code quality reviewer]
+    O <--> C[Domain reviewer]
+    O <--> Q[Technical reviewer]
 ```
 
-For changes to behavior, shared logic or design, the orchestrator starts two fresh reviewers when delegation is allowed and available. They begin without the implementation conversation. Each records expectations and counterexamples before seeing the change. They then review independently.
+For changes to behavior, shared logic or design, the orchestrator starts two fresh reviewers when delegation is allowed and available. They begin without the implementation conversation. Before seeing the change, one compares equivalent inputs and the other follows the same input through different callers or contexts. They then receive the same change with separate assignments and report independently.
 
-- **Correctness and tests.** One reviewer checks what callers receive and tries to expose mistakes the code and tests could share.
-- **Code quality and design.** The other looks for a simpler implementation and checks the tradeoffs for safety, readability and cost.
+- **Domain reviewer.** Which inputs does the contract allow? Could the code and tests share an incorrect assumption?
+- **Technical reviewer.** Which decisions can be shared? What else does the operation affect? Are those changes intended, documented and tested?
 
-The orchestrator verifies the findings and keeps changes with a concrete benefit. After a material fix, the relevant reviewer rechecks the affected paths. A sound change can pass without edits.
+The orchestrator checks for gaps. If a test prepares a file the job should create, the agent starts the job in a clean directory and verifies the file and its contents. Two failures count as one cause only if the same correction explains both. Material fixes get a focused recheck. A sound change can pass unchanged.
 
 One available reviewer can cover both roles. For mechanical edits or when independent review is unavailable, the orchestrator checks both perspectives locally and tells you how the review was performed.
 
@@ -43,17 +43,17 @@ Describe the outcome or symptom. Include a relevant specification or reproducer 
 
 ## What gets verified
 
-In the invoice example, a test that uses the exporter's date conversion to select expected payments could repeat the same mistake. The agent uses the reporting policy to predict which payment IDs belong to each day, then checks the exported entries on both sides of the cutoff.
+For the invoice export, the agent predicts payment IDs from the reporting policy. Reusing the exporter's date conversion could make the test repeat the bug. If exporting should refresh the data, the test starts with stale data and calls the export. Refreshing it during setup would hide a missing refresh.
 
-Suppose reports exclude voided payments and payments outside the reporting day. Tests cover a voided card payment today and a voided bank transfer yesterday. Both pass even if the exporter checks for voids only on cards. The agent tries a voided transfer today alongside a valid transfer of the same amount and checks the exported IDs.
+Suppose the importer accepts local times and times with an explicit offset. Every example with an offset falls at noon. A faulty exporter that ignores offsets may still pass. The agent represents one instant near midnight both ways, choosing an offset that puts the displayed date on the other side of the reporting cutoff. It checks which report contains the payment, then moves the instant across the cutoff. The payment must appear exactly once, on the right day.
 
-The agent traces the shared decision to manual exports and scheduled reports. If a scheduled report should omit a payment, the agent checks that the valid transfer appears in that same report. A job that never ran could otherwise look correct.
+A voided transfer from yesterday is a poor test of whether today's report excludes voids. Its date alone would exclude it. The agent tries a voided transfer today alongside a valid one. Seeing the valid entry confirms that the job ran.
 
-The agent considers simpler designs and keeps a longer solution when it protects required behavior, makes the rule easier to understand or avoids costly work. It asks for a decision when the available evidence leaves a consequential choice open.
+The same payment can be exported on its own or included in a batch. If correcting one payment regenerates the batch, the agent puts a second payment near the cutoff and verifies that the correction leaves its assignment intact. Scheduled reports are checked against their own cutoff rules.
 
-The agent checks which project instructions and analyzer settings apply to each changed file. A test directory, for example, may override a rule for production code. The agent also compares similar operations, including unchanged paths, and checks whether their contracts justify any differences.
+The agent checks whether both exports can share the cutoff calculation and measures how repeated work grows with the data. A shorter design must preserve correctness and readability. Expect a short report on requirements, code quality, review independence, checks and unresolved risks.
 
-Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
+See the [workflow](SKILL.md), [verification strategies](references/verification-strategies.md) and [independent review prompt](references/reviewer-prompt.md).
 
 ## Attribution
 
