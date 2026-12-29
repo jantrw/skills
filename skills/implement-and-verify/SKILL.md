@@ -23,7 +23,7 @@ Confirm the target, baseline, requirements and review feedback. Before studying 
 
 Follow `AGENTS.md`, `CONTRIBUTING.md`, `.editorconfig` and linked guidance from the root to each affected file. Check analyzer settings and local overrides for production and tests. Compare nearby examples. Distinguish requirements from conventions.
 
-Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. Measure optimizations on matched workloads and starting states.
+Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. Measure optimizations on matched workloads and starting states. **If a case exercises the change and works in both versions, compare recurring costs on it.**
 
 ## Trace each material outcome
 
