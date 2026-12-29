@@ -38,7 +38,7 @@ Include the scope and any relevant specification or reproducer. For a review, id
 
 The agent checks which project instructions and analyzer settings apply to each changed file. A test directory, for example, may override a rule for production code. The agent also compares similar operations, including unchanged paths, and checks whether their contracts justify any differences.
 
-For the search optimization, a faster first query may shift work to the next keystroke. The agent checks the whole interaction and revisits the design if it introduces avoidable work. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
+Suppose the search page loads details for every match, then hides most of them. Can the query apply the same filter before loading details? The agent checks result order and measures the interaction through the next keystroke with both broad and narrow filters. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
 
 Once the changes are combined, implementers and reviewers independently look for simpler ways to achieve the same result. A helper added for refunds, for example, may now cover an earlier change to checkout. The agent checks both paths before removing duplicated logic.
 

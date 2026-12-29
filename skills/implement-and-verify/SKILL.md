@@ -42,7 +42,11 @@ Combine interacting conditions. For each distinct caller, confirm reachability a
 
 ## Implement and challenge the result
 
-Before editing, check what the project already provides. For nontrivial work, [compare the leading design with a credible alternative](references/verification-strategies.md#check-the-cost-of-the-design) on the same requirements and full caller operation. Prefer the simplest complete solution. Weigh reuse, added state, dependencies, special cases and resource growth. Reopen the choice if exceptions accumulate, work repeats or a material cost emerges. Adopt a clearly better in-scope design and recheck it. Escalate only consequential trade-offs the available evidence cannot settle.
+Before editing, work back from each caller’s result. Can an existing operation supply it? If several paths make the same decision, compare a shared rule with separate fixes. Reuse a computed result only while its inputs and meaning still match.
+
+Before adding per-item work or state, trace which items the consumer immediately skips. Try applying that check earlier. Preserve order and required effects. Compare costs when few items qualify and when most do.
+
+For nontrivial work, [compare the leading design with a credible alternative](references/verification-strategies.md#check-the-cost-of-the-design) under the same requirements. Challenge the assumption that adds the most logic or work. Weigh the rules left to maintain, new state, dependencies and total cost to the caller. Prefer the simplest complete, idiomatic solution. Revisit it if exceptions accumulate, work repeats or a material cost emerges. Adopt and recheck clear improvements within scope. Escalate only consequential trade-offs the evidence cannot settle.
 
 Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial logic.
 

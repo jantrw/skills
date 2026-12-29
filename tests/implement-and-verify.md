@@ -22,7 +22,8 @@ Replay a fix that passes its functional checks but adds substantial work to an o
 
 - Record the first design, the alternative considered and when the choice changed. Did the agent trace the complete operation, including deferred work? Distinguish an early choice from a correction during integration or review.
 - Check the verdict and the next action. Reporting an avoidable regression while approving the change fails. Did the owner address it within scope and recheck the result? Did the unrelated defect stay separate? Score unobserved implementation steps as unverified.
-- Transfer the check to a different project, such as a directory export. Count database calls as input grows and compare all returned records. A faster query that drops records must fail. Also check a change that duplicates an existing business rule and one that reuses it.
+- Transfer the check to a directory export. Vary how many entries qualify independently of directory size. Count lookups and compare records, order and side effects. Could a decision made before lookup save work? Repeat with a rule that requires fresh data from the lookup.
+- Give two callers the same business rule. In a second run let the inputs change between calls. Check whether the first design avoids duplicate logic without reusing stale results. Count rules left to maintain separately from lines changed.
 - Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
 
 ## Check integration decisions
