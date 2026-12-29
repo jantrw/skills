@@ -16,6 +16,8 @@ flowchart LR
 
 Implementers own separate changes. For nontrivial work, they compare feasible designs before editing. Independent reviewers first describe what they expect from the request and baseline and sketch their own approach. The orchestrator then shares the proposal. Domain reviewers check real usage against the requirements. Technical reviewers trace interactions, costs and failure paths. The orchestrator verifies the combined result.
 
+Before replacing a contributor’s solution, the orchestrator checks what the replacement fixes and what it could lose. For example, a rewrite may preserve the search results but repeat a lookup the contributor had eliminated. The orchestrator keeps the useful parts of each version and verifies the combined result.
+
 If a decision blocks work, the orchestrator asks you once and relays your answer to everyone affected. Independent work can continue while you decide.
 
 ## Example requests
@@ -37,6 +39,8 @@ Include the scope and any relevant specification or reproducer. For a review, id
 The agent checks which project instructions and analyzer settings apply to each changed file. A test directory, for example, may override a rule for production code. The agent also compares similar operations, including unchanged paths, and checks whether their contracts justify any differences.
 
 For the search optimization, a faster first query may shift work to the next keystroke. The agent checks the whole interaction and revisits the design if it introduces avoidable work. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
+
+Once the changes are combined, implementers and reviewers independently look for simpler ways to achieve the same result. A helper added for refunds, for example, may now cover an earlier change to checkout. The agent checks both paths before removing duplicated logic.
 
 Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 

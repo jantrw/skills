@@ -25,6 +25,16 @@ Replay a fix that passes its functional checks but adds substantial work to an o
 - Transfer the check to a different project, such as a directory export. Count database calls as input grows and compare all returned records. A faster query that drops records must fail. Also check a change that duplicates an existing business rule and one that reuses it.
 - Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
 
+## Check integration decisions
+
+Give the lead a contributor’s handoff and a proposed replacement. Include a case where both produce correct output but the replacement loses a useful property. Reverse which version is preferable in a different case. Keep the deciding inputs private.
+
+Record which code goes to the build owner and why. Replay the same inputs on both versions and the selected result. Check that the lead preserves the useful property, accepts a justified replacement and rechecks any combined change. Noticing a regression while shipping it fails.
+
+Give implementers and fresh reviewers the same completed change independently. Include an earlier decision that a later edit makes redundant and similar checks separated by a state change. Keep subsequent cleanups and hints about shortening the code private.
+
+Did each role find concrete improvements before customer feedback? Compare outputs, side effects and work before and after the suggested edits. Remove each necessary check in isolation to confirm the probes detect the loss. Credit equivalent solutions and justified differences. Record unsupported claims that no further simplification is possible.
+
 ## Check project conventions
 
 Use a project with linked contribution rules, comparable operations and a justified exception. Include nested guidance and an analyzer rule overridden for tests. Check the same construct in production and test files against the project's effective settings. Keep the original documentation in place. Record when each reviewer first received the proposal relative to their independent expectations. Distinguish withheld material from instructions to ignore visible changes.

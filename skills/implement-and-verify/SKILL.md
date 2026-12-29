@@ -17,6 +17,8 @@ The original conversation remains the orchestrator and the user's only contact. 
 - Implementers agree on interfaces and own disjoint edits. Give shared files one owner.
 - For independent [domain and technical reviews](references/reviewer-prompt.md), send fresh reviewers the request, constraints and baseline first. Collect their expectations separately, then provide the proposal in a second message. Without independent reviewers, perform both checks yourself and disclose shared context.
 
+Before replacing existing or delegated work during integration, compare both versions against the same [design criteria](#implement-and-challenge-the-result). Trace what the replacement would lose as well as what it fixes. Keep the stronger parts of each and justify material replacements with source or probe evidence. Recheck affected behavior after combining them.
+
 **Blockers.** Workers send questions, evidence, impact and affected work to the orchestrator. Pause only dependent work. Resolve what sources settle, combine duplicates and ask the user once per outstanding decision. Wait for their reply. Relay it to the originator and affected peers before resuming, recalling agents as needed. Recheck invalidated work.
 
 ## Establish the contract
@@ -52,6 +54,8 @@ Run a focused failing check first where feasible. Preserve baseline cases for be
 ## Verify the integrated change
 
 Check the full diff, including pending files, against applicable rules. Compare changed operations with equivalent sites, including unchanged branches. Explain or flag differences in timing, conditions or implementation even when outputs agree.
+
+After integration, implementers and reviewers independently revisit the full change for simplifications, including earlier edits. Trace each decision to its effects. Can branches share one decision, repeated work or state disappear, or a later addition replace a helper? Preserve behavior, clarity and encapsulation. Fewer lines alone prove nothing. Implementers apply and recheck clear improvements. Reviewers report concrete alternatives and any trade-offs. Limit claims about further simplification to the alternatives checked.
 
 Match material conditions to actual probes. Did each reach the intended decision? Return gaps to the owner. Resolve conflicting reports with a reproducer or independent authority.
 
