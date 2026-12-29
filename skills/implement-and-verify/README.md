@@ -16,7 +16,11 @@ flowchart LR
     O <--> Q[Technical reviewer]
 ```
 
-For changes to behavior, shared logic or design, the orchestrator starts two fresh reviewers when delegation is allowed and available. They begin without the implementation conversation. Before seeing the change, one compares equivalent inputs and the other follows the same input through different callers or contexts. They then receive the same change with separate assignments and report independently.
+Implementers own separate changes. For nontrivial work, they compare feasible designs before editing.
+
+Before replacing a contributor’s solution, the orchestrator checks what the replacement fixes and what it could lose. For example, a rewrite may preserve the search results but repeat a lookup the contributor had eliminated. The orchestrator keeps the useful parts of each version and verifies the combined result.
+
+For changes to behavior, shared logic or design, the orchestrator starts two fresh reviewers when delegation is allowed and available. They work from the request and baseline without seeing the implementation conversation. Each sketches an approach before seeing the change. One compares equivalent inputs and the other follows the same input through different callers or contexts. They then receive the same change with separate assignments and report independently.
 
 - **Domain reviewer.** Which inputs does the contract allow? Could the code and tests share an incorrect assumption?
 - **Technical reviewer.** Which decisions can be shared? What else does the operation affect? Are those changes intended, documented and tested?
@@ -51,9 +55,13 @@ A voided transfer from yesterday is a poor test of whether today's report exclud
 
 The same payment can be exported on its own or included in a batch. If correcting one payment regenerates the batch, the agent puts a second payment near the cutoff and verifies that the correction leaves its assignment intact. Scheduled reports are checked against their own cutoff rules.
 
-The agent checks whether both exports can share the cutoff calculation and measures how repeated work grows with the data. A shorter design must preserve correctness and readability. Expect a short report on requirements, code quality, review independence, checks and unresolved risks.
+The agent checks whether both exports can share the cutoff calculation and measures how repeated work grows with the data. A shorter design must preserve correctness and readability.
 
-See the [workflow](SKILL.md), [verification strategies](references/verification-strategies.md) and [independent review prompt](references/reviewer-prompt.md).
+For the search optimization, a faster first query may shift work to the next keystroke. The agent checks the whole interaction and revisits the design if it introduces avoidable work. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
+
+Once the changes are combined, implementers and reviewers independently look for simpler ways to achieve the same result. A helper added for refunds, for example, may now cover an earlier change to checkout. The agent checks both paths before removing duplicated logic.
+
+Expect a short report on requirements, code quality, review independence, observed results and unresolved risks. The [workflow](SKILL.md) includes [verification strategies](references/verification-strategies.md) for complex changes and an [independent review prompt](references/reviewer-prompt.md).
 
 ## Attribution
 

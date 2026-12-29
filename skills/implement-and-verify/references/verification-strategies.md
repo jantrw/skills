@@ -28,6 +28,8 @@ When a counterexample breaks an assumption, look for the same dependency in alte
 
 ## Check the cost of the design
 
+Use the cheapest evidence that can distinguish the designs. Trace a full operation through the caller, including repeated use and deferred work. If the choice still depends on uncertain behavior or cost, probe just that difference under comparable conditions. Avoid building a second implementation when the source or a small measurement already settles the choice.
+
 Identify what stops repeated work. For each loop or traversal, compare total visits with distinct states. When possible, combine branching and cycles. Trace what gets recomputed on each path, especially when partial results cannot be reused. If counters are unavailable, derive how visits grow with each additional choice.
 
 Bound time and memory. Compare cold and warm runs. Vary depth, branching, sharing and state size independently. Measure work before a limit takes effect. Verify that reuse preserves meaningful differences.

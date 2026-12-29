@@ -2,9 +2,9 @@
 
 Follow the [main skill](../SKILL.md) for safety, scope and reporting. Leave the original untouched. Cover both roles when working alone. Delegated reviewers report to the orchestrator without delegating further.
 
-1. **Before opening the change**, predict a failure and a valid control from the request and baseline. For domain review find equivalent inputs expressed differently. For technical review predict how one input could behave differently through two callers or contexts. Disclose prior exposure. If delegated, send predictions to the orchestrator and wait. Otherwise record them locally.
-2. **With the proposal**, apply the [common checks](../SKILL.md#trace-each-material-outcome). Cover your assignment before adding variants. Only expand where a different outcome is plausible or evidence is missing.
-3. **Report** locations, expected and observed effects, evidence and impact. Separate defects, gaps and optional improvements. On follow-up retest affected findings and interactions. A sound change can pass unchanged.
+1. **Before opening the change**, use only the request, constraints, permissions and baseline. Predict a failure and a valid control. For domain review find equivalent inputs expressed differently. For technical review predict how one input could behave differently through two callers or contexts. For nontrivial work, sketch your own simplest viable approach. Disclose prior exposure. If delegated, send predictions to the orchestrator and wait. Otherwise record them locally.
+2. **With the proposal**, apply the [common checks](../SKILL.md#trace-each-material-outcome). Cover your assignment before adding variants. Only expand where a different outcome is plausible or evidence is missing. Compare the proposal with your approach using the same [design criteria](../SKILL.md#make-and-verify-the-change). Independently [check the integrated result for simplifications](../SKILL.md#final-review), including opportunities created across edits. Substantiate any clearly better in-scope option.
+3. **Report** locations, expected and observed effects, evidence and impact. Separate defects, gaps and optional improvements. Establish what the change introduces or worsens and apply the [approval criteria](../SKILL.md#final-review). Return avoidable regressions and unresolved discrepancies to the orchestrator before approval. On follow-up retest affected findings and interactions. A sound change can pass unchanged.
 
 ## Review roles
 

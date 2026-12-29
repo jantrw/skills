@@ -1,5 +1,17 @@
 # ai-toolkit
 
+## 0.9.2
+
+### Patch Changes
+
+- 3104579: Show `agent-maxxing` in the Codex skill list while keeping session reviews opt-in.
+
+## 0.9.1
+
+### Patch Changes
+
+- fcc1215: Highlight planning questions, show the full goal where users confirm it and offer interactive choices again after clarification.
+
 ## 0.9.0
 
 ### Minor Changes

@@ -17,6 +17,8 @@ For every technical choice, explain what people will notice, what could go wrong
 
 Interview the user as a developer learning from a customer. Start with open questions about the problem as they experience it. Ask one question at a time and wait. Allow free text, corrections and “I don't know.”
 
+In chat, put the question alone in its own paragraph. Bold just the question when formatting is available. Do this for open questions and choices, even when a control also displays the question.
+
 After you know the idea, give each interview question a heading in the user's language. Number topics within the phase, starting at 1. When the user confirms a decision, first repeat its heading with ✓ and summarize that decision in one sentence. Leave open topics unmarked. Then introduce the next question under its own heading.
 
 > ## Phase 2.1 – Search by label ✓
@@ -25,11 +27,13 @@ After you know the idea, give each interview question a heading in the user's la
 >
 > ## Phase 2.2 – Search results
 >
-> What do staff need to see to find the bin?
+> **What do staff need to see to find the bin?**
 
-Across progress messages and the final reply, give each recap, recommendation and reason once. If you need a progress message after an answer, use the recap itself or describe only the work. Keep the customer's decision in the recap alone. If it already states the goal, ask for confirmation directly.
+Give each recap, recommendation and reason once. Use progress messages only for work updates. Keep the decision and everything needed to answer in the interview itself.
 
-For meaningful choices, show the topic and lettered options (A, B, C, …) in chat. Immediately ask the question in the built-in interactive choice tool with the same options in the same order. If the tool is waiting for input, end the turn there. Accept one reply by selection, letter or free text. Respect requests for another format.
+For each meaningful choice, including confirmation of a new or revised goal, show the topic, question and lettered options (A, B, C, …) in chat. Immediately call the built-in choice tool with the same options in the same order. Once the tool accepts the request, wait for the user's answer without sending a reminder, even if the call returns immediately.
+
+Accept a selection, letters or free text. If the user asks for clarification, answer and offer the open choice again through the tool. Respect the user's preferred format until they change it.
 
 Use keyboard-selectable controls with room for a custom answer. Use single-select for mutually exclusive options and multi-select for independent ones. If suitable controls are unavailable, ask the question in chat with the lettered options. Without multi-select, keep independent options together and accept several letters in one reply, such as A and C.
 
@@ -59,7 +63,11 @@ Accept additions and corrections to any earlier phase at any time. Skip routine 
 
 If you already know who has the problem, why it matters and what observable change would count as success, go straight to phase 2.
 
-Otherwise ask about the missing parts. If stuck, ask for a recent example. Restate the goal in the user's words with known constraints and exclusions. Ask for explicit confirmation. Incorporate corrections and repeat until confirmed. Ambiguity or leaving this to you keeps the interview open. If the user wants a separate intent statement, offer to save it to `docs/intent/<topic>.md` and write only with explicit permission.
+Otherwise ask about the missing parts. If stuck, ask for a recent example. Restate the complete goal in the user's words with known constraints and exclusions. Ask for explicit confirmation.
+
+In chat, put the goal in regular text immediately above the confirmation question. Let it serve as the recap when they coincide. In the choice tool, start the prompt with the goal and end with the question so the user can decide with chat hidden.
+
+Incorporate corrections and repeat until confirmed. Ambiguity or leaving this to you keeps the interview open. If the user wants a separate intent statement, offer to save it to `docs/intent/<topic>.md` and write only with explicit permission.
 
 ### 2. Shape the idea
 

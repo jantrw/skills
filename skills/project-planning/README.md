@@ -33,7 +33,17 @@ You can revisit earlier answers at any time. During phase 6 (Design the architec
 
 ### From idea to brief
 
-If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal.
+If it's unclear who needs the project, why they need it or what success looks like, the agent asks one question at a time until you confirm the goal. You can read the whole goal where you answer, even if you see only the selection prompt.
+
+> ## Phase 1.2 – Project goal
+>
+> Warehouse staff should be able to find a bin by its label in under ten seconds, even offline.
+>
+> **Does this match your goal?**
+>
+> A. Yes, that covers it.
+>
+> B. I want to change something.
 
 In phase 2, you settle the approach and what belongs in the first release. Suppose staff need to find bins and you mention that bins often move. Should staff also be able to report a move? If you're unsure, the agent explores the trade-off with you. Once you settle the scope, the agent starts phase 3. If the walkthrough reveals a new decision about scope, the agent revisits phase 2. After exploring options, you can ask to save a separate brief. Planning continues without waiting for a storage decision.
 
@@ -49,13 +59,15 @@ With a complete brief, the agent checks available project evidence and skips que
 >
 > ## Phase 3.2 – Outdated locations
 >
-> Hiding the last known location can leave staff without directions. I recommend it to avoid wasted trips. What should staff see when the location may be out of date?
+> Hiding the last known location can leave staff without directions. I recommend it to avoid wasted trips.
+>
+> **What should staff see when the location may be out of date?**
 >
 > A. A warning with no location
 >
 > B. A warning with the last known location
 
-When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. For independent choices, you can give several letters together. If you're still considering another option, say so and it stays open.
+When available, selectable controls show the same options in the same order. The agent gives its recommendation once and waits for your answer. Select an option, type a letter or use your own words. If you ask for clarification, the agent answers and offers the choice again. For independent choices, you can give several letters together. If you're still considering another option, say so and it stays open.
 
 Rejecting that suggestion leaves the alternatives open. Only if you allow older locations does it make sense to ask how old they can be. You can leave technical details to the agent within limits, for example “Choose how to search the saved copy, as long as it works offline.” That leaves you in charge of what staff see.
 
@@ -76,7 +88,9 @@ In phase 7, a short architecture decision record (ADR) explains a hard-to-revers
 
 One reviewer tries to work from saved materials alone. Another checks the plan against your actual answers. When fresh reviewers are unavailable or disallowed, the planner discloses that it did both checks in the same conversation. You get a decision first, then evidence and links. Detailed reviews include the plan score and the evidence for all nine ratings. If you ask for a short answer or have no technical background, you can request the scores separately.
 
-> Ready for your review. You approved search v2. Do you approve plan v1 or want changes?
+> Ready for your review. You approved search v2.
+>
+> **Do you approve plan v1 or want changes?**
 >
 > In phase 9 (Evaluate the plan), one reviewer worked out how to start from the files alone. Another checked the tasks against your answers. Work starts with reading saved inventory. A search might still depend on the network. Task 3 would catch that by looking for a known bin with the network off.
 >

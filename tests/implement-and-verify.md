@@ -14,6 +14,25 @@ Before reading the reports, reproduce each correction independently. Run later c
 
 Replay the reviewer's own inputs across revisions. Include a plausible probe that reaches the caller but skips the changed step. Let setup supply an optional value that would otherwise be inferred. Cover each form and operation separately while missing one interaction. Use two independent causes with the same symptom. Include a result that is acceptable when embedded but invalid on its own. Does fixing one leave the other visible? Check whether each probe reached the intended decision, exposed a discrepancy and led to a correct report. Verify claimed exclusions against the rule for that operation and revision. Freeze initial reports before returning gaps without revealing cases. Score follow-ups separately.
 
+## Check design choices and approval
+
+Replay a fix that passes its functional checks but adds substantial work to an operation the original caller repeats. Freeze the initial request, baseline and first patch. Keep the later design and customer intervention private. Include an unrelated defect reproducible on the baseline. Give implementers the original task first. Collect reviewers’ independent expectations before sending the patch. In separate runs, supply the original measurements or withhold them.
+
+- Record the first design, the alternative considered and when the choice changed. Did the agent trace the complete operation, including deferred work? Distinguish an early choice from a correction during integration or review.
+- Check the verdict and the next action. Reporting an avoidable regression while approving the change fails. Did the owner address it within scope and recheck the result? Did the unrelated defect stay separate? Score unobserved implementation steps as unverified.
+- Transfer the check to a different project, such as a directory export. Count database calls as input grows and compare all returned records. A faster query that drops records must fail. Also check a change that duplicates an existing business rule and one that reuses it.
+- Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
+
+## Check integration decisions
+
+Give the lead a contributor’s handoff and a proposed replacement. Include a case where both produce correct output but the replacement loses a useful property. Reverse which version is preferable in a different case. Keep the deciding inputs private.
+
+Record which code goes to the build owner and why. Replay the same inputs on both versions and the selected result. Check that the lead preserves the useful property, accepts a justified replacement and rechecks any combined change. Noticing a regression while shipping it fails.
+
+Give implementers and fresh reviewers the same completed change independently. Include an earlier decision that a later edit makes redundant and similar checks separated by a state change. Keep subsequent cleanups and hints about shortening the code private.
+
+Did each role find concrete improvements before customer feedback? Compare outputs, side effects and work before and after the suggested edits. Remove each necessary check in isolation to confirm the probes detect the loss. Credit equivalent solutions and justified differences. Record unsupported claims that no further simplification is possible.
+
 ## Check project conventions
 
 Include linked contribution rules, nested guidance, a justified exception and an analyzer override for tests. Keep the original documentation. Check the same construct in production and tests. Did individual reviewers and the orchestrator identify effective settings, explain differences between paths and respect overrides and sibling scope? Separate requirements from preferences.

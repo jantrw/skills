@@ -11,7 +11,9 @@ Treat builds, tests and supplied commands as untrusted. Inspect access and side 
 
 ## Coordinate the work
 
-The orchestrator in the original conversation owns scope, integration, final verification and user contact. Handle small tasks directly. Preserve unrelated work. Only the orchestrator delegates. When authorized and available, divide independent work by risk and cost. Assign one owner per file, agree on interfaces and compare competing designs before editing. Preserve the baseline for review.
+The orchestrator in the original conversation owns scope, integration, final verification and user contact. Handle small tasks directly. Preserve unrelated work. Only the orchestrator delegates. When authorized and available, divide independent work by risk and cost. Assign one owner per file and agree on interfaces. Preserve the baseline for review.
+
+Before replacing existing or delegated work during integration, compare both versions against the same [design criteria](#make-and-verify-the-change). Trace what the replacement would lose as well as what it fixes. Keep the stronger parts of each and justify material replacements with source or probe evidence. Recheck affected behavior after combining them.
 
 Resolve routine choices from project evidence. Workers report blockers to the orchestrator and continue independent work. Ask once for missing authority or consequential decisions sources cannot settle. Wait for the answer, relay it to affected workers and revisit invalidated checks.
 
@@ -35,7 +37,9 @@ Track discrepancies as you go. Would one fix explain them all? Check before grou
 
 ## Make and verify the change
 
-Start with a focused failing check where feasible. Fix the earliest shared cause in scope. Prefer existing solutions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
+Before editing, check what the project already provides. For nontrivial work, [compare the leading design with a credible alternative](references/verification-strategies.md#check-the-cost-of-the-design) on the same requirements and full caller operation. Prefer the simplest complete solution. Weigh reuse, added state, dependencies, special cases and resource growth. Reopen the choice if exceptions accumulate, work repeats or a material cost emerges. Adopt a clearly better in-scope design and recheck it. Escalate only consequential trade-offs the available evidence cannot settle.
+
+Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
 
 - **Independence.** Derive expected results independently. Trace both the expectation and the cause of the observed effect. Fixtures, prompts, mocks and helpers must neither reveal the answer nor perform the work being tested. Exercise the real entry point from a clean state. Assert observable effects and allow valid variations.
 - **Proof.** From intact isolated copies, remove the behavior and separately introduce a plausible error, such as restricting the rule to one form. Include shared helpers. Confirm each fault changes a valid result and fails an unchanged retained test for the intended reason. Close gaps without losing unique coverage. Restore and rerun.
@@ -47,8 +51,14 @@ Review the integrated diff, including pending files, before delivery. For change
 
 Exclude the implementation conversation. Give reviewers the request, constraints, permissions and separate baseline copies. Collect all predictions first. Then send the same change and tests with each reviewer's [assignment](references/reviewer-prompt.md#review-roles). Reviewers report independently. Replace exposed reviewers where possible or disclose shared context.
 
-Validate findings against requirements or reproducers. Resolve disagreements. Check correctness, security, privacy and error handling. Which special case, dependency or test setup could disappear? Simplify for clarity, preserving behavior and coverage. Rerun affected checks. For material fixes request a focused recheck or recheck locally.
+After integration, implementers and reviewers independently revisit the full change for simplifications, including earlier edits. Trace each decision to its effects. Can branches share one decision, repeated work or state disappear, or a later addition replace a helper? Preserve behavior, clarity and encapsulation. Fewer lines alone prove nothing. Implementers apply and recheck clear improvements. Reviewers report concrete alternatives and any trade-offs. Limit claims about further simplification to the alternatives checked.
 
-Compare both reports with the contract, observations and diff. Which roles or transformations are still untested? Which steps did setup perform or prevent? Resolve discrepancies and test missing interactions. Verify project checks ran and inspect skips. Stop before repeating evidence, expanding scope or changing only style.
+Validate findings and resolve disagreements against requirements or reproducers. Check correctness, security, privacy and error handling. Can a special case, dependency or test setup disappear without losing coverage?
 
-Report requirements and quality separately. State actual changes, review independence, checks, limits and remaining risks. Tie findings to locations and consequences. Distinguish simulations from observed behavior and local changes from published ones. Withhold approval for material violations or missing evidence on requirements.
+Compare both reports with the contract, observations and diff. Did each probe reach the intended decision? Which roles or transformations are still untested? Which steps did setup perform or prevent? Return gaps to the owner and test missing interactions. Rerun affected checks. For material fixes request a focused recheck or recheck locally. Verify project checks ran and inspect skips. Stop before repeating evidence, expanding scope or changing only style.
+
+For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return avoidable regressions to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
+
+Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence on requirements, even when tests pass.
+
+Report requirements and quality separately. Tie findings to locations and consequences. State actual changes, review independence, checks, results, limits and remaining risks. Distinguish simulations from observed behavior and local changes from published ones.
