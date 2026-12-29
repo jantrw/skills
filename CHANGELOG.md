@@ -1,5 +1,13 @@
 # ai-toolkit
 
+## 0.9.3
+
+### Patch Changes
+
+- b84a8a1: Run a final review of integrated changes in implement-and-verify. Fresh reviewers derive expectations before examining the code and tests, then check correctness and design independently.
+- b1a41dd: Compare replacements with the code they supersede and check the integrated change for simplifications that preserve behavior and clarity.
+- a2b7d92: Compare feasible designs before implementation and verify that reviews catch avoidable regressions without expanding the scope to unrelated defects.
+
 ## 0.9.2
 
 ### Patch Changes
