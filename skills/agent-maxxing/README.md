@@ -32,6 +32,21 @@ The agent applies only approved changes. If a simulation fails, the affected pro
 
 In the runner example, both build and test must stop after the first permission denial. If the policy allows retries after both connection resets and timeouts, the agent verifies that each still triggers a retry. Checking just one would miss a fix that retries only that error. The agent checks these outcomes in the project even if you skip simulation. The final report separates what changed, simulation results, project evidence and open questions. See [SKILL.md](SKILL.md) for the workflow.
 
+## Choose whether to run evals
+
+When you select a simulation, the agent asks separately about a token-intensive comparison. You get the proposed tasks, conditions, number of sessions and grading work before deciding. Skipping simulation skips evals too.
+
+Suppose your review skill sometimes reads the working tree when you send a patch. You approve a fix and choose to simulate it. The comparison could cover the original request, a different patch, an explicit local review with an attachment, and an ambiguous request with two attachments.
+
+> Would you like the eval suite for the review fix? Four tasks × two versions × two independent runs means 16 fresh sessions plus grading. This can use many tokens.
+
+- “No thanks.” The ordinary simulation continues.
+- “Yes, only for the review fix.” The agent compares the current and proposed versions in isolation. Other selected proposals get ordinary simulations.
+
+The [local helper](scripts/eval.mjs) plans sessions and produces a private report. Your host runs the sessions. The report shows both attempts, lost requirements, evidence and measured resource use. If the sessions cannot be isolated or the original problem cannot be reproduced, the agent pauses that proposal. A retry needs a new decision.
+
 ## Attribution
 
-See the [source and MIT notice](THIRD-PARTY-NOTICES.md) for the guidance adapted from Matt Pocock's work.
+The [eval procedure](references/evals.md) draws on Lauren Tan's [pstack eval playbook](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/eval.md) for controls and blind comparisons and Ben Holmes's [Warp guide](https://www.warp.dev/blog/how-to-eval-your-coding-agents) for replaying tasks from a fixed starting point and measuring quality and cost separately.
+
+See the [sources and MIT notices](THIRD-PARTY-NOTICES.md) for the guidance drawn from Matt Pocock and Lauren Tan.

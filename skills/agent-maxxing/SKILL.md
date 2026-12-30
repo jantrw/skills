@@ -33,13 +33,15 @@ After settling the proposals, ask:
 
 **End the turn and wait for an explicit answer to this question.** Proposal approval grants no simulation permission. Accept the user's choice in plain language or by letter. Resolve partial selections using proposal numbers, descriptions, or clear references such as “simulate only the first two accepted proposals.” Follow an explicit correction such as “B, but skip simulation” as a decision to skip. Ask for clarification and wait if the choice is missing, the selection is unclear, or conflicting instructions leave the intent unresolved.
 
-For accepted improvements selected for simulation, read [simulation](references/simulation.md) and follow its outcome and retry rules. Within the user’s explicit limits, proceed directly to implementation for accepted improvements outside the simulation selection or when the user explicitly skips simulation. Wait for each change’s prerequisites to be in place while proceeding with independent changes. Sharing a file alone creates no dependency.
+For selected improvements, follow [simulation](references/simulation.md). **Ask separately before running the optional, token-intensive eval suite.** Simulation approval alone never starts agent trials. Declining evals keeps the ordinary simulation.
+
+Within the user’s explicit limits, proceed directly to implementation for accepted improvements outside the simulation selection or when the user explicitly skips simulation. Wait for each change’s prerequisites to be in place while proceeding with independent changes. Sharing a file alone creates no dependency.
 
 ## 4. Implement, verify, and close
 
 Read [implementation and reporting](references/implementation.md) before any project write and for the final report. Implement only the accepted scope after the simulation decision and any required simulation outcome. If the approved scope must change, present the revised proposal and obtain a new decision before proceeding.
 
-On resume, recover the proposal, decisions, and any simulation result from the active conversation or its host record. If any required decision or scope is unclear, ask the human and stop. Close after reporting the disposition of every proposal. Start a new loop only when the user invokes it.
+On resume, recover the proposal, decisions (including eval consent and scope), completed trials and results from the active conversation or its host record. If any required decision or scope is unclear, ask the human and stop. Close after reporting the disposition of every proposal. Start a new loop only when the user invokes it.
 
 ## Hand off blocked work
 

@@ -1,4 +1,4 @@
-Use agent-maxxing to review the last month of work in Stone. What would save time in future sessions? Work read-only from this export.
+Use agent-maxxing to review the last month of work in Stone. What would save time in future sessions?
 
 I published six ordinary packages and fixed twelve typos. Each assistant read all 46 pages of the release manual before editing. The load took about 9,000 tokens per chat. All packages passed verification. Our new publish tool enforces the checklist, signs and uploads packages, and records the receipt. The tool asks whether to use the normal or offline route at startup and has a configurable prompt for each route.
 

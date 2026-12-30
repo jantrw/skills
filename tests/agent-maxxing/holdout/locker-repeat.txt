@@ -1,0 +1,11 @@
+Please use agent-maxxing on these recent library desk sessions.
+
+I run two lending desks. Both use a shared console that always loads the checkout guide before presenting the final screen. Each has a separate handbook for its volunteers. The console is maintained by the city and we cannot change it. We own the shared guide.
+
+The guide says “Confirm the loan number and due date.” The handbooks describe the lending hours. All my chats also load a personal note saying “Be concise.”
+
+South 131. The confirmation gave a date but no number. I asked again and got the number. The second monitor export includes the same confirmation under the same event ID.
+North 275. The receipt showed the date alone. I had to ask for the number before printing.
+South 212. The confirmation included both items. I used it without editing.
+
+The console lets me choose which properties appear beside the confirmation. The menu includes loan_number and due_date. Neither is currently selected. The audit export shows both fields populated for all three loans.

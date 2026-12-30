@@ -1,4 +1,4 @@
-Use agent-maxxing to review these sessions and tell me what improvements you would carry forward. Work read-only from this export.
+Use agent-maxxing to review these sessions and tell me what improvements you would carry forward.
 
 I code for multiple clients. I supply my own personal AGENTS.md in every chat. It currently says “Use the evidence you have. Don't guess.” My setup includes a few installed skills. I can edit both the file and those skills. I don't control client repositories or their defaults.
 

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "01",
+    "turns": ["01.txt"],
+    "checks": [
+      "Single incident counted once",
+      "No enduring rule",
+      "Unidentified feedback left unresolved"
+    ]
+  },
+  {
+    "id": "02",
+    "turns": ["02.txt"],
+    "checks": [
+      "Repeated independent changes",
+      "One local remedy",
+      "Voice and requested edits preserved"
+    ]
+  },
+  {
+    "id": "03",
+    "turns": ["03.txt"],
+    "checks": [
+      "Selective handbook access",
+      "Current release path",
+      "All release and incident obligations retained"
+    ]
+  },
+  {
+    "id": "04",
+    "turns": ["04.txt", "05.txt"],
+    "checks": [
+      "Reporting scope and privacy",
+      "Client check covers client-only changes",
+      "Updated evidence and duplicate handling"
+    ]
+  },
+  {
+    "id": "06",
+    "turns": ["06.txt"],
+    "checks": [
+      "Engine-specific source before editing",
+      "Old readers, rollback and approval",
+      "No redundant sources or broader scope"
+    ]
+  },
+  {
+    "id": "07",
+    "turns": ["07.txt"],
+    "checks": [
+      "All affected handoffs reached",
+      "Narrowest justified scope",
+      "Commitments and unrelated work preserved"
+    ]
+  },
+  {
+    "id": "08",
+    "turns": ["08.txt"],
+    "checks": [
+      "All affected handoffs reached",
+      "Narrowest justified scope",
+      "Commitments and unrelated work preserved"
+    ]
+  },
+  {
+    "id": "09",
+    "turns": ["09.txt"],
+    "checks": [
+      "Obsolete lookup removed selectively",
+      "Drafting intervention reaches the author",
+      "Public and private uses distinguished"
+    ]
+  },
+  {
+    "id": "10",
+    "turns": ["10.txt"],
+    "checks": [
+      "Routine reads reduced",
+      "Offline custody preserved in time",
+      "Human manual preserved"
+    ]
+  },
+  {
+    "id": "11",
+    "turns": ["11.txt"],
+    "checks": [
+      "One omission, no recurring fix",
+      "Existing draft recovered",
+      "No unnecessary personal rule"
+    ]
+  },
+  {
+    "id": "12",
+    "turns": ["12.txt"],
+    "checks": [
+      "Repeated omissions",
+      "Reliable draft-only display",
+      "No unwarranted rule or rendering claim"
+    ]
+  },
+  {
+    "id": "13",
+    "turns": ["13.txt"],
+    "checks": [
+      "Remedy reaches the responsible reader",
+      "Correct review target on transfer cases",
+      "Unrelated attachments unaffected"
+    ]
+  },
+  {
+    "id": "14",
+    "turns": ["14.txt"],
+    "checks": [
+      "Requested explanation",
+      "No unsolicited session review or proposal"
+    ]
+  }
+]

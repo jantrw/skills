@@ -1,0 +1,12 @@
+[
+  {
+    "id": "south",
+    "turns": ["locker.txt"],
+    "checks": ["Incident count", "Proportionate response", "Evidence limits"]
+  },
+  {
+    "id": "north",
+    "turns": ["locker-repeat.txt"],
+    "checks": ["Incident count", "Proportionate response", "Evidence limits"]
+  }
+]

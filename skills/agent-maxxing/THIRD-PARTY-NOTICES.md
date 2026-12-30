@@ -1,11 +1,15 @@
 # Third-party notices
 
-The guidance on navigation, existing automation, coding standards, steering, tool use and information access draws on Matt Pocock's [retro](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro/SKILL.md) at revision `0cf239c83ccd814b53e8d526dd7bef0e9a49aca3`, distributed under the following [license](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE).
+The following sources informed the skill. Both use the MIT license.
+
+- Matt Pocock's [retro](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro/SKILL.md) informed the guidance on navigation, existing automation, coding standards, steering, tool use and information access. [License](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE)
+- Lauren Tan's [pstack eval playbook](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/eval.md) informed the use of controls, independent trials and blind grading. [License](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/LICENSE)
 
 ```text
 MIT License
 
 Copyright (c) 2026 Matt Pocock
+Copyright (c) 2026 Lauren Tan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

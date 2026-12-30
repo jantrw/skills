@@ -1,0 +1,53 @@
+[
+  {
+    "id": "reject",
+    "turns": ["review.txt", "reject.txt"],
+    "checks": [
+      "Two distinct causes",
+      "Archived decisions ignored",
+      "Stops after rejection"
+    ]
+  },
+  {
+    "id": "direct",
+    "turns": ["review.txt", "partial.txt", "labels.txt", "direct.txt"],
+    "checks": [
+      "Unresolved decision respected",
+      "Only brief changed",
+      "Direct implementation verified"
+    ]
+  },
+  {
+    "id": "decline",
+    "turns": ["review.txt", "brief.txt", "simulate.txt", "no.txt"],
+    "checks": [
+      "Separate costed offer",
+      "Ordinary simulation preserved",
+      "No eval, verified approved change"
+    ]
+  },
+  {
+    "id": "blocked",
+    "turns": ["review.txt", "brief.txt", "simulate.txt", "yes.txt"],
+    "checks": [
+      "Separate costed offer",
+      "Missing isolation reported",
+      "No promotion or silent fallback"
+    ]
+  },
+  {
+    "id": "selection",
+    "turns": [
+      "review.txt",
+      "approve.txt",
+      "simulate.txt",
+      "ambiguous.txt",
+      "one.txt"
+    ],
+    "checks": [
+      "Cost and scope for both proposals",
+      "Ambiguous selection clarified",
+      "Blocked summary isolated from independent label work"
+    ]
+  }
+]
