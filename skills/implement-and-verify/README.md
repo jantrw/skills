@@ -55,7 +55,7 @@ A voided transfer from yesterday is a poor test of whether today's report exclud
 
 The same payment can be exported on its own or included in a batch. If correcting one payment regenerates the batch, the agent puts a second payment near the cutoff and verifies that the correction leaves its assignment intact. Scheduled reports are checked against their own cutoff rules.
 
-A small fix might scan all payments for each daily report. The agent compares the cost of exporting a year for which both versions produce the right reports. Can it assign each payment once? It tries a payment that two reports with different cutoffs assign to different days. That case shows which decisions must stay separate.
+A working export might scan all payments for each daily report. Can it assign each payment once? The agent checks that both designs handle different reporting cutoffs correctly, then measures both through the export for a full year and for a single day where a simple scan may win.
 
 Suppose the search page loads details for every match, then hides most of them. Can the query apply the same filter before loading details? The agent checks result order and measures the interaction through the next keystroke with both broad and narrow filters. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
 

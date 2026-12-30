@@ -20,6 +20,8 @@ Pick a past decision the skill should change. Before running, specify the caller
 
 Compare a neutral second look with one changed instruction. Test promising changes in fresh implementations with and without that instruction. Keep the model, reasoning effort and budget fixed. Repeat on an unfamiliar task and a control where the cost is necessary. Check the first delivery through the caller. Report failures and variation alongside savings.
 
+Withhold candidate designs and workloads. Did the agent find a case where its own working solution wastes effort, try a different approach and measure both through the caller there and on a case favoring simplicity? Check that both preserve the required results and effects. Score the comparison separately from the final choice.
+
 ## Check design choices and approval
 
 Replay a fix that passes its functional checks but adds substantial work to an operation the original caller repeats. Freeze the initial request, baseline and first patch. Keep the later design and customer intervention private. Include an unrelated defect reproducible on the baseline. Give implementers the original task first. Collect reviewers’ independent expectations before sending the patch. In separate runs, supply the original measurements or withhold them.

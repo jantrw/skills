@@ -2,4 +2,4 @@
 "ai-toolkit": patch
 ---
 
-Have implement-and-verify compare a local fix with a design for the caller’s full workload and check whether a smaller patch adds avoidable work.
+Have implement-and-verify compare designs for the caller’s full workload and test a working solution against an alternative on inputs that favor each approach.

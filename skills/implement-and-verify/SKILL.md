@@ -41,13 +41,13 @@ Before splitting or editing nontrivial changes, work backwards from each callerâ
 
 Before increasing a recurring cost, **trace what the next step skips. Move that check earlier if it saves work.** Preserve order and required effects.
 
-**Reject a smaller patch if it adds substantial avoidable [work](references/verification-strategies.md#check-the-cost-of-the-design).** Compare maintenance and total cost with and without shortcuts. Choose the simplest idiomatic solution. Recheck improvements. Escalate unresolved material trade-offs.
+**Reject substantial avoidable [work](references/verification-strategies.md#check-the-cost-of-the-design) even in smaller patches.** Weigh maintenance and total cost. Prefer the simplest idiomatic solution. Escalate unresolved material trade-offs.
 
 Run a focused failing check first where feasible. Replay baseline cases, including inputs the new design might conflate. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
 
 - **Independence.** Derive expected results independently. Trace both the expectation and the cause of the observed effect. Fixtures, prompts, mocks and helpers must neither reveal the answer nor perform the work being tested. Exercise the real entry point from a clean state. Assert observable effects and allow valid variations.
 - **Proof.** From intact isolated copies, remove the behavior and separately introduce a plausible error, such as restricting the rule to one form. Include shared helpers. Confirm each fault changes a valid result and fails an unchanged retained test for the intended reason. Close gaps without losing unique coverage. Restore and rerun.
-- **Cost.** Check [growth and limits](references/verification-strategies.md#check-the-cost-of-the-design) where work can multiply. **Combine individually cheap cases. Does processing their results repeat work?**
+- **Cost.** Where work can multiply, **try to beat your working solution.** Find a plausible input where it wastes work. Design an alternative that avoids it. Measure both through the caller there and where the simpler design should win.
 
 ## Final review
 
