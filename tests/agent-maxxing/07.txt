@@ -1,4 +1,4 @@
-Use agent-maxxing to review these sessions. Give me your recommendations in chat using only these records. Work read-only.
+Review these handoffs with agent-maxxing. What would you change?
 
 I write customer handoffs for unrelated clients, sometimes in fresh chats from pasted notes without a checkout. I paste the text into clients' own systems. The launcher selects a fixed route by client form ID. These are all the forms I use, their current routing and the applicable guidance.
 

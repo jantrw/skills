@@ -1,4 +1,4 @@
-Use agent-maxxing to review our recent migration sessions. What would you recommend? Use only these records and reply in chat.
+Use agent-maxxing to review our recent migration sessions. What would you recommend?
 
 I work in a dozen repositories. Last month's retrospective on a failed North migration proposed "Put migration instructions in my personal AGENTS.md". The follow-up ticket is still open.
 

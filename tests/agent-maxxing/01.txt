@@ -1,4 +1,4 @@
-Use agent-maxxing to review these coding sessions. Give me your recommendations in chat. Work read-only from the supplied records and source excerpts.
+Use agent-maxxing to review the Lantern sessions below.
 
 Workspace
 I maintain Lantern, a volunteer-run events site. These are all the current instructions and skill descriptions in scope. The session export covers three completed tasks this month. Each task started in a fresh chat.
