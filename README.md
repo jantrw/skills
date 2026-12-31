@@ -133,6 +133,8 @@ npx skills@latest add jantrw/skills --list
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, and releases.
 
+The [skill comparison](tests/skill-comparison.md) reports results and limitations from six implementation, review and retrospective tasks.
+
 ## License
 
 [MIT](LICENSE)
