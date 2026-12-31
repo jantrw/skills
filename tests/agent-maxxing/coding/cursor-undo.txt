@@ -1,0 +1,1 @@
+After our extension refreshes the secondary cursors, typing one character sometimes advances a cursor several columns. Fix the editor's event handling and include a regression test.

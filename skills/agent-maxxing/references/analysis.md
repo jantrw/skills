@@ -16,6 +16,8 @@ Compare the request, decisions, actions and results. Count shared events once ac
 
 Use [metrics](metrics.md) only where the data can clarify impact, priority or verification. Distinguish measurements from estimates and identify missing evidence.
 
+When a simpler design appears to have been overlooked, [trace the design decision](design.md) before attributing the outcome to an instruction or proposing a fix.
+
 ## Evaluate findings
 
 Account for each matching retrospective finding and remedy, including unsupported claims and cases that warrant no persistent change.
@@ -26,7 +28,9 @@ Account for each matching retrospective finding and remedy, including unsupporte
 4. Trace what reached the decision point and why it failed. Check project capabilities and current primary documentation when tool behavior matters. Reuse or repair the mechanism at the cause. Prefer existing automation or a deterministic safeguard when it can reliably prevent or detect the failure at reasonable cost. Before adding guidance, check whether removing, correcting or consolidating rules or making an existing skill easier to find would suffice.
 5. Choose the narrowest reliable remedy. Keep task details in one source loaded on demand. Check that it reaches each affected path before the decision. Compare the total cost across workflows, including always-loaded instructions and descriptions, pointers, material actually read on demand, complexity and upkeep. Expand scope or add guidance only to cover a case a simpler remedy would miss. Adding global instructions requires a demonstrated cross-project need that narrower remedies cannot cover.
 
-Order findings by recurrence risk, impact, and expected benefit. Number them consecutively as `1`, `2`, `3`, and so on. Use those plain numbers in headings, tables, and follow-ups, and keep them stable through revision, approval, simulation, and reporting. Offer alternatives only when current evidence shows they are feasible and can meet the same verification cases. Compare their trade-offs. Specify enough scope for approval, including affected files or components, changes to behavior, and any needed workspace setup. Exclude commits, pushes and production changes from proposal approval.
+Order findings by recurrence risk, impact and benefit. Use consecutive numbers from `1` consistently through revision, approval, simulation and reporting. Specify affected files, behavior and workspace setup. Exclude commits, pushes and production changes from approval.
+
+For several remedies to one cause, use one proposal with named alternatives and an unchanged baseline. Account for each option the user raised. Distinguish plausible experiments from options already ruled out by evidence. Explain trade-offs and what would change your recommendation. Offer comparison only as a decision alongside approval of a specific fix.
 
 ## Verification cases
 

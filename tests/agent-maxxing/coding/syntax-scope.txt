@@ -1,0 +1,1 @@
+After editing a constant our outline cache sometimes says nothing changed. It seems to depend on what declarations come before the constant. Please fix the comparison and add a regression test.

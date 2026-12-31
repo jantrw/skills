@@ -1,0 +1,1 @@
+Our import suite passed on a release that let duplicate badge numbers through. Can you repair the regression coverage in the existing test file? The importer is already fixed.

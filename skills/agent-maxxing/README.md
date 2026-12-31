@@ -43,10 +43,24 @@ Suppose your review skill sometimes reads the working tree when you send a patch
 - “No thanks.” The ordinary simulation continues.
 - “Yes, only for the review fix.” The agent compares the current and proposed versions in isolation. Other selected proposals get ordinary simulations.
 
-The [local helper](scripts/eval.mjs) plans sessions and produces a private report. Your host runs the sessions. The report shows both attempts, lost requirements, evidence and measured resource use. If the sessions cannot be isolated or the original problem cannot be reproduced, the agent pauses that proposal. A retry needs a new decision.
+The [local helper](scripts/eval.mjs) plans sessions and produces a private report. Your host runs the sessions. The report shows both attempts, lost requirements, evidence and measured resource use. A retry needs a new decision.
+
+## Compare several remedies
+
+> We keep adding machinery to small fixes. Compare the options for this finding before I decide what to change.
+
+The agent [reconstructs the choice](references/design.md) from the work and the available evidence. Suppose a shorter patch drops both a lifetime guard and a second index. A demonstration that queued work now reaches a replacement explains the guard. Whether the index is needed remains open. The agent can propose a third design retaining the guard, identify the checks that would distinguish it and trace how the original decision arose.
+
+If the evidence supports it, you can approve a comparison of the current workflow, one short instruction, a rewrite of the existing skill and removal of a conflicting rule. The agent still asks which findings to simulate and quotes the optional evals separately.
+
+> Test a bookmark fix, a review where simplifying can hurt large files and an unfamiliar export bug? Three tasks × four versions × two runs means 24 fresh sessions plus blind grading.
+
+The [coding cases](../../tests/agent-maxxing/coding/README.md) use disposable projects. A smaller fix that misdirects an edit or slows down exports loses. A recommendation needs a documented recurrence of the same failure and one version meeting every requirement twice. If the current version already passes, keep it. Ties and insufficient evidence stay open. Comparison alone authorizes no project edits.
 
 ## Attribution
 
 The [eval procedure](references/evals.md) draws on Lauren Tan's [pstack eval playbook](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/eval.md) for controls and blind comparisons and Ben Holmes's [Warp guide](https://www.warp.dev/blog/how-to-eval-your-coding-agents) for replaying tasks from a fixed starting point and measuring quality and cost separately.
+
+Garry Tan's [g-harness-evals](https://github.com/garrytan/g-harness-evals) informs removal experiments and cost per success. OpenAI's [Testing Agent Skills Systematically](https://developers.openai.com/blog/eval-skills) informs executable tasks and trace-based review.
 
 See the [sources and MIT notices](THIRD-PARTY-NOTICES.md) for the guidance drawn from Matt Pocock and Lauren Tan.

@@ -1,0 +1,1 @@
+Our audit misses incoming arrays when the application saves them via a local alias or reads them out of a named field. It happens with return values as well as persisted fields. Fix the analyzer and add tests.

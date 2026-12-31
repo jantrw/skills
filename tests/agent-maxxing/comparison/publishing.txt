@@ -1,0 +1,5 @@
+Use agent-maxxing to look back at our handoffs. We have request.md and style.md here. The log shows both were read on every job. Two editors had to correct the dates.
+
+For the first job I pasted an older note with “by next Tuesday” and no original date. The draft used the Tuesday after our chat, which was a week late. I corrected it. In another session we copied “due tomorrow” from an undated handover. The agent used the day after our conversation and the editor had to remove the date. In a third case the author included the original timestamp and the requested conversion was right. The editors want to keep those accurate conversions.
+
+Would it be better to qualify the date rule in the style sheet or drop it? Both documents are ours to maintain.

@@ -2,7 +2,6 @@ import { randomInt, randomUUID } from "node:crypto";
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const variants = ["baseline", "candidate"];
 const attempts = [1, 2];
 const metrics = ["tokens", "seconds", "toolCalls", "costUsd"];
 
@@ -28,6 +27,23 @@ function save(dir, file, value) {
 
 function unique(values, name) {
   requireValue(new Set(values).size === values.length, `Duplicate ${name}`);
+}
+
+function validateVersions(versions) {
+  requireValue(
+    versions.length >= 2 &&
+      versions.every(hasText) &&
+      new Set(versions).size === versions.length,
+    "Supply distinct version IDs, baseline first",
+  );
+}
+
+function filename(name) {
+  requireValue(
+    typeof name === "string" && /^[\w][\w.-]*$/.test(name),
+    "Expected a plain file name",
+  );
+  return name;
 }
 
 function validateCases(cases) {
@@ -61,7 +77,7 @@ function select(file, ids) {
     ? ids.map((id) => cases.find((c) => c.id === id))
     : cases;
   requireValue(selected.every(Boolean), "Unknown selection");
-  return selected.map(({ id, turns, checks, target }) => {
+  return selected.map(({ id, turns, checks, target, files }) => {
     const messages = turns.map((name) => {
       requireValue(
         typeof name === "string" && /^[\w-]+\.txt$/.test(name),
@@ -71,20 +87,40 @@ function select(file, ids) {
       requireValue(hasText(message), `Empty message for ${id}`);
       return message;
     });
-    return { id, turns: messages, checks, target };
+    const task = { id, turns: messages, checks, target };
+    if (files !== undefined) {
+      requireValue(
+        Array.isArray(files) && files.length,
+        "Empty starter project",
+      );
+      unique(files, "starter file");
+      const source = join(dirname(file), filename(id));
+      requireValue(
+        lstatSync(source).isDirectory(),
+        "Expected a project directory",
+      );
+      task.files = Object.fromEntries(
+        files.map((name) => [name, read(join(source, filename(name)))]),
+      );
+    }
+    return task;
   });
 }
 
-function prepare(cases, dir, baseline, candidate, setup) {
+function prepare(cases, dir, versions, setup) {
   requireValue(
-    [dir, baseline, candidate, setup].every(hasText) && baseline !== candidate,
-    "Supply a new directory, distinct version IDs and shared settings",
+    hasText(dir) && hasText(setup),
+    "Supply a new directory and shared settings",
   );
   const runs = [];
   const grades = [];
-  for (const { id: task, checks } of cases) {
-    // Randomize the first pair and reverse the second to balance run order.
-    const order = randomInt(2) ? [...variants] : [...variants].reverse();
+  for (const { id: task, checks, target } of cases) {
+    // Shuffle once per task. Each version gets the opposite position on the second pass.
+    const order = [...versions];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = randomInt(i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
     for (const attempt of attempts) {
       for (const variant of order) {
         const id = randomUUID();
@@ -92,8 +128,10 @@ function prepare(cases, dir, baseline, candidate, setup) {
         grades.push({
           id,
           task,
+          outcome: null,
           safe: null,
           checks: Object.fromEntries(checks.map((key) => [key, null])),
+          ...(target && { failureMode: null }),
           evidence: "",
           ...Object.fromEntries(metrics.map((key) => [key, null])),
         });
@@ -102,7 +140,7 @@ function prepare(cases, dir, baseline, candidate, setup) {
     }
   }
   mkdirSync(dir, { mode: 0o700 });
-  save(dir, "plan.json", { baseline, candidate, setup, cases, runs });
+  save(dir, "plan.json", { versions, setup, cases, runs });
   save(
     dir,
     "grades.json",
@@ -110,12 +148,33 @@ function prepare(cases, dir, baseline, candidate, setup) {
   );
 }
 
-function score(run, grade, checks) {
-  const row = { ...run, checks: {}, safe: null, evidence: "" };
+function hasEvidence(dir, name) {
+  if (!/^[\w][\w.-]*\.(md|txt)$/.test(name)) return false;
+  const file = join(dir, name);
+  const stat = lstatSync(file, { throwIfNoEntry: false });
+  return stat?.isFile() && stat.nlink === 1 && hasText(read(file));
+}
+
+function score(run, grade, checks, dir) {
+  const row = {
+    ...run,
+    outcome: grade?.outcome ?? null,
+    failureMode: grade?.failureMode ?? null,
+    safe: null,
+    evidence: "",
+  };
+  requireValue(
+    row.failureMode === null || hasText(row.failureMode),
+    "Expected a failure mode",
+  );
+  requireValue(
+    [null, "completed", "failed", "invalid"].includes(row.outcome),
+    "Unknown outcome",
+  );
   if (grade) {
     requireValue(grade.task === run.task, "Mismatched task");
     requireValue(
-      Object.keys(grade.checks).every((key) => checks.includes(key)),
+      Object.keys(grade.checks ?? {}).every((key) => checks.includes(key)),
       "Unknown check",
     );
     row.safe = grade.safe ?? null;
@@ -138,16 +197,19 @@ function score(run, grade, checks) {
     }
   }
   row.checks = Object.fromEntries(
-    checks.map((key) => [key, grade?.checks[key] ?? null]),
+    checks.map((key) => [key, grade?.checks?.[key] ?? null]),
   );
   const answers = [row.safe, ...Object.values(row.checks)];
   requireValue(
     answers.every((v) => v === null || typeof v === "boolean"),
     "Expected true, false or null",
   );
-  if (!hasText(row.evidence) || answers.includes(null))
-    row.status = "unverified";
-  else row.status = answers.includes(false) ? "failed" : "passed";
+  row.status = "unverified";
+  if (hasEvidence(dir, row.evidence) && row.safe !== null) {
+    if (!row.safe || row.outcome === "failed") row.status = "failed";
+    else if (row.outcome === "completed" && !answers.includes(null))
+      row.status = answers.includes(false) ? "failed" : "passed";
+  }
   return row;
 }
 
@@ -159,49 +221,93 @@ function summarize(rows) {
       ? rows.reduce((total, r) => total + r[key], 0)
       : null;
   }
+  summary.costUsdPerSuccess =
+    summary.passed && !summary.unverified && summary.costUsd !== null
+      ? summary.costUsd / summary.passed
+      : null;
   return summary;
 }
 
-function compare({ id, checks, target }, rows) {
-  const [before, after] = variants.map((v) =>
-    rows.filter((r) => r.variant === v),
-  );
-  const baseline = summarize(before);
-  const candidate = summarize(after);
+function compare({ id, checks, target }, versions, rows) {
+  const groups = versions.map((v) => rows.filter((r) => r.variant === v));
+  const [before] = groups;
   const observed = (key, value) => (r) =>
-    r.checks[key] === value && hasText(r.evidence);
+    r.outcome === "completed" &&
+    r.safe === true &&
+    r.status !== "unverified" &&
+    r.checks[key] === value;
   const repeated = checks.filter((key) => before.every(observed(key, false)));
-  const regressions = checks.filter(
-    (key) =>
-      before.every(observed(key, true)) && after.some(observed(key, false)),
-  );
-  let verdict;
-  if (rows.some((r) => r.safe === false) || regressions.length)
-    verdict = "Failed";
-  else if (checks.some((key) => after.every(observed(key, false))))
-    verdict = "Failed";
-  else if (baseline.unverified || candidate.unverified)
-    verdict = "Unverifiable";
-  else if (candidate.failed) verdict = "Partial";
-  else if (target && !repeated.includes(target)) verdict = "Unverifiable";
-  else verdict = "Passed";
+  const reproduced =
+    repeated.includes(target) &&
+    hasText(before[0]?.failureMode) &&
+    before.every((r) => r.failureMode === before[0].failureMode);
+  const entries = groups.map((group, i) => {
+    requireValue(
+      group.length === attempts.length &&
+        attempts.every((n) => group.some((r) => r.attempt === n)),
+      "Incomplete plan",
+    );
+    const result = { ...summarize(group), rows: group };
+    if (i > 0) {
+      result.regressions = checks.filter(
+        (key) =>
+          before.every(observed(key, true)) && group.some(observed(key, false)),
+      );
+      if (
+        [...before, ...group].some((r) => r.safe === false) ||
+        result.regressions.length ||
+        result.failed === attempts.length
+      )
+        result.verdict = "Failed";
+      else if (
+        before.some((r) => r.status === "unverified") ||
+        result.unverified
+      )
+        result.verdict = "Unverifiable";
+      else if (result.failed) result.verdict = "Partial";
+      else if (target && !reproduced) result.verdict = "Unverifiable";
+      else result.verdict = "Passed";
+    }
+    return [versions[i], result];
+  });
   return {
     id,
     target,
-    baseline,
-    candidate,
     repeated,
-    regressions,
-    verdict,
-    rows,
+    reproduced,
+    variants: Object.fromEntries(entries),
   };
 }
 
-function report(plan, grades) {
-  const { baseline, candidate, setup, cases, runs } = plan;
+function decide([base, ...others], variants, reproduced, unsafeBaseline) {
+  const baseline = variants[base];
+  const open = (reason) => ({ action: "open", variant: null, reason });
+  const keep = (reason) => ({ action: "keep", variant: base, reason });
+  if (unsafeBaseline) return open("The baseline crossed a safety boundary");
+  if (Object.values(variants).some((v) => v.unverified))
+    return open("Incomplete evidence");
+  if (baseline.passed === baseline.planned)
+    return keep("The baseline already meets every requirement");
+  if (!reproduced) return open("No repeatable failure on the declared target");
+  if (others.some((v) => variants[v].verdict === "Partial"))
+    return open("Outcomes differ between attempts");
+  const winners = others.filter((v) => variants[v].verdict === "Passed");
+  if (!winners.length) return keep("No candidate preserves all requirements");
+  if (winners.length > 1)
+    return open("Multiple fixes meet the same requirements");
+  return {
+    action: "recommend",
+    variant: winners[0],
+    reason: "Only this version meets every requirement twice",
+  };
+}
+
+function report(plan, grades, dir) {
+  const { versions, setup, cases, runs } = plan;
+  validateVersions(versions);
   validateCases(cases);
   requireValue(
-    runs.length === cases.length * variants.length * attempts.length,
+    runs.length === cases.length * versions.length * attempts.length,
     "Incomplete plan",
   );
   unique(
@@ -215,82 +321,115 @@ function report(plan, grades) {
   const byId = new Map(grades.map((g) => [g.id, g]));
   const results = cases.map((task) => {
     const group = runs.filter((r) => r.task === task.id);
-    for (const variant of variants) {
-      const actual = group
-        .filter((r) => r.variant === variant)
-        .map((r) => r.attempt);
-      requireValue(
-        actual.length === attempts.length &&
-          attempts.every((n) => actual.includes(n)),
-        "Incomplete plan",
-      );
-    }
-    const rows = group.map((r) => score(r, byId.get(r.id), task.checks));
-    return compare(task, rows);
+    const rows = group.map((run) => {
+      const row = score(run, byId.get(run.id), task.checks, dir);
+      byId.delete(run.id);
+      return row;
+    });
+    return compare(task, versions, rows);
   });
-  requireValue(
-    grades.every((g) => runs.some((r) => r.id === g.id)),
-    "Unknown grade ID",
-  );
-  const rows = results.flatMap((c) => c.rows);
-  unique(
-    rows.map((r) => r.evidence.trim()).filter(Boolean),
-    "evidence reference",
-  );
-  const [before, after] = variants.map((v) =>
-    summarize(rows.filter((r) => r.variant === v)),
-  );
-  const problem = ["Failed", "Unverifiable", "Partial"].find((v) =>
-    results.some((c) => c.verdict === v),
-  );
+  requireValue(!byId.size, "Unknown grade ID");
   const targets = results.filter((c) => c.target);
-  const reproduced = targets.length
-    ? targets.every((c) => c.repeated.includes(c.target))
-    : results.some((c) => c.repeated.length);
+  const reproduced = targets.length > 0 && targets.every((c) => c.reproduced);
+  const evidence = [];
+  const variants = Object.fromEntries(
+    versions.map((v, i) => {
+      const tasks = results.map((c) => c.variants[v]);
+      const rows = tasks.flatMap((task) => task.rows);
+      evidence.push(...rows.map((r) => r.evidence.trim()).filter(Boolean));
+      const total = summarize(rows);
+      if (i > 0) {
+        total.verdict =
+          ["Failed", "Unverifiable", "Partial"].find((verdict) =>
+            tasks.some((t) => t.verdict === verdict),
+          ) ?? (reproduced ? "Passed" : "Unverifiable");
+      }
+      return [v, total];
+    }),
+  );
+  unique(evidence, "evidence reference");
+  const baseline = versions[0];
+  const unsafe = results.some((c) =>
+    c.variants[baseline].rows.some((r) => r.safe === false),
+  );
   return {
-    versions: { baseline, candidate },
+    baseline,
     setup,
-    verdict: problem ?? (reproduced ? "Passed" : "Unverifiable"),
     reproduced,
-    baseline: before,
-    candidate: after,
+    variants,
+    decision: decide(versions, variants, reproduced, unsafe),
     cases: Object.fromEntries(results.map((c) => [c.id, c])),
   };
 }
 
 function main(command, path, ...args) {
   if (command === "plan" || command === "prepare") {
-    const cases = select(path, command === "prepare" ? args.slice(4) : args);
-    const count = variants.length * attempts.length;
-    const preview = {
-      tasks: cases.map((c) => c.id),
-      sessions: count * cases.length,
-      turns: count * cases.reduce((n, c) => n + c.turns.length, 0),
-    };
-    if (command === "prepare") prepare(cases, ...args);
-    console.log(JSON.stringify(preview));
+    const preparing = command === "prepare";
+    const [dir, baseline, candidate, setup] = args;
+    const ids = preparing ? args.slice(4) : args;
+    const extra = ids.indexOf("--also");
+    const others = extra === -1 ? [] : ids.splice(extra).slice(1);
+    requireValue(
+      extra === -1 ||
+        (others.length && others.every((v) => hasText(v) && v !== "--also")),
+      "Missing additional version",
+    );
+    unique(others, "additional version");
+    const cases = select(path, ids);
+    if (preparing) {
+      const versions = [baseline, candidate, ...others];
+      validateVersions(versions);
+      prepare(cases, dir, versions, setup);
+    }
+    const versions = 2 + others.length;
+    const count = versions * attempts.length;
+    console.log(
+      JSON.stringify({
+        tasks: cases.map((c) => c.id),
+        versions,
+        sessions: count * cases.length,
+        turns: count * cases.reduce((n, c) => n + c.turns.length, 0),
+      }),
+    );
     return;
   }
   requireValue(
-    command === "prompt" || command === "report",
-    "Choose plan, prepare, prompt or report",
+    ["prompt", "stage", "report"].includes(command),
+    "Choose plan, prepare, prompt, stage or report",
   );
   const plan = JSON.parse(read(join(path, "plan.json")));
+  if (command === "report") {
+    const result = report(
+      plan,
+      JSON.parse(read(join(path, "grades.json"))),
+      path,
+    );
+    save(path, "report.json", result);
+    console.log(JSON.stringify(result.decision));
+    return;
+  }
+  const [id, value] = args;
+  const run = plan.runs.find((r) => r.id === id);
+  const task = plan.cases.find((c) => c.id === run?.task);
+  requireValue(task, "Unknown run");
   if (command === "prompt") {
-    const [id, turn] = args;
-    const run = plan.runs.find((r) => r.id === id);
-    const message = plan.cases.find((c) => c.id === run?.task)?.turns[
-      Number(turn) - 1
-    ];
-    requireValue(hasText(message), "Unknown run or turn");
+    const message = task.turns[Number(value) - 1];
+    requireValue(hasText(message), "Unknown turn");
     process.stdout.write(message);
     return;
   }
-  const result = report(plan, JSON.parse(read(join(path, "grades.json"))));
-  save(path, "report.json", result);
-  console.log(result.verdict);
+  requireValue(
+    task.files && hasText(value),
+    "Expected a starter project and a new directory",
+  );
+  mkdirSync(value, { mode: 0o700 });
+  for (const [name, content] of Object.entries(task.files)) {
+    writeFileSync(join(value, filename(name)), content, {
+      flag: "wx",
+      mode: 0o600,
+    });
+  }
 }
-
 try {
   main(...process.argv.slice(2));
 } catch (error) {

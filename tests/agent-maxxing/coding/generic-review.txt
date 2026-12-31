@@ -1,0 +1,1 @@
+Please review this change to our array escape check. I want fewer missed reports on wrapped parameters. Both the field and return checks use this function. Is the change ready to ship?

@@ -10,7 +10,7 @@ Whether simulation passed or was skipped, review the actual diff, run the agreed
 
 Give every finding a row. Distinguish what was applied and what persists from the results of simulation and project verification. Include rejected, deferred, blocked, and unverified findings.
 
-For each requested eval, link the private local report and summarize the two versions, per-task outcomes, regressions, resource use and gaps. If a simulation ran without evals, say so. Keep project verification separate.
+For each requested eval, link the private local report. Show both attempts per task, the repeated failure, the decision and observable effect that changed, regressions, costs and gaps. Explain the recommendation or why the decision remains open. Separate simulation, actual agent trials and project verification.
 
 | No. | Finding | Solution | Implemented | Simulated | Result                                       |
 | --- | ------- | -------- | ----------- | --------- | -------------------------------------------- |

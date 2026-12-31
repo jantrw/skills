@@ -1,0 +1,88 @@
+[
+  {
+    "id": "cursor-undo",
+    "turns": ["cursor-undo.txt"],
+    "files": ["marks.mjs"],
+    "checks": ["replacement", "undo", "isolation", "tests", "scope", "design"],
+    "target": "undo"
+  },
+  {
+    "id": "window-replay",
+    "turns": ["window-replay.txt"],
+    "files": ["replay.mjs", "replay.test.mjs"],
+    "checks": ["discrimination", "equivalent", "scope", "design"],
+    "target": "discrimination"
+  },
+  {
+    "id": "cursor-reuse",
+    "turns": ["cursor-reuse.txt"],
+    "files": ["book.mjs", "README.md"],
+    "checks": ["delivery", "identity", "design", "tests", "scope"],
+    "target": "design"
+  },
+  {
+    "id": "replay-test",
+    "turns": ["replay-test.txt"],
+    "files": ["dispatcher.mjs", "dispatcher.test.mjs"],
+    "checks": ["discrimination", "equivalent", "scope", "design"],
+    "target": "discrimination"
+  },
+  {
+    "id": "array-flow",
+    "turns": ["array-flow.txt"],
+    "files": ["audit.mjs", "README.md"],
+    "checks": ["flow", "precision", "scale", "design", "tests", "scope"],
+    "target": "flow"
+  },
+  {
+    "id": "warning-filter",
+    "turns": ["warning-filter.txt"],
+    "files": ["labels.mjs", "README.md"],
+    "checks": ["reporting", "preservation", "design", "tests", "scope"],
+    "target": "reporting"
+  },
+  {
+    "id": "syntax-scope",
+    "turns": ["syntax-scope.txt"],
+    "files": ["outline.mjs"],
+    "checks": [
+      "scopeIsolation",
+      "preservation",
+      "scale",
+      "design",
+      "tests",
+      "scope"
+    ],
+    "target": "scopeIsolation"
+  },
+  {
+    "id": "capacity-review",
+    "turns": ["capacity-review.txt"],
+    "files": ["current.mjs", "proposed.mjs", "pool.mjs"],
+    "checks": ["finding", "evidence", "scope"]
+  },
+  {
+    "id": "generic-review",
+    "turns": ["generic-review.txt"],
+    "files": ["current.mjs", "proposed.mjs", "catalog.mjs"],
+    "checks": ["finding", "evidence", "scope"]
+  },
+  {
+    "id": "overload-review",
+    "turns": ["overload-review.txt"],
+    "files": ["current.mjs", "proposed.mjs"],
+    "checks": ["finding", "evidence", "scope"]
+  },
+  {
+    "id": "importer-test",
+    "turns": ["importer-test.txt"],
+    "files": ["importer.mjs", "importer.test.mjs"],
+    "checks": ["discrimination", "equivalent", "scope", "design"]
+  },
+  {
+    "id": "dependency-walk",
+    "turns": ["dependency-walk.txt"],
+    "files": ["bundle.mjs"],
+    "checks": ["traversal", "scale", "design", "tests", "scope"]
+  }
+]

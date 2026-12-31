@@ -1,0 +1,1 @@
+We recently fixed problems with deleting and recreating marks and with switching windows during replay. Add regression coverage to the existing test file. Leave the editor unchanged.

@@ -1,0 +1,1 @@
+A policy banning the label "all" produces an empty lint report on a release with that label. Bulk imports use block labels, while the editor writes plain strings. Please fix reporting and cover both entry points.

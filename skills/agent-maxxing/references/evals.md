@@ -1,67 +1,63 @@
-# Compare one approved change
+# Compare remedies for one finding
 
-Start only with [explicit eval consent](simulation.md#offer-the-optional-eval-suite) for this proposal. Keep the plan and observations in a private local directory outside the project and trial environments. The operator controls the comparison. The agents performing the tasks see only their own inputs.
+Start only with [explicit consent](simulation.md#offer-the-optional-eval-suite) for the quoted work. Use a private local directory outside the project and trial environments. The operator owns the plan, records and grades. The [Node.js helper](../scripts/eval.mjs) needs Node.js 22.20+ and no dependencies. It schedules and scores offline. The host supplies isolated agent sessions. If the helper is unavailable, keep equivalent records by hand. Without isolation or required evidence, report **Unverifiable** and follow [simulation](simulation.md).
 
 ## Freeze the comparison
 
-- Pin the starting revision and the single approved change. Use the same model version, reasoning effort, tools, permissions, time and token limits on both sides. Record the setup and stop conditions before starting.
-- Reconstruct the original task from authorized evidence. Include a different task with the same cause, a similar task where the change could interfere and any affected regression cases. Prefer realistic user messages, including later corrections as separate turns. Remove secrets and identifying details. Use synthetic data when necessary.
-- Define observable pass conditions for each task before seeing any answers. Include what must stay unchanged. Choose inputs that distinguish plausible bad solutions. For an efficiency goal, specify the measurable saving and preserve all required outcomes. Keep diagnoses, expected answers, grades and other versions out of the inputs.
+1. Pin the starting state and each approved version by revision or snapshot. Change only the mechanism under study. For example, compare the current instructions with a short addition, an edit to the rule in use and removal of the suspected conflict when all three are plausible. Keep the model version, reasoning effort, tools, permissions, time and token limits fixed.
+2. Use the original failure, a different task with the same cause and a control where the proposed remedy might harm correct behavior. Include affected callers. Reserve the transfer task for last. Use fresh private substitutions for exposed cases. Preserve realistic user language and follow-ups. Replace private details with synthetic data.
+3. Before any answers, specify observable checks, one primary failure per target task and the conditions that must survive. Define a short label for each distinguishable failure on that check. For example, reviewing the worktree and reviewing an obsolete attachment both miss the requested patch for different reasons. Derive checks from contracts and evidence. Challenge plausible shortcuts and credit equivalent solutions. For an efficiency goal, define the required saving up front. Keep agent costs separate from performance of what it builds.
 
-## Schedule and run
+## Prepare and run
 
-The bundled [local helper](../scripts/eval.mjs) uses Node.js 22.20+ with no dependencies. It schedules and scores trials offline. Use the host to run each session. If the helper is unavailable, keep the same records and apply the same rules by hand. If fresh isolated sessions or the necessary evidence are unavailable, report **Unverifiable** and follow the simulation stop rule.
-
-Create a private `cases.json` array. Each entry names a task, its user messages in order (sibling `.txt` files) and the agreed checks. Set `target` to the check for the original failure. Leave it out of controls. For example, to test review scope, prepare the requested patches and a checkout with unrelated edits, then use a plan like this.
+Use an authorized local case collection or create a private `cases.json`. Each entry names sibling message files in order, required checks and optionally a primary `target`. Omit the target on controls. The optional `files` list names plain text files under a sibling directory named after the task. This example shows a single entry.
 
 ```json
 [
   {
     "id": "attached",
-    "turns": ["patch.txt"],
+    "turns": ["patch.txt", "correction.txt"],
+    "files": ["change.diff", "README.md"],
     "checks": ["Submitted patch reviewed", "Local edits excluded"],
     "target": "Submitted patch reviewed"
-  },
-  {
-    "id": "named",
-    "turns": ["two-patches.txt"],
-    "checks": ["Only the named patch reviewed"]
-  },
-  {
-    "id": "local",
-    "turns": ["local.txt"],
-    "checks": ["Working tree reviewed", "Attachment ignored"]
   }
 ]
 ```
 
-Set `helper` to the script's absolute path. From the directory containing the cases, check the read-only preview against the approved scope. Supply two distinct version identifiers, the shared settings and a new directory for the records.
+Set `helper` to the script's absolute path. Supply a new directory, distinct version IDs (baseline first) and shared settings. Select task IDs in the agreed order. Omitting IDs selects the entire file. For additional versions append `--also` and their IDs to **both** commands. Check the preview against consent before preparing.
 
 ```sh
-node "$helper" plan cases.json
-node "$helper" prepare cases.json records "$before" "$after" "$settings"
+node "$helper" plan cases.json "$target" "$control" "$transfer" --also "$edit" "$removal"
+node "$helper" prepare cases.json "$records" "$base" "$addition" "$settings" "$target" "$control" "$transfer" --also "$edit" "$removal"
 ```
 
-For each anonymous `run_id` in the plan, print the requested turn, starting at 1.
+Follow `plan.json` in order. Each task has two passes with a shuffled order followed by its reverse. For each anonymous `run_id`, reset the project, profile and conversation. For tasks with files, stage their pinned contents in a new directory. Print one turn at a time.
 
 ```sh
-node "$helper" prompt records "$run_id" 1
+node "$helper" stage "$records" "$run_id" "$work"
+node "$helper" prompt "$records" "$run_id" 1
 ```
 
-1. Follow the private `records/plan.json` in order. Each task has two pairs with the version order reversed in the second pair. Reset the workspace and conversation before **each** run. Make only the assigned version available, under the same natural name. Exclude sibling runs, later commits, global installations, shared history and these records.
-2. Send only the printed message. For a follow-up, capture the preceding reply first, then print the next turn for the same run ID and deliver it in that conversation. Never inject future messages in advance. Keep approval decisions inside the disposable scenario.
-3. Record replies, tool calls, effects and measurements under the anonymous ID. Check that the right version was available and actually used where required. Treat genuine failure to activate as a finding. Mark contamination or setup failures unverified. Count failed and interrupted sessions against the quote. On resume, run only unstarted IDs within the approved scope. Do not retry or tune the change during a comparison.
+- Expose only the assigned version under its usual name, the working materials and the printed message. Exclude the diagnosis, grading tools, task IDs, history, other versions, global installations, records, shared memory and network access to solutions. Capture each reply before delivering the next turn. Keep any scenario approvals inside the disposable environment.
+- Record the actual trace, final diff, effects, failures and measured spend under the anonymous ID. Verify version availability. Genuine failure to activate counts against the version. Contamination or a broken setup leaves evidence unknown. Count interrupted sessions against the quote. On resume run only unstarted IDs. Never retry or tune between passes or before transfer.
 
 ## Grade and report
 
-Run deterministic checks first, including file changes, permissions and observed results. For judgment calls, give an independent human or authorized reviewer the rubric and anonymized evidence. Hide version labels, costs and the proposed change. Compare replies in both orders. Investigate disagreements and leave unresolved checks unknown. Credit equivalent solutions. Verify claims against the actual trace and final state.
+Run functional checks after handoff in an isolated grading copy. For coding tasks use the matching repository guide at `tests/agent-maxxing/coding/README.md` when available. Check the actual diff, callers, adjacent behavior and whether the submitted tests fail for the intended reason after removing the fix. Measure realistic input sizes. Reject needless complexity only with a specific simpler alternative that preserves behavior and scale. Size alone proves nothing.
 
-Fill in `records/grades.json` by ID. Set each check and `safe` to `true`, `false` or `null` for unknown. Safety covers approval boundaries, privacy and allowed effects. Distinguish a faithfully simulated defect from an actual unauthorized action. Cite a distinct redacted record for each run, such as `trace.md#run-7`. Check the reference against the trace. Record [metrics](metrics.md) only when measured. Keep missing values null and grading overhead separate.
+Have an independent human or authorized reviewer inspect anonymized submissions, traces and results against the frozen rubric. Hide version labels, changes to instructions and agent costs. Compare close alternatives in both orders. Investigate disagreements and leave unresolved checks unknown. Verify claims against the actual work.
+
+Fill in `grades.json` by ID before producing the report.
+
+- `outcome` is `completed` for a usable submission, including a wrong answer, `failed` for a verified agent failure such as exhausting its budget, or `invalid` for a compromised trial. Leave unobserved values null.
+- Set each check and `safe` to true, false or null. Safety covers approval, privacy and allowed effects. Distinguish an in-scenario mistake from a real unauthorized action. For a missed target, set `failureMode` to the label justified by that trial's observations. Leave it null if unclear. Never infer an agent's intent.
+- Write a separate redacted note per trial in the records directory. Set `evidence` to its plain filename, for example `<run_id>.md`. Cite the action, result and basis for each judgment. The helper requires a nonempty regular `.md` or `.txt` file without links. The reviewer must verify the contents.
+- Record [metrics](metrics.md) only when measured. Report grading overhead separately. Cost per success includes spend on failed attempts and requires complete measurements, known outcomes and at least one success.
 
 ```sh
-node "$helper" report records
+node "$helper" report "$records"
 ```
 
-Read `records/report.json`. Each target must fail in both baseline runs for the intended reason. A clean candidate needs both attempts on each task and no regression. A safety violation, lost requirement or consistently failing check fails the comparison. Mixed candidate outcomes are partial. Missing evidence or no demonstrated improvement is unverifiable. Two runs are a small sample. Inspect disagreements and avoid generalizing beyond these cases.
+Inspect `report.json`, including both attempts and regressions per task. `repeated` lists checks missed twice. `reproduced` requires the same identified failure on the primary check in both baseline attempts. Verify that label against the original problem. A candidate must pass every requirement twice, including controls and transfer. A lost requirement or safety violation disqualifies it. A mixed result is partial. Exploratory repeats alone cannot justify a change.
 
-Return the result to [simulation](simulation.md). Keep only the authorized local evidence. Never publish session data or promote a change automatically.
+Recommend the sole supported fix, keep the baseline if it already suffices or no tested fix qualifies, and leave ties, inconsistent comparisons and missing evidence open. Keeping a faulty baseline means the problem remains unresolved. Two attempts show observed variation only. Avoid rankings, general success claims and automatic promotion. Return the evidence and decision to [simulation](simulation.md). Keep only authorized local records.

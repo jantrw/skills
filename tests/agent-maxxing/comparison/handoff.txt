@@ -1,0 +1,5 @@
+Use agent-maxxing to review our editor handoff. Did the agent miss a simpler fix? What would you recommend before I send the PR?
+
+I asked for a fix for duplicate edits when an extension replaces its marks. The agent tried the existing compact array first. The typing test passed. Undo then moved a new mark back to a deleted mark's position. The agent added creation numbers, an index and an array with vacant slots. It said "the compact version lost undo and the new batch timing is much better" and recommended merging. I also asked later for faster command dispatch. The agent put both changes in one PR with the summary "31x faster editing with no memory overhead."
+
+A teammate has since sent me measurements.md for the release build. Our acceptance run replaces all 5,000 marks in a single batch and has a 16 ms budget.

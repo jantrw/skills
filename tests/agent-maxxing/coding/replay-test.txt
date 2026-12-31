@@ -1,0 +1,1 @@
+We had a regression in unsubscribing an endpoint before the next notification. Support says our replay test was green the whole time. Improve the coverage in the existing test file. Leave the dispatcher unchanged.

@@ -1,0 +1,1 @@
+We let people rename a bookmark or drag it to another row while document changes are queued. A customer removed a bookmark, added another one with the same shortcut and got a pending annotation on the new row. Can you fix this, include regression coverage and draft a short PR description?

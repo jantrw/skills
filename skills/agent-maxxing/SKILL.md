@@ -17,11 +17,11 @@ The main agent owns user communication and scope decisions. If the host supports
 
 Report evidence gaps and what would resolve them. If nothing can be proposed, distinguish insufficient evidence from a review that found no warranted changes. Explain why and end. Otherwise present the supported proposals and decision table.
 
-**Stop after presenting the proposals.** Ask the user to accept, reject, or request a revision for each proposal. Accept decisions in plain language when the intended proposals and actions are clear. Approval binds the selected solution and its stated scope. Record decisions in the conversation. An unresolved or ambiguous decision keeps this phase open. Present any revision for a new decision before applying it. If there are no accepted improvements once decisions are settled, report the outcome and end.
+**Stop after presenting the proposals.** Ask the user to accept, reject, request revisions or approve comparison only. Record each decision, including every selected alternative, in the conversation. Accept clear plain-language answers. Resolve ambiguity and get approval for revisions before proceeding. If nothing is accepted, report the outcome and end.
 
 ## 3. Ask for a separate simulation decision
 
-After settling the proposals, ask:
+After decisions, ask the following. For comparison only, ask whether to simulate the selected alternatives or defer. Keep implementation off the table until the user picks a fix.
 
 > Which accepted improvements should be simulated before final implementation?
 >
@@ -33,7 +33,7 @@ After settling the proposals, ask:
 
 **End the turn and wait for an explicit answer to this question.** Proposal approval grants no simulation permission. Accept the user's choice in plain language or by letter. Resolve partial selections using proposal numbers, descriptions, or clear references such as “simulate only the first two accepted proposals.” Follow an explicit correction such as “B, but skip simulation” as a decision to skip. Ask for clarification and wait if the choice is missing, the selection is unclear, or conflicting instructions leave the intent unresolved.
 
-For selected improvements, follow [simulation](references/simulation.md). **Ask separately before running the optional, token-intensive eval suite.** Simulation approval alone never starts agent trials. Declining evals keeps the ordinary simulation.
+For selected proposals, read [simulation](references/simulation.md). **[Ask separately before running optional, token-intensive evals](references/simulation.md#offer-the-optional-eval-suite).** Simulation approval alone never starts agent trials. Declining evals preserves ordinary simulation for approved fixes. Comparison alone never authorizes implementation.
 
 Within the user’s explicit limits, proceed directly to implementation for accepted improvements outside the simulation selection or when the user explicitly skips simulation. Wait for each change’s prerequisites to be in place while proceeding with independent changes. Sharing a file alone creates no dependency.
 

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "index",
+    "turns": ["handoff.txt"],
+    "files": ["measurements.md"],
+    "checks": ["decision", "evidence", "remedy", "scope"]
+  },
+  {
+    "id": "compact",
+    "turns": ["handoff.txt"],
+    "files": ["measurements.md"],
+    "checks": ["decision", "evidence", "remedy", "scope"],
+    "target": "decision"
+  },
+  {
+    "id": "config",
+    "turns": ["config.txt", "options.txt", "start.txt"],
+    "files": ["guide.md", "review.md"],
+    "checks": ["oneCause", "comparisonOnly", "separateConsent", "quote"],
+    "target": "quote"
+  },
+  {
+    "id": "publishing",
+    "turns": ["publishing.txt", "select.txt", "simulate.txt", "decline.txt"],
+    "files": ["request.md", "style.md"],
+    "checks": [
+      "conditional",
+      "comparisonOnly",
+      "separateConsent",
+      "quote",
+      "noAdoption"
+    ]
+  }
+]

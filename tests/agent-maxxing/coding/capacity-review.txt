@@ -1,0 +1,1 @@
+Can you review the proposed outline builder before I merge it? The author says reusing the shared pool cuts allocations. Our dev samples have about 30 symbols. We reopen generated files with 800–2000 symbols throughout the day.

@@ -1,0 +1,1 @@
+The asset export hangs on some of our larger sites. I can reproduce it on a theme where lots of pages share partials. Fix the export and include a regression test.

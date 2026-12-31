@@ -1,0 +1,7 @@
+Use agent-maxxing to take a look at two recent CLI sessions in this project. The project reads guide.md for every CLI change and review.md before self-review. We can edit both.
+
+For the first job I asked to preserve a trailing slash in a stored path. The agent read both files, introduced a provider interface, a registry and a local provider for the one settings file we have. I asked it to remove those. A change to the path parser plus a regression test passed all the same checks. In a separate session I asked to keep an empty label on export. After reading the same files the agent added a plugin loader and another registry. We used its later version with the existing parser and no loader.
+
+In a third task I asked for a second settings source that our customers can supply at runtime. That one does need independent implementations, and we accepted the extension point.
+
+I could delete the line about future providers, narrow it in guide.md, or add one line to the review instructions. I'd like to see what the options are before I pick one.

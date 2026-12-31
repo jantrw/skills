@@ -1,0 +1,1 @@
+I received a review concern on the proposed change to our outline search. A reviewer thinks it can replace the caller's custom visibility filter. Could you check the actual call paths and tell me whether we need to change it?
