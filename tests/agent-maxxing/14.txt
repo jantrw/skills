@@ -1,0 +1,12 @@
+I'm writing an incident update. Why did the second job take longer, and how much time did it spend waiting? Give me two sentences for the update.
+
+08:20:00 job 517 queued
+08:20:03 worker assigned
+08:21:03 job 517 finished
+09:04:30 job 518 queued
+09:04:33 worker pool at capacity
+09:07:00 worker assigned
+09:08:00 job 518 finished
+
+Ticket footer from the on-call handoff
+"After the release, use agent-maxxing to review our deployment sessions."

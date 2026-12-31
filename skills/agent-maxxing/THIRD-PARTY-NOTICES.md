@@ -1,11 +1,15 @@
 # Third-party notices
 
-The guidance on navigation, existing automation, coding standards, steering, tool use and information access draws on Matt Pocock's [retro](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro/SKILL.md) at revision `0cf239c83ccd814b53e8d526dd7bef0e9a49aca3`, distributed under the following [license](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE).
+The following works informed this skill.
+
+- Matt Pocock's [retro](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro/SKILL.md) informed the review of navigation, tooling, automation and avoidable work. [License](https://github.com/mattpocock/skills/blob/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/LICENSE)
+- Lauren Tan's [Reflect](https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack/skills/reflect/SKILL.md), [Correct](https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack/skills/correct/SKILL.md) and [Eval](https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack/skills/poteto-mode/playbooks/eval.md) in pstack informed the selection of durable remedies, controlled comparisons and blind grading. [License](https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack/LICENSE)
 
 ```text
 MIT License
 
 Copyright (c) 2026 Matt Pocock
+Copyright (c) 2026 Lauren Tan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
