@@ -1,6 +1,6 @@
 # Review
 
-Use `review` on its own or as the final check for [implement](../implement/README.md). Identify the change and, when known, its baseline. The reviewer leaves the original workspace untouched.
+Use `review` on its own or as the final check for `implement`. Identify the change and, when known, its baseline. The reviewer leaves the original workspace untouched.
 
 ```sh
 npx skills@latest add jantrw/skills --skill review

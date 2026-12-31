@@ -1,6 +1,6 @@
 # Implement
 
-Use `implement` for a bug fix, feature, refactor or regression test. Install it together with [review](../review/README.md) using the [plugin or CLI](../../README.md#install-skills).
+Use `implement` for a bug fix, feature, refactor or regression test. Install it together with [review](../review/README.md) using the AI Toolkit plugin or the CLI.
 
 ```sh
 npx skills@latest add jantrw/skills --skill implement review

@@ -19,7 +19,7 @@ Read the diff, relevant callers and open feedback. For each material promise, fo
 
 **Try to make a wrong implementation pass the tests.** Trace where the expected result came from. Could setup, a mock, a prompt or a shared helper have supplied the answer or performed the operation? Could a later step hide a failed transition? Show the competing sequence and where the two first differ observably.
 
-Exercise the strongest missing case through the caller. Check new regression tests by removing only the responsible behavior in an isolated copy. Verify the unchanged assertion fails for the intended reason and passes again after restoration. Challenge tests that reject an equally correct implementation. Use `test-audit` only on request or when required by applicable instructions.
+Exercise the strongest missing case through the caller. For new or strengthened regression tests, verify that removing only the responsible behavior in an isolated copy breaks the unchanged assertion for the intended reason. Confirm it passes after restoration. Reuse reliable results for the same revision and probe remaining doubts. Challenge tests that reject an equally correct implementation. Use `test-audit` only on request or when required by applicable instructions.
 
 ## Critique the whole solution
 

@@ -18,7 +18,7 @@ You get numbered proposals for changes the evidence supports. You can accept, re
 
 > Simulate the runner change. Apply the approved guide correction directly.
 
-The agent checks the actual project even if you skip simulation. If a simulation fails or remains inconclusive, that proposal pauses. You decide whether to retry, revise or waive the simulation. A new solution needs approval.
+The agent checks the actual project even if you skip simulation. If a simulation fails or remains inconclusive, that proposal pauses. You decide whether to retry, revise or stop. If a safe simulation is unavailable, you can defer the change or explicitly choose direct application. A revised solution needs approval and its own simulation decision.
 
 ## Compare versions
 

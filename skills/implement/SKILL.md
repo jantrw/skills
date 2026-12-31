@@ -5,7 +5,7 @@ description: Use to implement a fix, feature, refactoring or performance change,
 
 # Implement
 
-Own the change through delivery. Use the matching `review` skill from this toolkit for final review. For a review-only request, use `review` directly. Neither skill grants permission to delegate, publish or change the user's scope.
+Own the change through delivery. Use the matching `review` skill from this toolkit for final review. For a review-only request, use `review` directly. Neither skill grants permission to delegate, commit, publish or change scope.
 
 ## Establish the contract
 
@@ -23,13 +23,13 @@ Before studying the proposed solution or its tests, predict a visible difference
 
 ## Make the smallest complete change
 
-Handle small tasks directly. When authorized, split larger work by independent outcomes. Give implementers clear ownership, agreed interfaces and the test checks above. The original agent coordinates, integrates and handles questions.
+Handle small tasks directly. When authorized, split larger work by independent outcomes. Give implementers clear ownership, agreed interfaces and the test checks above. Route blockers through the lead, who asks once, relays decisions and integrates the work. Pause only dependent tasks.
 
 Compare the local fix with existing solutions and related paths. Could one decision serve them? Trace what the next step discards before adding repeated work. Move checks earlier only when the necessary information is available and effects and order survive. Reconsider added state or exceptions when a simpler design satisfies the same contract.
 
-Run a focused failing check first where feasible. Fix the earliest shared cause in scope. Run affected tests, caller checks and type checks as you go. Inspect commands before execution. Use disposable copies and safe data for experiments, without live services or credentials.
+Run a focused failing check first where feasible. Fix the earliest shared cause in scope. Run affected tests, caller checks and type checks as you go. Retain a runnable regression check for nontrivial changes or explain the gap. Inspect commands before execution. Use disposable copies and safe data for experiments, without live services or credentials.
 
-For each new regression test, disable just the responsible behavior in isolation. The unchanged test must fail at the predicted assertion. A setup error proves nothing. Try a plausible partial fix where another condition could mask the defect. Restore and rerun. Record any gap.
+For each new or strengthened regression test, disable just the responsible behavior in isolation. The unchanged test must fail at the predicted assertion. A setup error proves nothing. Try a plausible partial fix where another condition could mask the defect. Restore and rerun. Record any gap.
 
 For material cost risks, compare complete, correct operations on matched inputs, including a case favoring the simpler design. Check growth and retained resources. Before replacing delegated work, establish what each version preserves or loses. Recheck the integrated result.
 

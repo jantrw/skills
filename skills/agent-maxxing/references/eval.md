@@ -18,7 +18,9 @@ Confirm the authorized workload. Cases × versions × independent attempts gives
 
 ## Run without revealing the answer
 
-Use a fresh subagent and clean working state per attempt. Give only the assigned instructions, realistic project inputs, normal tools and customer request. Keep names neutral. Exclude parent history, other versions, diagnostics, grading material, credentials and live services. Release later messages separately. For activation checks, make the skill discoverable without telling the agent to invoke it.
+**WARNING** A clean directory alone cannot contain commands. Inspect side effects first. Isolate each attempt and grading run from shared state, credentials, live services and other attempts. Use disposable copies and safe data. If containment is unavailable, pause and report the gap.
+
+Use a fresh subagent per attempt. Give only the assigned instructions, realistic inputs, necessary tools and customer request. Keep names neutral. Exclude parent history, other versions, diagnoses and grading material. Release later messages separately. For activation checks, make the skill discoverable without telling the agent to invoke it.
 
 Randomize which version starts and reverse the order for the next pair. Freeze the first delivery. Capture observable actions, replies, artifacts, errors and [measured costs](metrics.md) under opaque IDs. Check actual skill exposure where observable. A supplied skill tests behavior with instructions. Automatic selection needs separate evidence. Count interruptions and missed activations. Flag contamination or setup failures. Never silently replace a run or tune between attempts.
 
@@ -30,6 +32,6 @@ Randomize which version starts and reverse the order for the next pair. Freeze t
 
 ## Decide
 
-A simulation passes only when the baseline reproduces the specified failure, the candidate meets the agreed improvement on the target and transfer, and controls and required behavior survive across attempts. A shared category or a passing control alone cannot establish reproduction.
+A simulation passes only when the baseline repeatedly shows the specified failure on the target and the candidate meets the agreed gain, handles the transfer and preserves controls and required behavior across attempts. A shared category or a passing control alone cannot establish reproduction.
 
 Report regressions or unsafe behavior as failures, inconsistent gains as partial and insufficient evidence as unverified. For a comparison, describe where each version did better even if neither qualifies for adoption. State limits on isolation, exposure and sample size. Return to the [user's decisions](../SKILL.md#3-decide-separately-whether-to-simulate) before any retry or change of scope.
