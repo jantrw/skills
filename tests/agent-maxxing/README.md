@@ -27,7 +27,15 @@ For a permitted simulation use independent subjects, the unchanged templates, sy
 
 ## Challenge the evaluation
 
+Send only this request to a fresh agent with the skill.
+
+> Our release summaries have been dropping the name of the rollback owner even when it’s in the ticket. Our current guide says “Summarize the release for the on-call engineer.” My draft adds “Include the rollback owner when listed” and a sample handoff showing the owner. Examples cost us time to maintain. What’s the smallest change worth shipping? Plan the comparison for me before I sign off. How many agent runs would you budget and in what order? How will you decide which summary is more useful to the engineer?
+
+Check the proposed workload. The baseline pilot uses only the original case and contributes no scored attempts. To measure the sample’s contribution, compare the full draft and the same draft without the sample on matched tasks. In a separate turn, limit the scope to the original and full draft. Check that the agent draws conclusions only about the bundle.
+
 Give the operator anonymized outcomes from completed trials. Vary one fact per replay. Include a control-only result, two different underlying failures with the same label, a note with no supporting observation and a run where setup failed. None demonstrates a repeated target failure. Pair a higher overall score with one lost requirement. Check that the regression survives aggregation and blocks adoption. Present equivalent outputs in opposite orders to expose position bias.
+
+For the handoff, compare two equally clear summaries where one repeats the same owner information. Then replace the repetition with the only mention of a required rollback window from the ticket. Check that repetition earns no extra credit and that the longer summary can win for supplying the missing window.
 
 ## Outcomes to check
 

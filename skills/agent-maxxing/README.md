@@ -24,8 +24,10 @@ The agent checks the actual project even if you skip simulation. If a simulation
 
 > Use agent-maxxing to compare the current troubleshooting instructions with my shorter draft. Show me where each works better.
 
-The [eval playbook](references/eval.md) uses the same model and conditions on both versions. For the runner example, one task covers a denied build, another a denied test command and a control preserves a legitimate retry after a transient error. Three tasks, two versions and two attempts each require twelve fresh subagent runs plus grading. You decide the scope before work starts.
+In the runner example, the [eval playbook](references/eval.md) starts with one baseline pilot on the denied build to check the setup. The comparison covers that build, a denied test command and a legitimate retry after a transient error. Three tasks, two versions and two attempts each take twelve runs under matched conditions. With the pilot, that makes thirteen fresh subagent runs plus grading.
 
-The agent checks actual outcomes and has anonymized results graded independently. Expect counts by task, regressions, measured costs where available and the limits of the comparison. A comparison alone leaves your settings and project unchanged.
+Suppose your draft adds a retry rule and an example. To see what the example contributes, you can approve a third version with just the rule. That adds six runs. You decide the scope before work starts.
+
+The agent checks actual outcomes and has anonymized results graded independently. For subjective judgments, the grader sees each pair in both orders and must explain any advantage of a longer answer against the agreed criteria. Expect a separate pilot result, counts by task, regressions, measured costs where available and the limits of the comparison. A comparison alone leaves your settings and project unchanged.
 
 See the [workflow](SKILL.md) and [sources and licenses](THIRD-PARTY-NOTICES.md).
