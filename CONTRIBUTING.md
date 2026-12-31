@@ -4,7 +4,7 @@ Use Node.js 22 and run `npm ci` to install the development tools. Run `npm run f
 
 On Linux, the [check workflow](.github/workflows/check.yml) runs Vally on each skill before `npm ci`.
 
-For measurable changes, include a [brief benchmark](skills/implement-and-verify/SKILL.md#final-review) in the pull request description. For skill benchmarks, compare the same tasks with the same model and budget.
+Open each pull request with [what changed for users and the evidence](skills/implement-and-verify/SKILL.md#final-review). For skill changes, include a short table comparing agent outcomes on the PR base and head. Verify the claimed gain and resolve any quality regressions before approval.
 
 For changes to project planning interviews, run the [manual interview tests](tests/project-planning.md).
 

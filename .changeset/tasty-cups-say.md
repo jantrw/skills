@@ -2,4 +2,4 @@
 "ai-toolkit": patch
 ---
 
-Have implement-and-verify compare designs on contrasting workloads and include a brief before-and-after benchmark in pull requests for measurable changes.
+Have implement-and-verify compare designs on contrasting workloads and show how the change affects users in each pull request, with before-and-after evidence for measurable outcomes.

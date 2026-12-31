@@ -57,7 +57,7 @@ The same payment can be exported on its own or included in a batch. If correctin
 
 A working export might scan all payments for each daily report. Can it assign each payment once? The agent checks that both designs handle different reporting cutoffs correctly, then measures both through the export for a full year and for a single day where a simple scan may win.
 
-For a measurable change, the pull request description includes a short benchmark against the previous version. For example, an export benchmark might show fewer reads for a full year, more for one day and identical payment IDs in both cases. It names the versions, tests and inputs, gives the figures for each case and flags gaps.
+The pull request opens with the observed benefit. For example, the midnight export test might show that the previous version assigned 8 of 10 payments to the correct day and the proposed version assigned all 10. The agent names both versions and the test, shows any losses or gaps and checks that previously correct payments stayed correct. A higher total can hide a regression.
 
 Suppose the search page loads details for every match, then hides most of them. Can the query apply the same filter before loading details? The agent checks result order and measures the interaction through the next keystroke with both broad and narrow filters. Reviewers withhold approval until material regressions are fixed or a necessary trade-off is justified. Unrelated existing defects stay separate.
 

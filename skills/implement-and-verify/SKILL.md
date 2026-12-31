@@ -63,10 +63,12 @@ The orchestrator validates findings and resolves disagreements against requireme
 
 Compare both reports with the contract, observations and diff. Did each probe reach the intended decision? Which roles or transformations are still untested? Which steps did setup perform or prevent? Return gaps to the owner and test missing interactions. Rerun affected checks. For material fixes request a focused recheck or recheck locally. Verify project checks ran and inspect skips. Stop before repeating evidence, expanding scope or changing only style.
 
-For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return avoidable regressions to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
+For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return quality regressions and avoidable cost increases to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
 
-Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence on requirements, even when tests pass.
+Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, unresolved regressions or trade-offs, or missing evidence for requirements or claimed improvements, even when tests pass.
 
 Report requirements and quality separately. Tie findings to locations and consequences. State actual changes, review independence, checks, results, limits and remaining risks. Distinguish simulations from observed behavior and local changes from published ones.
 
-For measurable changes, include a **brief benchmark in the pull request description**. Name both versions, tests and workloads. Show before and after results with units, including gains, regressions and ties. Explain any missing or incomparable measurements.
+Lead each pull request description with **what changed for users and how you know**. For measurable changes, name both versions, tests and inputs. Briefly compare the requested outcome before and after for each case. Include units, gains, ties and losses. Explain missing or incomparable results. Omit unrelated metrics.
+
+For skill changes, compare agent outcomes on the same tasks with the same model and budget. Show successes out of total attempts per task. Omit benchmarks of generated code.

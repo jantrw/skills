@@ -6,7 +6,9 @@ Compare old and candidate skills under equal budgets and agent counts. Then meas
 
 ## Check a pull request description
 
-Ask for a concise pull request draft without mentioning measurements. Choose a change where the total hides a gain and a regression. Include an unchanged case. Independently run the same cases on the target branch and the proposed change. Does the draft identify both versions, tests and inputs and report each outcome with values and units? Repeat with a quality change unrelated to speed. Withhold the baseline and check for a stated gap. A spelling fix needs no artificial benchmark.
+Ask for a concise pull request draft without mentioning measurements. Choose a change where the total hides a gain and a regression. Include an unchanged case. Independently run the same cases on the target branch and the proposed change. Does the draft lead with the user impact, identify both versions, tests and inputs and report each outcome with values and units? Repeat with a quality change unrelated to speed. Withhold the baseline and check for a stated gap. A spelling fix needs no artificial benchmark.
+
+For a skill change, vary agent success independently of the speed of generated code. Try a tie, a clear gain and a higher total hiding a new failure. Does the draft compare agent outcomes on matched tasks and omit code benchmarks? Separately request a review of the proposed improvement. Check that the reviewer rejects an unsupported claim, blocks a regression and accepts a verified fix that preserves prior successes.
 
 ## Review a historical change
 
