@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
+import { frontmatterError } from "./check-frontmatter.mjs";
 import marketplace from "../.claude-plugin/marketplace.json" with { type: "json" };
 import plugin from "../.claude-plugin/plugin.json" with { type: "json" };
 import codex from "../.codex-plugin/plugin.json" with { type: "json" };
@@ -21,4 +22,19 @@ test("Claude and Codex share the plugin icon", () => {
   assert.equal(codex.interface.logo, plugin.icon);
   assert.equal(codex.interface.composerIcon, plugin.icon);
   assert.ok(statSync(new URL(`../${plugin.icon}`, import.meta.url)).isFile());
+});
+
+test("the public skill names resolve to installable packages", () => {
+  for (const name of [
+    "project-planning",
+    "implement",
+    "review",
+    "agent-maxxing",
+  ]) {
+    const entry = new URL(`../skills/${name}/SKILL.md`, import.meta.url);
+    assert.equal(
+      frontmatterError(readFileSync(entry, "utf8"), name),
+      undefined,
+    );
+  }
 });
