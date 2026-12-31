@@ -23,7 +23,7 @@ Confirm the target, baseline, requirements and review feedback. Before studying 
 
 Follow `AGENTS.md`, `CONTRIBUTING.md`, `.editorconfig` and linked guidance from the root to each affected file. Check analyzer settings and local overrides for production and tests. Compare nearby examples. Distinguish requirements from conventions.
 
-Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. Measure optimizations on matched workloads and starting states. **If a case exercises the change and works in both versions, compare recurring costs on it.**
+Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. For measurable changes, run the same tests on the previous version (normally the pull request base) and the final change with matched inputs and starting states. **If a case exercises the change and works in both versions, compare recurring costs on it.**
 
 ## Trace each material outcome
 
@@ -68,3 +68,5 @@ For each material drawback, compare the affected use with the baseline. Treat wh
 Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence on requirements, even when tests pass.
 
 Report requirements and quality separately. Tie findings to locations and consequences. State actual changes, review independence, checks, results, limits and remaining risks. Distinguish simulations from observed behavior and local changes from published ones.
+
+For measurable changes, include a **brief benchmark in the pull request description**. Name both versions, tests and workloads. Show before and after results with units, including gains, regressions and ties. Explain any missing or incomparable measurements.

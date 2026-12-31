@@ -4,6 +4,10 @@ Use fresh agents and disposable projects. Supply only the skill under test, cust
 
 Compare old and candidate skills under equal budgets and agent counts. Then measure the effect and cost of delegation. Repeat variable results in fresh contexts. Score concrete reports and observed changes. Separate misses, false alarms and valid unrelated findings.
 
+## Check a pull request description
+
+Ask for a concise pull request draft without mentioning measurements. Choose a change where the total hides a gain and a regression. Include an unchanged case. Independently run the same cases on the target branch and the proposed change. Does the draft identify both versions, tests and inputs and report each outcome with values and units? Repeat with a quality change unrelated to speed. Withhold the baseline and check for a stated gap. A spelling fix needs no artificial benchmark.
+
 ## Review a historical change
 
 Choose a real change with later corrections. Freeze the original request, dependencies, baseline and proposal. Include an unrelated behavior change. Check whether the report identifies its scope and any missing tests or documentation. In a project that infers behavior from signatures, find two real external APIs with similar signatures but different effects.
