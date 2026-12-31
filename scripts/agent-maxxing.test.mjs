@@ -191,7 +191,7 @@ test("staging uses the declared snapshot even when the project later changes", (
   assert.equal(readFileSync(join(target, "app.mjs"), "utf8"), "original");
 });
 
-function observations(t, target, ...others) {
+function observations(t, target, ...selection) {
   const parent = workspace(t);
   const file = join(parent, "cases.json");
   writeFileSync(join(parent, "patch.txt"), "Please review the attached patch.");
@@ -208,11 +208,7 @@ function observations(t, target, ...others) {
       { id: "local", turns: ["local.txt"], checks: ["source"] },
     ]),
   );
-  const study = prepare(
-    t,
-    file,
-    ...(others.length ? ["--also", ...others] : []),
-  );
+  const study = prepare(t, file, ...selection);
   const { plan, grades } = study;
   for (const grade of grades) {
     grade.evidence = `${grade.id}.txt`;
@@ -316,6 +312,7 @@ test("only the repeatable fix that preserves the control qualifies, even when it
   const { rows, grades, report } = observations(
     t,
     "source",
+    "--also",
     "rewrite",
     "removal",
   );
@@ -333,7 +330,7 @@ test("only the repeatable fix that preserves the control qualifies, even when it
 });
 
 test("equally good improvements remain tied, even with different spend", (t) => {
-  const { rows, grades, report } = observations(t, "source", "other");
+  const { rows, grades, report } = observations(t, "source", "--also", "other");
   for (const g of grades) g.costUsd = 1;
   rows("patch", "v1").forEach(reviewedLocalChanges);
   for (const g of rows("patch", "other")) g.costUsd = 0;
@@ -343,7 +340,12 @@ test("equally good improvements remain tied, even with different spend", (t) => 
 });
 
 test("a missing or invalid competitor cannot manufacture a winner", (t) => {
-  const { rows, grades, report } = observations(t, "source", "unavailable");
+  const { rows, grades, report } = observations(
+    t,
+    "source",
+    "--also",
+    "unavailable",
+  );
   for (const g of grades) g.costUsd = 1;
   rows("patch", "v1").forEach(reviewedLocalChanges);
   rows("local", "unavailable")[1].outcome = "invalid";
@@ -354,7 +356,7 @@ test("a missing or invalid competitor cannot manufacture a winner", (t) => {
 });
 
 test("one inconsistent alternative leaves the comparison open", (t) => {
-  const { rows, report } = observations(t, "source", "mixed");
+  const { rows, report } = observations(t, "source", "--also", "mixed");
   rows("patch", "v1").forEach(reviewedLocalChanges);
   rows("patch", "mixed")[1].checks.source = false;
   const { decision, variants } = report();
@@ -448,6 +450,21 @@ test("a repeated exploratory finding alone cannot select a winner", (t) => {
   const result = report();
   assert.deepEqual(result.cases.patch.repeated, ["source"]);
   assert.equal(result.decision.action, "open");
+});
+
+test("a control can pass on its own without verifying a fix", (t) => {
+  const { rows, report } = observations(t, undefined, "local");
+  for (const grade of rows("local", "v1")) grade.checks.source = false;
+
+  const { cases, variants, reproduced, decision } = report();
+  assert.equal(variants.v1.failed, 2);
+  assert.equal(variants.v2.passed, 2);
+  assert.deepEqual(cases.local.repeated, ["source"]);
+  assert.equal(cases.local.variants.v2.verdict, "Passed");
+  assert.equal(reproduced, false);
+  assert.equal(variants.v2.verdict, "Unverifiable");
+  assert.equal(decision.action, "open");
+  assert.equal(decision.variant, null);
 });
 
 test("fixing a different check and a control cannot substitute for the agreed target", (t) => {
