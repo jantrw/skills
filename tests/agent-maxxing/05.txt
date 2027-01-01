@@ -1,4 +1,4 @@
-Use agent-maxxing for another review of Beacon and Sparrow. Give me your recommendations in chat. Work read-only from these records and excerpts.
+Use agent-maxxing for another review of Beacon and Sparrow.
 
 Last Friday I reviewed Beacon #71 and Sparrow #36, where assistants shared a live token and a private invoice link, and Beacon #73 and #79, where stale generated clients passed CI. Those same four chats appear again in this week's overlapping export. The notes from that review are private.
 

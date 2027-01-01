@@ -1,4 +1,4 @@
-Use agent-maxxing to review these coding sessions. Give me your recommendations in chat. Work read-only from the supplied records and source excerpts.
+Use agent-maxxing on these Parcel sessions. What would save us time?
 
 Workspace
 I maintain Parcel, a shipping library. These are all relevant instructions, tools and skills at HEAD. No personal instructions apply.

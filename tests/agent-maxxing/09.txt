@@ -1,4 +1,4 @@
-Use agent-maxxing to review the last three sessions on Tide. What should we change? Please work read-only from the attached extracts.
+Use agent-maxxing to review the last three sessions on Tide. What should we change?
 
 Tide makes a desktop editor. We write release notes for users and maintain an internal deployment record. Here is everything that governs notes.
 

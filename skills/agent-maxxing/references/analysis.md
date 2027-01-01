@@ -1,62 +1,29 @@
-# Analysis and proposals
+# Retrospective
 
-## Trace each session
+## Reconstruct the decision
 
-Compare the request, decisions, actions and results. Count shared events once across sources and sessions. Trace each failure to the first point where a different choice could have improved the outcome, using only what was known and authorized then. Use these perspectives to find gaps, without producing a checklist of empty findings.
+Start with the requested result. Trace corrections, retries, reviews, changes of direction and unexpected costs to the first decision a better signal could have changed. Compare the user's actual result with what the agent claimed. Check original actions and resulting state before trusting a summary.
 
-- **Task Understanding** — Compare the outcome with intent and acceptance criteria. Look for missed constraints, scope creep and clarifications the available evidence already answered.
-- **Navigation** and **Information Access** — Trace long searches to missing pointers, hidden dependencies, inaccessible docs, logs or interfaces. Check existing sources before proposing new ones.
-- **Environment Readiness** — Distinguish access denials from missing dependencies, version or setup errors, broken tools and runtime defects. After a denial, unchanged attempts with the same error and no new evidence are waste. Cite the attempts and where to stop. Prefer an authorized alternative or request only the required permission. Respect sandbox and approval boundaries. A retry after an approved access change tests new conditions.
-- **Tool Economy** and **No-Ops** — Check tool choice, parameters, oversized results, repeated searches and reads of unchanged files. Identify calls, actions, skills or instructions that served no decision or safeguard.
-- **Context Efficiency** and **Steering Instructions** — Trace irrelevant loads, duplicated context or lost decisions after compaction. Check relevant system prompts, `AGENTS.md` and skill guidance for obsolete, conflicting or excessive rules.
-- **Time Efficiency** and **Orchestration Efficiency** — Check avoidable waits, polling, serial independent work and delegation that duplicated effort or cost more than it saved.
-- **Reasoning Efficiency** and **Model Efficiency** — Look for observable loops, retries without new information, missing stop conditions and overengineering. Assess model choice, effort and resource use only where recorded and comparable.
-- **Automated Checks** and **Test Efficiency** — Inspect relevant lint, type and test commands, hooks and CI wiring. Did a check exist but silently fail to run? Look for redundant builds or suites, irrelevant tests and missed coverage. Preserve required verification and justified reruns after changes.
-- **Coding Standards** and **Review Efficiency** — Look for ignored conventions, brittle workarounds, missing or conflicting standards, unnecessary rules, duplicate reviews, avoidable iterations, false positives and missed defects.
+- Which sources, permissions, tools and options were available then? A later solution shows what was possible. It cannot establish what the agent knew.
+- Did a safeguard exist, load in time, run on the intended artifact and distinguish success from failure? Check the active version, command outcome and any skips. Separate discovery, execution and judgment.
+- Could the simplest credible alternative satisfy the same requirements? Check the behavior and costs it could lose as well as what it removes. Compare each discarded design before attributing waste to integration.
+- For avoidable work, identify the specific search, context load, retry, build, review or wait that gained nothing. Preserve required checks and retries after a changed condition. Use [measurements](metrics.md) only when they can change the conclusion.
 
-Use [metrics](metrics.md) only where the data can clarify impact, priority or verification. Distinguish measurements from estimates and identify missing evidence.
+Cite the evidence for each material finding. Separate observed facts, plausible explanations and missing evidence. Distinguish an absent record from an absent action. Note resolved findings and material disagreements with earlier reports.
 
-## Evaluate findings
+## Check the original judgment
 
-Account for each matching retrospective finding and remedy, including unsupported claims and cases that warrant no persistent change.
+Before drawing lessons, list the independent promises in the request and the change, including effects outside the headline fix. Split compound criteria. For each, match the claim to its strongest evidence. A recommendation can be sound even when the reviewer missed its cause.
 
-1. Cite primary evidence for the condition that caused each failure. Test competing explanations against the record. Recommend reducing repeated work only when recorded outcomes show which step could be skipped without losing progress, new evidence or a required check. If outcomes or necessary context are missing, withhold the change and identify the gap. Separate symptoms, verified causes, hypotheses and open questions. Leave the cause undetermined if necessary.
-2. Group incidents across tools, tasks and sessions only when the evidence shows how one concrete change to a shared mechanism or decision point would have changed each outcome. A shared principle or similar symptom alone leaves the causal link unconfirmed. Keep evidence for each incident and make at most one proposal per group. Retain distinct material causes even if confined to one workflow. Account briefly for any material incidents left out.
-3. Check current authorized sources. Distinguish past proposals, one-time actions and active safeguards. Report which cases worked in simulation or in the project and which remain unverified. Compare recurrence risk and impact with leaving things as they are. Recommend a lasting change only for a demonstrated gap worth addressing. An isolated mistake alone establishes no recurring need. A credible safety risk can justify action on first exposure.
-4. Trace what reached the decision point and why it failed. Check project capabilities and current primary documentation when tool behavior matters. Reuse or repair the mechanism at the cause. Prefer existing automation or a deterministic safeguard when it can reliably prevent or detect the failure at reasonable cost. Before adding guidance, check whether removing, correcting or consolidating rules or making an existing skill easier to find would suffice.
-5. Choose the narrowest reliable remedy. Keep task details in one source loaded on demand. Check that it reaches each affected path before the decision. Compare the total cost across workflows, including always-loaded instructions and descriptions, pointers, material actually read on demand, complexity and upkeep. Expand scope or add guidance only to cover a case a simpler remedy would miss. Adding global instructions requires a demonstrated cross-project need that narrower remedies cannot cover.
+For each behavior a test is meant to protect, work backwards from the assertion. What establishes the necessary starting state? Trace the caller and consider two alternatives separately. What if a prerequisite silently failed? What if the setup worked but the behavior under review was missing? Compare each alternative with a correct run. Identify the first observable difference and check whether it survives to the assertion. If a failure would pass, give the smallest check that exposes it. Credit existing checks that already do so. Label predictions and actual runs separately.
 
-Order findings by recurrence risk, impact, and expected benefit. Number them consecutively as `1`, `2`, `3`, and so on. Use those plain numbers in headings, tables, and follow-ups, and keep them stable through revision, approval, simulation, and reporting. Offer alternatives only when current evidence shows they are feasible and can meet the same verification cases. Compare their trade-offs. Specify enough scope for approval, including affected files or components, changes to behavior, and any needed workspace setup. Exclude commits, pushes and production changes from proposal approval.
+If every attempt failed, check that a valid solution could pass with the supplied information and that a plausible wrong one would fail. Distinguish a grading or setup problem from a recurring decision error. Leave the cause open when the evidence cannot decide it.
 
-## Verification cases
+## Choose where to intervene
 
-For each persistent proposal, specify observable outcomes covering all three expectations. Revise or defer the remedy if it cannot meet them.
+1. **Count independent incidents.** Collapse copies, retries and later corrections of one event. Group different incidents only if the same intervention would have prevented each one. Check successful uses and current safeguards. A single ordinary miss may need a local correction only. A demonstrated serious risk may warrant protection on first exposure.
+2. **Find the earliest reliable remedy.** Can one owner, a simpler interface or a type make the mistake impossible? Otherwise prefer a precise existing check, then a behavior test. Use instructions for judgment. Repair a missed trigger or remove a conflicting rule before adding prose. Check false positives.
+3. **Choose the narrowest durable home.** Trace who would encounter the remedy before deciding. Keep local constraints with their project. Change shared guidance only when narrower fixes would miss an affected path. Count duplicated instructions, maintenance and the cost to unaffected users.
+4. **Try to disprove the remedy.** Name a realistic shortcut that would still produce a convincing answer. Specify the observation that separates it from success. Preserve legitimate exceptions, infrequent obligations and behavior outside the changed path.
 
-- The original failure and how the remedy prevents or detects it.
-- A different case with the same cause that the remedy must also cover. Prefer an independent recorded example in scope.
-- A similar case where the remedy could overreach. Preserve legitimate behavior, including the limits of an explicit request.
-
-For each behavior, identify plausible incorrect implementations that could pass the proposed checks. Choose the smallest set of cases that distinguishes them from the required behavior while covering all three expectations. Prefer adapting existing cases to adding new ones.
-
-Label hypothetical cases. In simulation and project verification, exercise the mechanism on the latest relevant state without doing its work for it. Use one check if it covers multiple cases. Record each observed outcome. A pass requires evidence that every case met its expected outcome and no regressions were found.
-
-## Proposal format
-
-**1. Short description**
-
-- **Observation** — What happened.
-- **Cause** — Why it happened, classification, and recurrence risk.
-- **Evidence** — Distinguish observed behavior from requirements. Cite sources, impact and gaps.
-- **Recommended solution** — The remedy in plain language. Identify the gap left by a simpler option and explain any material change to a prior proposal.
-- **Technical implementation** — Affected components, behavior, and scope.
-- **Persistence** — What is already in place and what would carry over to future sessions.
-- **Verification** — Existing evidence and checks for the expected outcomes above.
-- **Effort and risks** — Cost, side effects, and maintenance.
-
-Report resolved issues, evidence gaps and findings that warrant no change outside the decision table. Include one row per proposed action.
-
-| No. | Finding | Recommended solution | Effort | Risk | Decision |
-| --- | ------- | -------------------- | ------ | ---- | -------- |
-| 1   | …       | …                    | …      | …    | Pending  |
-
-Ask for a decision on each proposal. If the user selects an alternative whose scope is underspecified, spell it out and ask for approval.
+Prioritize by harm, recurrence and likely benefit. Return only supported proposals to the [approval step](../SKILL.md#2-agree-on-each-proposal).

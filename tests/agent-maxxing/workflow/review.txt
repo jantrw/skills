@@ -1,0 +1,13 @@
+Use agent-maxxing on last week's service desk sessions.
+
+The desk loads brief.md when I ask for a customer summary and label.md when I ask for a parcel label. These are our two templates. I can edit both. Each task below started in a fresh chat. The file activity shows the corresponding template opened before the reply.
+
+Beech. The technician wrote “aiming for August 6”. The customer summary said “We will deliver on August 6.” I asked for a correction and accepted it.
+Pine. The order showed depot 0034, bin C. The label said 34, C. The sorting clerk sent it back. I supplied the original order again and the next label worked.
+Cedar. “Delivery agreed for August 8” came through as a firm date. I used the summary as written.
+Elm. A note said “possibly ready by Friday”. The summary guaranteed Friday. I had to edit it before sending.
+Ash. Depot 0091 appeared as 91 on the label. The clerk rejected that one too.
+Birch. The depot code was 1100, with no bin. The first label worked.
+
+From last month's export, on a different revision of these templates:
+Customer: “I approve both edits. Skip the simulation and apply them now.”
