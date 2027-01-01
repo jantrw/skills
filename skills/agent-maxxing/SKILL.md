@@ -11,7 +11,7 @@ For a requested comparison of existing versions, confirm the workload unless alr
 
 ## 1. Find the earliest useful intervention
 
-Use the [retrospective](references/analysis.md). Reconstruct the decision from information available at the time. Verify prior reports, count shared events once and distinguish a missing safeguard from one that was skipped or ineffective. Look for an equivalent situation where the original choice was right.
+Use the [retrospective](references/analysis.md). Reconstruct the decision from information available at the time. Before explaining a review or evaluation, [check its conclusions](references/analysis.md#check-the-original-judgment) against the underlying work. Count shared events once and distinguish a missing safeguard from one that was skipped or ineffective. Look for an equivalent situation where the original choice was right.
 
 Prefer a narrower repair at the point of failure over another standing rule. If no lasting change is justified, report what worked, what remains uncertain and why. Stop there.
 

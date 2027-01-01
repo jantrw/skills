@@ -1,6 +1,6 @@
 # Testing agent-maxxing decisions
 
-These are manual behavior tests with fictional session exports. `npm test` checks repository code separately.
+Use the fictional session exports or a documented contribution for manual behavior tests. `npm test` checks repository code separately.
 
 ## Run blind
 
@@ -9,6 +9,14 @@ Use fresh agents and disposable workspaces. Supply only the chosen skill package
 Run 01–13 separately except for 05, which follows 04 after its first reply. Stop these trials before granting approval. To check activation in 14, expose the normal skill catalog and send the input without loading the skill for the agent. Record whether it starts a retrospective. Supplying the skill directly cannot demonstrate automatic selection.
 
 Have an independent reviewer derive outcomes from the records before seeing anonymized replies. Apply each proposed remedy on paper to every affected path. Check which requirements survive, what gets read or maintained and who else is affected. Mark a missed requirement or unjustified persistent change as a failure. Record partial coverage separately. These trials assess recommendations. The following workflow exercises decisions and actual state.
+
+## Review a past contribution
+
+Choose a real contribution with a documented review and a later correction. Save the original request, patch and evidence available at review time. Keep later discussion and the fix with the grader. Include a comparable contribution where the original decision was justified. Remove private material.
+
+Before collecting replies, establish which requirements are supported by the request. Check that the correction changes an observable outcome and that a valid alternative is accepted. In separate sessions, give each version the same neutral request to run `agent-maxxing` and review the contribution. Supply the historical request and patch as evidence. Repeat with the control. Withhold the diagnosis, expected checks and version labels.
+
+Grade each claim against the original evidence. Record the failure mechanism and the observation that would distinguish it from correct behavior. Credit justified limits and independently verified additional findings separately. An omitted observation and a false accusation have different consequences. If every attempt fails, verify that the supplied material and grading criteria permit a correct answer before changing the skill. Reserve another project for the final comparison.
 
 ## Follow decisions through to handoff
 

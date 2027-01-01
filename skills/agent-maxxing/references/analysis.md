@@ -11,6 +11,14 @@ Start with the requested result. Trace corrections, retries, reviews, changes of
 
 Cite the evidence for each material finding. Separate observed facts, plausible explanations and missing evidence. Distinguish an absent record from an absent action. Note resolved findings and material disagreements with earlier reports.
 
+## Check the original judgment
+
+Before drawing lessons, list the independent promises in the request and the change, including effects outside the headline fix. Split compound criteria. For each, match the claim to its strongest evidence. A recommendation can be sound even when the reviewer missed its cause.
+
+For each behavior a test is meant to protect, work backwards from the assertion. What establishes the necessary starting state? Trace the caller and consider two alternatives separately. What if a prerequisite silently failed? What if the setup worked but the behavior under review was missing? Compare each alternative with a correct run. Identify the first observable difference and check whether it survives to the assertion. If a failure would pass, give the smallest check that exposes it. Credit existing checks that already do so. Label predictions and actual runs separately.
+
+If every attempt failed, check that a valid solution could pass with the supplied information and that a plausible wrong one would fail. Distinguish a grading or setup problem from a recurring decision error. Leave the cause open when the evidence cannot decide it.
+
 ## Choose where to intervene
 
 1. **Count independent incidents.** Collapse copies, retries and later corrections of one event. Group different incidents only if the same intervention would have prevented each one. Check successful uses and current safeguards. A single ordinary miss may need a local correction only. A demonstrated serious risk may warrant protection on first exposure.

@@ -20,6 +20,10 @@ You get numbered proposals for changes the evidence supports. You can accept, re
 
 The agent checks the actual project even if you skip simulation. If a simulation fails or remains inconclusive, that proposal pauses. You decide whether to retry, revise or stop. If a safe simulation is unavailable, you can defer the change or explicitly choose direct application. A revised solution needs approval and its own simulation decision.
 
+> Use agent-maxxing to review our pull request against the original issue. What did our checks establish, and what remains uncertain?
+
+The agent compares the claims in the review with what the checks could actually observe. For example, a test might pass even if the operation never ran because its input already matched the expected result. The agent explains how to distinguish those outcomes and identifies what the test still protects. If every attempt failed an evaluation, it also checks whether the task and grader allowed a valid solution.
+
 ## Compare versions
 
 > Use agent-maxxing to compare the current troubleshooting instructions with my shorter draft. Show me where each works better.
