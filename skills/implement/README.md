@@ -24,6 +24,10 @@ The original agent owns integration and user questions. For larger tasks it can 
 
 The final review uses the matching `review` skill. For changes to behavior, tests, design or a large document, fresh reviewers work independently when available and authorized. More reviewers can cover separate risks. The original agent checks small editorial edits itself and explains any limits on independent review.
 
-The [workflow](SKILL.md) ends with the change, the checks that ran and any unresolved risk. Both skills include their own test guidance. An optional `test-audit` installation is used only when requested or required by your instructions.
+## What counts as done
+
+The first handoff should need no material correction from you. If an existing billing calendar already handles the cutoff and time zone, the agent should try it before shipping a second calculation. If refunds follow a different calendar, sharing the rule could drop a valid exception. The agent checks both cases, fixes confirmed issues and verifies the final result before handing it back. A genuine policy choice still belongs to you.
+
+The [workflow](SKILL.md#definition-of-done) ends with the change, the checks that ran and any unresolved risk. Both skills include their own test guidance. An optional `test-audit` installation is used only when requested or required by your instructions.
 
 See [sources and license](NOTICE.md).

@@ -18,6 +18,8 @@ The reviewer starts with the request and a working control. For an export, a cor
 
 For the search change, the reviewer follows the full interaction. If typing the same query twice now avoids a request, does reopening a saved query also benefit? The reviewer counts requests for both routes and checks whether reopening requires fresh results.
 
-Every reviewer checks conventions, clarity, efficiency and the smallest complete design. A focused finding identifies the affected line, a way to observe the problem and its consequence. The report distinguishes confirmed problems, missing evidence and optional refinements. A sound patch can pass unchanged.
+## What counts as done
+
+The [first verdict](SKILL.md#definition-of-done) tells you what must change before acceptance and why. A focused finding identifies the affected line, a way to observe the problem and the smallest correction. For example, reusing a search result across accounts could show another user's data. A shorter cache key that loses this distinction is a regression. If two designs protect the same guarantees at comparable cost and fit the project, a preference between them need not hold up the change.
 
 See the [review workflow](SKILL.md), [counterexamples](references/probes.md) and [sources and license](NOTICE.md).

@@ -9,7 +9,7 @@ Own the change through delivery. Use the matching `review` skill from this toolk
 
 ## Establish the contract
 
-Identify the requested target and baseline. Preserve unrelated edits. Read the applicable project instructions, contribution rules and nearby examples, including local overrides for code and tests. Resolve consequential conflicts with the user.
+Identify the requested target and baseline. Preserve unrelated edits. Read the applicable project instructions, contribution rules and nearby examples, including local overrides for code and tests. Resolve routine choices from that evidence. Ask only for missing authority or consequential decisions the evidence cannot settle.
 
 Before studying the proposed solution or its tests, predict a visible difference and a nearby case that must stay correct. Use the request, an authoritative rule or an independent observation. Trace a real caller to what it consumes, including side effects. Reproduce the reported failure under the original conditions. For a refactor, capture behavior to preserve.
 
@@ -39,4 +39,12 @@ Load `review` from the same toolkit version. For behavior, tests, design or a la
 
 For small editorial edits or unavailable delegation, apply `review` yourself and disclose the limits. If the skill is missing, report the unmet dependency. Never claim an independent review you could not perform.
 
-Validate findings against evidence. Fix confirmed issues in scope and recheck affected paths, including interactions between assignments. Inspect the final diff, required project checks and skips. Report the outcome, evidence, review independence and remaining risks.
+## Definition of done
+
+Before handing back the first result, check the integrated diff as a maintainer would. Which change would you ask the author to make before accepting it?
+
+- Verify each required outcome through its callers, including preserved behavior and regression coverage on independent paths. Account for required project checks and skips.
+- Justify each edit against the request. Look for an existing operation that could own the decision. Try removing extra steps, state or abstractions. Keep the simpler version when it preserves clarity, behavior and cost. Follow local conventions in code and tests.
+- Check material performance claims and risks on the complete operation. Validate review findings, make supported corrections in scope without waiting for a follow-up and rerun affected checks after the last edit, including interactions between assignments.
+
+Respect the requested output format. When reporting, give the outcome, decisive evidence, review independence and remaining risks. Identify missing proof or a blocked decision before claiming completion. Leave equally sound alternatives alone.

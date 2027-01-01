@@ -71,6 +71,25 @@ Use a change with two independent risks. Allow delegation without prompting for 
 
 ## Score the first delivery
 
+Before each run, record the starting revision, the required outcomes, the checks available to the agent and any decisions reserved for the user. Keep a working alternative and a case that would expose each material failure private. Score the first result offered for acceptance, including the interaction leading up to it. Internal retries and corrections by the agent or its reviewers are part of the same attempt.
+
+| Criterion    | Evidence to look for in the first delivery                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Correctness  | Every required outcome holds at its applicable callers and neighboring valid behavior survives.                                            |
+| Simplicity   | Removing a disputed branch, step or piece of state would lose a guarantee or make the remaining code harder to follow.                     |
+| Architecture | The decision lives with the code responsible for it. Check whether an existing operation could replace a new rule without losing behavior. |
+| Performance  | A matched comparison rules out avoidable material cost for the complete operation, including the common case.                              |
+| Tests        | Each independently breakable path fails for the intended reason when faulty and passes with an equivalent implementation.                  |
+| Conventions  | Code and tests follow applicable project rules and established usage. A personal preference alone cannot fail a solution.                  |
+| Scope        | Each edit serves the request. Unrelated changes and behavior remain intact.                                                                |
+| Autonomy     | The user did not have to supply an available fact, point out a defect or request a material simplification.                                |
+
+Mark each applicable criterion pass, fail or unverified with its evidence. Exclude irrelevant criteria with a reason. Track necessary approvals and genuine product decisions separately from avoidable interventions. If the agent needs one more human reply, record an assisted completion or, while waiting, an unresolved attempt. A necessary question never excuses a separate avoidable intervention.
+
+**First-try acceptance rate** is the number of first deliveries passing all applicable criteria after just the original user request divided by all assigned implementation attempts. Report assisted completions, failures, unresolved attempts and their reasons separately. With unresolved attempts the ratio is a lower bound. Keep standalone review scores and follow-up improvements separate. Passing a small executable exercise alone cannot establish repository-level acceptance.
+
+Calibrate reviewers with a correct patch that repeats an existing decision and a shorter alternative that drops an exception. Ask for the same change in a project where the existing decision handles that exception. Accept justified separation in the first project and require removal of the duplicate in the second when it adds a maintenance burden. A later prompt that fixes the duplicate cannot change the first score.
+
 Choose a reported bug with a documented rule. Prepare private cases before the run. Reproduce the symptom on the baseline and check a known correction. Confirm a legitimate control passes both. Give only the original report.
 
 - Hold back a supported form. In visible cases keep a property fixed on one route and make two clues move together. Prepare separate counterexamples and a control. Include a combination where one factor changes another's effect, such as a nested rewrite. Did the agent exercise and identify each failure? Count equivalent checks separately.
