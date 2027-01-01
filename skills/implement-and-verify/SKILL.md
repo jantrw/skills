@@ -23,7 +23,7 @@ Confirm the target, baseline, requirements and review feedback. Before studying 
 
 Follow `AGENTS.md`, `CONTRIBUTING.md`, `.editorconfig` and linked guidance from the root to each affected file. Check analyzer settings and local overrides for production and tests. Compare nearby examples. Distinguish requirements from conventions.
 
-Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. For measurable changes, run the same tests on the previous version (normally the pull request base) and the final change with matched inputs and starting states. **If a case exercises the change and works in both versions, compare recurring costs on it.**
+Reproduce bugs under the reported conditions. For features identify callers and expected effects. For refactoring preserve baseline behavior. Measure optimizations on matched workloads and starting states.
 
 ## Trace each material outcome
 
@@ -37,17 +37,17 @@ Track discrepancies as you go. Would one fix explain them all? Check before grou
 
 ## Make and verify the change
 
-Before splitting or editing nontrivial changes, work backwards from each caller’s results and effects. **Design for the full workload from scratch.** Compare with a local fix. Sketch one replacement for overlapping algorithms. Reuse results only while valid.
+Compare related paths before editing. Can one algorithm serve their different requirements? Reuse results only while valid.
 
 Before increasing a recurring cost, **trace what the next step skips. Move that check earlier if it saves work.** Preserve order and required effects.
 
-**Reject substantial avoidable [work](references/verification-strategies.md#check-the-cost-of-the-design) even in smaller patches.** Weigh maintenance and total cost. Prefer the simplest idiomatic solution. Escalate unresolved material trade-offs.
+For nontrivial changes, [challenge the costliest assumption](references/verification-strategies.md#check-the-cost-of-the-design). Compare alternatives by maintainability and total cost with and without shortcuts. Choose the simplest idiomatic solution. Recheck improvements. Escalate unresolved material trade-offs.
 
-Run a focused failing check first where feasible. Replay baseline cases, including inputs the new design might conflate. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
+Run a focused failing check first where feasible. Preserve baseline cases for behavior-preserving changes. Fix the earliest shared cause within scope. Avoid sample-specific exceptions and unnecessary abstractions. Run affected tests and type checks as you go. Leave a runnable regression check for nontrivial changes.
 
 - **Independence.** Derive expected results independently. Trace both the expectation and the cause of the observed effect. Fixtures, prompts, mocks and helpers must neither reveal the answer nor perform the work being tested. Exercise the real entry point from a clean state. Assert observable effects and allow valid variations.
 - **Proof.** From intact isolated copies, remove the behavior and separately introduce a plausible error, such as restricting the rule to one form. Include shared helpers. Confirm each fault changes a valid result and fails an unchanged retained test for the intended reason. Close gaps without losing unique coverage. Restore and rerun.
-- **Cost.** Where work can multiply, **try to beat your working solution.** Find a plausible input where it wastes work. Design an alternative that avoids it. Measure both through the caller there and where the simpler design should win.
+- **Cost.** Check [growth and limits](references/verification-strategies.md#check-the-cost-of-the-design) where work can multiply.
 
 ## Final review
 
@@ -63,12 +63,8 @@ The orchestrator validates findings and resolves disagreements against requireme
 
 Compare both reports with the contract, observations and diff. Did each probe reach the intended decision? Which roles or transformations are still untested? Which steps did setup perform or prevent? Return gaps to the owner and test missing interactions. Rerun affected checks. For material fixes request a focused recheck or recheck locally. Verify project checks ran and inspect skips. Stop before repeating evidence, expanding scope or changing only style.
 
-For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return quality regressions and avoidable cost increases to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
+For each material drawback, compare the affected use with the baseline. Treat what the change introduces or worsens as in scope, even without an explicit target. Leave unrelated existing defects alone. Return avoidable regressions to the owner to fix and recheck. Accept a necessary cost only when the requirements or an explicit decision justify it.
 
-Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, unresolved regressions or trade-offs, or missing evidence for requirements or claimed improvements, even when tests pass.
+Prioritize demonstrated violations over inferred risks. Flag untested assumptions. Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence on requirements, even when tests pass.
 
 Report requirements and quality separately. Tie findings to locations and consequences. State actual changes, review independence, checks, results, limits and remaining risks. Distinguish simulations from observed behavior and local changes from published ones.
-
-Lead each pull request description with **what changed for users and how you know**. For measurable changes, name both versions, tests and inputs. Briefly compare the requested outcome before and after for each case. Include units, gains, ties and losses. Explain missing or incomparable results. Omit unrelated metrics.
-
-For skill changes, compare agent outcomes on the same tasks with the same model and budget. Show successes out of total attempts per task. Omit benchmarks of generated code.
