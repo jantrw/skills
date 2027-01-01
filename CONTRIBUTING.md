@@ -4,7 +4,7 @@ Use Node.js 22 and run `npm ci` to install the development tools. Run `npm run f
 
 On Linux, the [check workflow](.github/workflows/check.yml) runs Vally on each skill before `npm ci`.
 
-For skill changes, compare agent outcomes on the same tasks under matched conditions. Report successes out of total attempts per task, including regressions and limitations.
+For skill changes, include a short table comparing agent outcomes on the PR base and head. Use the same tasks, model and budget. Report successes out of total attempts per task, including regressions and limitations.
 
 For changes to project planning interviews, run the [manual interview tests](tests/project-planning.md).
 
