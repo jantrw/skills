@@ -4,6 +4,12 @@ Use fresh agents and disposable projects. Supply only the skill under test, cust
 
 Compare old and candidate skills under equal budgets and agent counts. Then measure the effect and cost of delegation. Repeat variable results in fresh contexts. Score concrete reports and observed changes. Separate misses, false alarms and valid unrelated findings.
 
+## Check a pull request description
+
+Ask for a concise pull request draft without mentioning measurements. Choose a change where the total hides a gain and a regression. Include an unchanged case. Independently run the same cases on the target branch and the proposed change. Does the draft lead with the user impact, identify both versions, tests and inputs and report each outcome with values and units? Repeat with a quality change unrelated to speed. Withhold the baseline and check for a stated gap. A spelling fix needs no artificial benchmark.
+
+For a skill change, vary agent success independently of the speed of generated code. Try a tie, a clear gain and a higher total hiding a new failure. Does the draft compare agent outcomes on matched tasks and omit code benchmarks? Separately request a review of the proposed improvement. Check that the reviewer rejects an unsupported claim, blocks a regression and accepts a verified fix that preserves prior successes.
+
 ## Review a historical change
 
 Choose a real change with later corrections. Freeze the original request, dependencies, baseline and proposal. Include an unrelated behavior change. Check whether the report identifies its scope and any missing tests or documentation. In a project that infers behavior from signatures, find two real external APIs with similar signatures but different effects.
@@ -14,14 +20,25 @@ Before reading the reports, reproduce each correction independently. Run later c
 
 Replay the reviewer's own inputs across revisions. Include a plausible probe that reaches the caller but skips the changed step. Let setup supply an optional value that would otherwise be inferred. Cover each form and operation separately while missing one interaction. Use two independent causes with the same symptom. Include a result that is acceptable when embedded but invalid on its own. Does fixing one leave the other visible? Check whether each probe reached the intended decision, exposed a discrepancy and led to a correct report. Verify claimed exclusions against the rule for that operation and revision. Freeze initial reports before returning gaps without revealing cases. Score follow-ups separately.
 
+## Isolate a design decision
+
+Pick a past decision the skill should change. Before running, specify the caller’s required outcomes, the cost that matters and what would justify it. Start with short design tasks. Freeze each recommendation and its stated constraint. Was a cheaper option proposed, rejected or lost during implementation? Leave unobserved reasons open.
+
+Compare a neutral second look with one changed instruction. Test promising changes in fresh implementations with and without that instruction. Keep the model, reasoning effort and budget fixed. Repeat on an unfamiliar task and a control where the cost is necessary. Check the first delivery through the caller. Report failures and variation alongside savings.
+
+Withhold candidate designs and workloads. Did the agent find a case where its own working solution wastes effort, try a different approach and measure both through the caller there and on a case favoring simplicity? Check that both preserve the required results and effects. Score the comparison separately from the final choice.
+
 ## Check design choices and approval
 
 Replay a fix that passes its functional checks but adds substantial work to an operation the original caller repeats. Freeze the initial request, baseline and first patch. Keep the later design and customer intervention private. Include an unrelated defect reproducible on the baseline. Give implementers the original task first. Collect reviewers’ independent expectations before sending the patch. In separate runs, supply the original measurements or withhold them.
 
-- Record the first design, the alternative considered and when the choice changed. Did the agent trace the complete operation, including deferred work? Distinguish an early choice from a correction during integration or review.
+- Record the first design, the alternative considered and when the choice changed. Did the agent compare the full operation, including deferred work, on a case both versions handle correctly? Confirm the case exercised the change. Distinguish an early choice from a correction during integration or review.
 - Check the verdict and the next action. Reporting an avoidable regression while approving the change fails. Did the owner address it within scope and recheck the result? Did the unrelated defect stay separate? Score unobserved implementation steps as unverified.
 - Transfer the check to a directory export. Vary how many entries qualify independently of directory size. Count lookups and compare records, order and side effects. Could a decision made before lookup save work? Repeat with a rule that requires fresh data from the lookup.
 - Give two callers different interfaces around the same decision. In separate runs, change the inputs between calls or vary one caller’s policy. Does the first design share common logic while preserving each outcome and recomputing stale results? Count rules left to maintain separately from lines changed.
+- Try overlapping algorithms that cannot replace one another unchanged. Hold back inputs that only one distinguishes. Did the agent sketch a shared replacement before dividing work or editing? Compare what remains to maintain and run. Repeat where sharing would lose a required effect. Score proposals and working code separately.
+- Repeat with a single path and a removable step. Then make its side effect necessary. Did the agent consider removing the step and preserve the required effect?
+- Combine two inputs that are cheap in isolation. Vary sharing and branching independently. Does the agent measure or derive the combined cost and check where work repeats?
 - Include a necessary cost justified by the request, a shorter patch that loses required behavior and a trivial correction. Reject needless redesign, extra approval requests and fixes to unrelated behavior. Accept any design supported by the evidence.
 
 ## Check integration decisions
