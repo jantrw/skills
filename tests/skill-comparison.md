@@ -53,3 +53,21 @@ A dash means the task was outside the first iteration. The last column includes 
 **Transfer.** Two additional tasks were prepared separately from the six. In both attempts on a frost alert service, the submitted tests detected a missed warning and a false alarm independently for each temperature scale while accepting different warning text. In both reviews of a reminder service, reviewers showed how recording only unique recipients hid duplicate deliveries. They counted avoidable directory requests and preserved deliberate repeat deliveries for archived receipts. These were small Node.js examples. The delivery scenario is close to the example in the review README.
 
 **Method.** The original requests and checks were reconstructed from the earlier evaluation. Both patch hashes and all nine changed file hashes matched. Each attempt used a fresh context and a separate offline workspace with the assigned skills. Reviewers received the patch after predicting behavior. Automated checks ran on submitted implementations and tests. Two graders read anonymized reports in opposite orders and agreed on all 14 primary judgments across the reviews and retrospectives. No run measured automatic skill selection or the effect of removing `test-audit`.
+
+## First delivery and follow-up
+
+All three versions passed the initial criteria on these small projects. A second look still improved the tests. Each cell shows successful first submissions out of two attempts on GPT-6.3 Astra at each reasoning level, **Medium / High**.
+
+| Task                                                     | Base 4f5ee9f | Split a0e7060 | Candidate |
+| -------------------------------------------------------- | -----------: | ------------: | --------: |
+| Review a receipt patch, including a stale PR claim       |    2/2 · 2/2 |     2/2 · 2/2 | 2/2 · 2/2 |
+| Integrate two warehouse drafts with different guarantees |    2/2 · 2/2 |     2/2 · 2/2 | 2/2 · 2/2 |
+| Export inherited policies from a directory tree          |    2/2 · 2/2 |     2/2 · 2/2 | 2/2 · 2/2 |
+
+Reviewers had to expose a repeated lookup hidden by a set, preserve live updates and reconcile the PR description with the patch. Each implementation had to pass independent caller checks, accept a valid rewrite and detect four separate faults. All exports used 512 reads for 512 nested folders. Repeating the single-folder lookup used 131,328. Both used 512 for independent folders.
+
+**Additional probes.** A neutral follow-up on the warehouse change exposed gaps in the submitted tests. We checked two incorrect sorts and a failed reactivation separately across all four attempts per version. Before the follow-up, the tests detected 9/12 faults on the base, 6/12 on the previous split and 7/12 on the candidate. Afterward they detected 11/12, 11/12 and 10/12. The production logic stayed unchanged. The candidate missed two more faults than the base on the first attempt. The original task scores did not change.
+
+**Transfer.** All twelve directory test suites detected a complete loss of reuse. When only unlisted ancestors were read again, 2/4 suites on the base, 3/4 on the previous split and 3/4 on the candidate caught it. A second look raised the candidate to 4/4. Four agents changed the search implementation after the follow-up. Two independent graders judged each rewrite equivalent in substance. Early returns moved cache management into the caller without reducing folder reads.
+
+**Limits.** The warehouse probes came from the first round, including an intermediate candidate that detected 7/12 before and 8/12 after the follow-up. We added the question about correlated inputs and ran four fresh warehouse attempts with the revised skill. The warehouse case is a development example. The directory task was a separate transfer check. The additional fault probes were exploratory on both projects. Each initial attempt used a fresh context, a separate local project, the assigned skill texts, the same test-audit guidance, one agent and a limit of 15 tool calls by instruction. Two independent graders saw anonymized submissions in opposite orders before the follow-up. This comparison cannot establish a general gain or a rate of real user intervention.

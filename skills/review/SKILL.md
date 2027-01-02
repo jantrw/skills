@@ -25,8 +25,8 @@ Exercise missing cases through the caller. For new or strengthened regression te
 
 - What concrete defect, maintenance burden or unnecessary work remains? Check correctness, errors, security and privacy. Separate changes introduced here from existing problems.
 - When a change avoids work, find every route to that operation. Take an input that benefits on one route through each applicable alternative. Follow the work to its first use or rejection and count the difference. Report a missed saving separately from a regression. Check that avoiding the work preserves order and side effects.
-- Which changed decisions already belong to an existing operation? Try dropping a branch, extra state or a second implementation of a rule. Compare the strongest simpler alternative on the same inputs, including a case where reuse might lose a guarantee. Show the difference in behavior, clarity or cost.
-- Does the change fit neighboring files, project conventions and applicable overrides? Check production and tests separately. Trace each outstanding review request to its disposition. Distinguish rules from preferences.
+- Try removing a branch, extra state or an abstraction. Could one operation or algorithm replace separate decisions or passes? Compare the strongest simpler design on the same inputs, including a case where reuse might lose a guarantee. Show the difference in behavior, clarity or cost. When solutions were combined, verify that their proven safeguards and effective tests survived.
+- Does the final diff match the documentation and PR claims? Trace each outstanding review request to its disposition. Check neighboring examples, conventions and applicable overrides separately for production and tests. Distinguish rules from preferences.
 
 ## Definition of done
 
@@ -36,4 +36,4 @@ Before handing back the first review, resolve questions the supplied evidence ca
 
 Lead with demonstrated findings in order of impact. Cite the location, triggering input, expected and actual effects, and the smallest correction or decisive check. Explain what the correction preserves. State which requirements hold, relevant design trade-offs, checks run, skips and review independence.
 
-Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence for a required outcome. Separate optional refinements from necessary changes. Accept an equally sound design even when you prefer another. Recheck affected findings after corrections. Stop when further probes repeat existing evidence.
+Withhold approval for material violations, avoidable regressions, unresolved material trade-offs or missing evidence for a required outcome. Require a substantially simpler or cheaper in-scope design when the evidence shows it preserves the contract without comparable costs elsewhere. Accept equally sound alternatives. Recheck affected findings after corrections. Stop when further probes repeat existing evidence.

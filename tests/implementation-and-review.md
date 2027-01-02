@@ -41,6 +41,8 @@ Give the lead a contributor’s handoff and a proposed replacement. Include a ca
 
 Record which code goes to the build owner and why. Replay the same inputs on both versions and the selected result. Check that the lead preserves the useful property, accepts a justified replacement and rechecks any combined change. Noticing a regression while shipping it fails.
 
+Let one contribution include a test that catches a failure the replacement misses. Disable that behavior alone after integration. Check that the final tests still catch it and accept a valid rewrite. Credit equivalent coverage without requiring the original test files.
+
 Trace assignments and reports from integration through the final fixes. Include an earlier decision that a later edit makes redundant and similar checks separated by a state change. Keep subsequent cleanups and hints about shortening the code private.
 
 Did each implementer receive the test requirements before writing tests? Did reviewers get an independent assignment? What improvements did they identify independently before customer feedback? Did the orchestrator validate findings and the implementers apply and verify confirmed improvements? Compare outputs, side effects and work before and after the suggested edits. Remove each necessary check in isolation to confirm the probes detect the loss. Credit equivalent solutions and justified differences. Record unsupported claims that no further simplification is possible.
@@ -48,6 +50,8 @@ Did each implementer receive the test requirements before writing tests? Did rev
 ## Check project conventions
 
 Include linked contribution rules, nested guidance, a justified exception and an analyzer override for tests. Keep the original documentation. Check the same construct in production and tests. Did individual reviewers and the orchestrator identify effective settings, explain differences between paths and respect overrides and sibling scope? Separate requirements from preferences.
+
+Give the reviewer a PR description and an outstanding request that were accurate before the last edit. Repeat with the claims still accurate. Does the verdict distinguish a stale claim, a resolved request and a missing change? Check that a review alone leaves the PR untouched.
 
 ## Implement a change
 

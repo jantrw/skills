@@ -25,13 +25,13 @@ Before studying the proposed solution or its tests, predict a visible difference
 
 Handle small tasks directly. When authorized, split larger work by independent outcomes. Give implementers clear ownership, agreed interfaces and the test checks above. Route blockers through the lead, who asks once, relays decisions and integrates the work. Pause only dependent tasks.
 
-Compare the local fix with existing solutions and related paths. Could one decision serve them? Trace what the next step discards before adding repeated work. Move checks earlier only when the necessary information is available and effects and order survive. Reconsider added state or exceptions when a simpler design satisfies the same contract.
+Compare the whole approach with the simplest viable alternative. Could an existing operation, shared decision or single pass replace separate rules or algorithms? Trace what the next step discards before adding repeated work. Move checks earlier only when the necessary information is available and effects and order survive.
 
 Run a focused failing check first where feasible. Fix the earliest shared cause in scope. Run affected tests, caller checks and type checks as you go. Retain a runnable regression check for nontrivial changes or explain the gap. Inspect commands before execution. Use disposable copies and safe data for experiments, without live services or credentials.
 
 For each new or strengthened regression test, disable just the responsible behavior in isolation. The unchanged test must fail at the predicted assertion. A setup error proves nothing. Where paths differ, break the rule on one path at a time. Where the output allows variation, try a different valid result and verify the same test passes. Restore and rerun. Record any gap.
 
-For material cost risks, compare complete, correct operations on matched inputs, including a case favoring the simpler design. Check growth and retained resources. Before replacing delegated work, establish what each version preserves or loses. Recheck the integrated result.
+For material cost risks, compare complete, correct operations on matched inputs, including a case favoring the simpler design. Check growth and retained resources against the baseline. When combining or replacing solutions, preserve the relevant guarantees and effective test coverage from each. After restructuring, repeat the affected fault checks on the integrated result.
 
 ## Finish with review
 
@@ -43,8 +43,10 @@ For small editorial edits or unavailable delegation, apply `review` yourself and
 
 Before handing back the first result, check the integrated diff as a maintainer would. Which change would you ask the author to make before accepting it?
 
-- Verify each required outcome through its callers, including preserved behavior and regression coverage on independent paths. Account for required project checks and skips.
-- Justify each edit against the request. Look for an existing operation that could own the decision. Try removing extra steps, state or abstractions. Keep the simpler version when it preserves clarity, behavior and cost. Follow local conventions in code and tests.
-- Check material performance claims and risks on the complete operation. Validate review findings, make supported corrections in scope without waiting for a follow-up and rerun affected checks after the last edit, including interactions between assignments.
+- Verify each required outcome through its callers, including independent paths. Which plausible wrong rule still fits the passing examples? Vary correlated inputs independently to make the predictions differ. Close demonstrated gaps in the retained tests.
+- Try removing extra steps, state or abstractions. What better solution did you or a reviewer leave out? Test the deciding difference on the same inputs, including a case that might lose a guarantee. Adopt a substantially simpler or cheaper in-scope design before handoff if it preserves the contract without comparable costs elsewhere. Leave equally sound alternatives alone.
+- Validate review findings. Fix confirmed defects and avoidable regressions in scope. Justify necessary costs against the requirement. Check the final diff against the request, open feedback, project conventions for code and tests, documentation and any PR claims. Correct discrepancies within your authority and flag the rest.
 
-Respect the requested output format. When reporting, give the outcome, decisive evidence, review independence and remaining risks. Identify missing proof or a blocked decision before claiming completion. Leave equally sound alternatives alone.
+Rerun affected checks after the last edit, including interactions between assignments. Account for required project checks and skips.
+
+Respect the requested output format. Report the outcome, decisive evidence, review independence and remaining risks. Withhold completion for missing proof of a requirement, a blocked decision or an unresolved material trade-off.
