@@ -8,7 +8,7 @@
     {
       "name": "ai-toolkit",
       "displayName": "AI Toolkit",
-      "description": "Plan projects, implement and verify software changes, and review coding sessions.",
+      "description": "Plan projects, implement changes, review code and tests, and evaluate improvements to coding workflows.",
       "source": "./",
       "version": "0.9.2"
     }

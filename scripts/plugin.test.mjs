@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
+import { frontmatterError } from "./check-frontmatter.mjs";
 import marketplace from "../.claude-plugin/marketplace.json" with { type: "json" };
 import plugin from "../.claude-plugin/plugin.json" with { type: "json" };
 import codex from "../.codex-plugin/plugin.json" with { type: "json" };
@@ -21,4 +22,31 @@ test("Claude and Codex share the plugin icon", () => {
   assert.equal(codex.interface.logo, plugin.icon);
   assert.equal(codex.interface.composerIcon, plugin.icon);
   assert.ok(statSync(new URL(`../${plugin.icon}`, import.meta.url)).isFile());
+});
+
+const skills = new URL("../skills/", import.meta.url);
+
+test("the public skill names resolve to installable packages", () => {
+  const names = readdirSync(skills, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.deepEqual(names, [
+    "agent-maxxing",
+    "implement",
+    "project-planning",
+    "review",
+  ]);
+  for (const name of names) {
+    const entry = readFileSync(new URL(`${name}/SKILL.md`, skills), "utf8");
+    assert.equal(frontmatterError(entry, name), undefined);
+  }
+});
+
+test("review ships its linked counterexamples", () => {
+  const root = new URL("review/", skills);
+  const entry = readFileSync(new URL("SKILL.md", root), "utf8");
+  const path = "references/probes.md";
+  assert.ok(entry.includes(`](${path})`), path);
+  assert.ok(readFileSync(new URL(path, root), "utf8").trim(), path);
 });

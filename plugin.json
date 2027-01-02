@@ -5,8 +5,8 @@
   "author": {
     "name": "jantrw"
   },
-  "description": "Plan projects, implement and verify software changes, and review coding sessions.",
+  "description": "Plan projects, implement changes, review code and tests, and evaluate improvements to coding workflows.",
   "repository": "https://github.com/jantrw/skills",
   "license": "MIT",
-  "keywords": ["project-planning", "implement-and-verify", "agent-maxxing"]
+  "keywords": ["project-planning", "implement", "review", "agent-maxxing"]
 }

@@ -1,10 +1,11 @@
 # Agent Skills
 
-AI Toolkit bundles three skills for coding agents.
+AI Toolkit bundles four skills for coding agents.
 
 - [Project Planning](skills/project-planning/README.md) turns an idea into an approved specification and a plan with testable tasks.
-- [Implement and verify](skills/implement-and-verify/README.md) implements and reviews software changes. Its [multi-agent architecture](skills/implement-and-verify/README.md#multi-agent-architecture) lets your original agent coordinate implementation and independent reviews.
-- [agent-maxxing](skills/agent-maxxing/README.md) reviews coding sessions for wasted time and tokens, traces recurring problems to their causes and verifies fixes you approve.
+- [Implement](skills/implement/README.md) fixes the cause, checks the result through real callers and coordinates the final review.
+- [Review](skills/review/README.md) examines a patch independently, challenges its tests and checks for simpler designs.
+- [agent-maxxing](skills/agent-maxxing/README.md) traces mistakes in selected sessions to their causes and evaluates proposed improvements with your approval.
 
 [![Latest release](https://img.shields.io/github/v/release/jantrw/skills?label=release)](https://github.com/jantrw/skills/releases/latest)
 [![Checks on main](https://github.com/jantrw/skills/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jantrw/skills/actions/workflows/check.yml)
@@ -26,9 +27,11 @@ See all [agents supported by the `skills` CLI](https://github.com/vercel-labs/sk
 
 Choose one installation method per agent to avoid duplicate skills.
 
+**Upgrading from `implement-and-verify`?** Install `implement` and `review` together. Use `implement` to make changes and `review` for a standalone review. Update saved prompts and remove any separately installed copy of the retired skill.
+
 ### Install as a plugin
 
-The plugin includes all three skills. Plugins update automatically when marketplace auto-updates are enabled.
+The plugin includes all four skills. Plugins update automatically when marketplace auto-updates are enabled.
 
 <details>
 <summary><strong>Codex</strong></summary>
@@ -85,13 +88,24 @@ npx skills@latest add jantrw/skills
 </details>
 
 <details>
+<summary><strong>Install the implementation and review pair</strong></summary>
+
+```sh
+npx skills@latest add jantrw/skills --skill implement review
+```
+
+`implement` uses `review` from the same toolkit version. The other skills can each be installed on their own.
+
+</details>
+
+<details>
 <summary><strong>Install one skill interactively</strong></summary>
 
 ```sh
 npx skills@latest add jantrw/skills --skill agent-maxxing
 ```
 
-Replace `agent-maxxing` with the name of the skill you want.
+You can also select `review` or `project-planning` individually.
 
 </details>
 
